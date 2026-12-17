@@ -1,0 +1,226 @@
+{
+  "001_9A_ref_lowiso_f01.jpg": {
+    "bytes": 1845158,
+    "sha256": "bf7a6795fadcec102f5b35f7be401072541705f7909eccbd80385874275058e4"
+  },
+  "001_9A_ref_lowiso_f01.raw16": {
+    "bytes": 25100288,
+    "sha256": "9e9b384d99601f42cc399de388946c89a1f4f2fa4ed76137d6952a1f94d6dd92"
+  },
+  "002_9A_ref_lowiso_f02.jpg": {
+    "bytes": 1745796,
+    "sha256": "137669d39a74f935b6503156ede1277587bbc063231c0fe62a7ee6bd4da0d335"
+  },
+  "002_9A_ref_lowiso_f02.raw16": {
+    "bytes": 25100288,
+    "sha256": "32eeeefc23af64ef3f8121ef5c63ab06ca9b64e8937afcc430aeb477bec1996c"
+  },
+  "003_9A_ref_lowiso_f03.jpg": {
+    "bytes": 1710627,
+    "sha256": "f37ed411f2ef51cc78ad91c2a72ea0273df131e6ae6ebcb53c70ffa5a6b1482e"
+  },
+  "003_9A_ref_lowiso_f03.raw16": {
+    "bytes": 25100288,
+    "sha256": "18852fb764bda21b06a7e4096e89a78ce6e465d2ceccc8596027f6278190d7ed"
+  },
+  "004_9A_ref_lowiso_f04.jpg": {
+    "bytes": 1706450,
+    "sha256": "12fe97b1bc03c6cac8633757ee5c5b3e7182d8aee03463329f55f0de0e974ed7"
+  },
+  "004_9A_ref_lowiso_f04.raw16": {
+    "bytes": 25100288,
+    "sha256": "df7cc5ca59887e0ff57d2a14845eae58ec2483b0ad8086fa6d36bb47aaaf50c6"
+  },
+  "005_9A_long4x_iso800_f01.jpg": {
+    "bytes": 2545990,
+    "sha256": "2b7804c650e038c63ff76bb9c07439a901d6d28f549895fc24a4838dbd84a6e5"
+  },
+  "005_9A_long4x_iso800_f01.raw16": {
+    "bytes": 25100288,
+    "sha256": "48f92065839ed17b86cfbe11e22681f4ef991fe99a5d0187fdbb52a696aeac9b"
+  },
+  "006_9A_long4x_iso800_f02.jpg": {
+    "bytes": 2722125,
+    "sha256": "c61b945f5eb3ac3069bd41c9d40f6bb78aab28a1a9d3f37189e4b5159382c507"
+  },
+  "006_9A_long4x_iso800_f02.raw16": {
+    "bytes": 25100288,
+    "sha256": "77bd42dd1041555bd33edec6c4b71207de53b6a83a64fa5382d06bacb623b462"
+  },
+  "007_9A_burst_iso3200_f01.jpg": {
+    "bytes": 3653341,
+    "sha256": "b86d7f54eeb2918bfff639e5c1c3afb87114b076d9aafc653a00e8429d4cce2e"
+  },
+  "007_9A_burst_iso3200_f01.raw16": {
+    "bytes": 25100288,
+    "sha256": "867e087a63975fbf5a7701f12ee1d86091567f98a9a6ec3cee37af06f9d078a6"
+  },
+  "008_9A_burst_iso3200_f02.jpg": {
+    "bytes": 3956502,
+    "sha256": "55766373e218221c5ee8f1c37e23fc8dfc829063db0de1d5fac3e4328cd11422"
+  },
+  "008_9A_burst_iso3200_f02.raw16": {
+    "bytes": 25100288,
+    "sha256": "4b0bfd54c7656292df4dcbef7dbc346f01bc128a32c51d45b92c28e43d6f8916"
+  },
+  "009_9A_burst_iso3200_f03.jpg": {
+    "bytes": 4061195,
+    "sha256": "0da3fd0e9e75e5b88dd00111841b0a42f3cb288ef55349587513969a7511ac0a"
+  },
+  "009_9A_burst_iso3200_f03.raw16": {
+    "bytes": 25100288,
+    "sha256": "0535d86d44e409fc6533fdc1899f384adeb940c26e34162a6df22b90b347427d"
+  },
+  "010_9A_burst_iso3200_f04.jpg": {
+    "bytes": 4099793,
+    "sha256": "2e3d29f5daab284f2f6dd9bb677c79620a8c92918ea1f782bd9d9c9d278a0677"
+  },
+  "010_9A_burst_iso3200_f04.raw16": {
+    "bytes": 25100288,
+    "sha256": "8c314b5f43c7aba30a027f21d21c56d04906bab218ef1394ace70ec830c25322"
+  },
+  "011_9A_burst_iso3200_f05.jpg": {
+    "bytes": 4111879,
+    "sha256": "5517e5bb3fd53c171268d141002e00ac76765496e5489e32fdcee2b87516d96a"
+  },
+  "011_9A_burst_iso3200_f05.raw16": {
+    "bytes": 25100288,
+    "sha256": "8b6deba11504542d98e9382537dea948dc0195eddf3988795a3679f7c048fdda"
+  },
+  "012_9A_burst_iso3200_f06.jpg": {
+    "bytes": 4115076,
+    "sha256": "dcee198ffdfcc3422f1dc2b8e5d360e51b6895595ddf879e9e70562a2658eab4"
+  },
+  "012_9A_burst_iso3200_f06.raw16": {
+    "bytes": 25100288,
+    "sha256": "80012b4a85d40daef513ce54e8578dc98505b246381b7e826b65f163c4c37c1a"
+  },
+  "013_9A_burst_iso3200_f07.jpg": {
+    "bytes": 4117308,
+    "sha256": "7fcdfdbdbc58c98f22a1ce9254e799ab9f50f7a0f09c61244053b2caf94a379b"
+  },
+  "013_9A_burst_iso3200_f07.raw16": {
+    "bytes": 25100288,
+    "sha256": "566ead33d8c36c3080c21a9fc615e15c917d65f42028d9d46cd0c307a91efcbf"
+  },
+  "014_9A_burst_iso3200_f08.jpg": {
+    "bytes": 4119901,
+    "sha256": "0cb22ab3d242551170eaa80dc8ce4a9d9d9f07bc74d6bbdc332edffc3d26a938"
+  },
+  "014_9A_burst_iso3200_f08.raw16": {
+    "bytes": 25100288,
+    "sha256": "42235631584bee7252ffda66d6c61a1f163a97c5c2225342ff175a8de64a3531"
+  },
+  "015_9A_burst_iso3200_f09.jpg": {
+    "bytes": 4116686,
+    "sha256": "081430acea3391f63211659417f3d6445ae01f27fe9429ba0934f47feb38e7f2"
+  },
+  "015_9A_burst_iso3200_f09.raw16": {
+    "bytes": 25100288,
+    "sha256": "285c9ea84e5a4d4a440de7b7eea7532e042f94bf4652fa906ba98552845f3947"
+  },
+  "016_9A_burst_iso3200_f10.jpg": {
+    "bytes": 4117228,
+    "sha256": "7472f7392f5be26ee75ac9c11c516187fb3d19604877595175b3e35c0a0192d5"
+  },
+  "016_9A_burst_iso3200_f10.raw16": {
+    "bytes": 25100288,
+    "sha256": "09ef48037888765a9e3381f2a6979810b842cd1890b1a3f304de5bf005fc521a"
+  },
+  "017_9A_burst_iso3200_f11.jpg": {
+    "bytes": 4119196,
+    "sha256": "e4141bcbec9abe9637f31aa818626a3a613c4666fa0ec4bc7dd05f9290a2755f"
+  },
+  "017_9A_burst_iso3200_f11.raw16": {
+    "bytes": 25100288,
+    "sha256": "aae7e4ea7e5f3ddf7feef1feb297bdd32d23e9b390d1ca42d43303056db9830a"
+  },
+  "018_9A_burst_iso3200_f12.jpg": {
+    "bytes": 4120145,
+    "sha256": "382b1880ba10c2e608b68144d5fe2c6ca2d0a81a9d89a6982dd2d0c4842d693e"
+  },
+  "018_9A_burst_iso3200_f12.raw16": {
+    "bytes": 25100288,
+    "sha256": "2b4d8991a2b780bcfd67b17731fbd22e4a7af30c3a6a8cef8e5a06c16f81d452"
+  },
+  "019_9A_burst_iso3200_f13.jpg": {
+    "bytes": 4120115,
+    "sha256": "fa078ecea52d9b36e3b4d95608150101b0a0f415e774a03d80a31aa4727850d3"
+  },
+  "019_9A_burst_iso3200_f13.raw16": {
+    "bytes": 25100288,
+    "sha256": "a5f0e57305d2786ebb164597f2aaf0aa88726032c879b90a0cea7c01785e9a3b"
+  },
+  "020_9A_burst_iso3200_f14.jpg": {
+    "bytes": 4119060,
+    "sha256": "5cd303e5a5151cffe92d046b78521f87a3a8b25a8cdd4962e6c9d5d40bd15f21"
+  },
+  "020_9A_burst_iso3200_f14.raw16": {
+    "bytes": 25100288,
+    "sha256": "ff39fc0a546dfdd48555a170517a9db80cfa8d8e90f87d32ee261d5537cfea6e"
+  },
+  "021_9A_burst_iso3200_f15.jpg": {
+    "bytes": 4118389,
+    "sha256": "3bc2de42787ad61d2023e0339e1cd80193aa7222c4749f258a163d56ef85fc1e"
+  },
+  "021_9A_burst_iso3200_f15.raw16": {
+    "bytes": 25100288,
+    "sha256": "794d892e2dd73e6bd90dce2e29c54a3d33f77636a5ca186c4ccb9044d0a8a6ed"
+  },
+  "022_9A_burst_iso3200_f16.jpg": {
+    "bytes": 4119257,
+    "sha256": "95e3903ebc086574f856741300ac6a1c6efefe7664a10a3c54471e29383a1423"
+  },
+  "022_9A_burst_iso3200_f16.raw16": {
+    "bytes": 25100288,
+    "sha256": "9ac0b1d645ad2d07eea9377f772b30316e978751d35f7c3e1e74b4ba2f6bf46c"
+  },
+  "023_9A_hw_isp_hq.jpg": {
+    "bytes": 2417114,
+    "sha256": "ede4a324e79e062a231056fd7fa35bf575f5c515be2eaf51e231cc4e1bc744d8"
+  },
+  "023_9A_hw_isp_hq.raw16": {
+    "bytes": 25100288,
+    "sha256": "3e6673222f26ca9b2521fced1a1e51544a166589ec5fc7957d5c66b5f380522b"
+  },
+  "CH09_REPORT.md": {
+    "bytes": 2295,
+    "sha256": "f0ebcf52f5cdde21278c0c749c0be343a4156e60bb4556c73ed44818571381b6"
+  },
+  "capabilities.json": {
+    "bytes": 4701,
+    "sha256": "3e08a361e0da8897a20db4a350c5234d4f014e2dcd4b272650a6f89d435770a9"
+  },
+  "capture_ledger.json": {
+    "bytes": 62539,
+    "sha256": "22e1200cee2a2cb7b4ebb4212563be3ea9712673cdb81584b69b1bf0099e37d0"
+  },
+  "capture_spec.json": {
+    "bytes": 1165,
+    "sha256": "adc455c82325d6df8d8f4627edd9b204bb72d5b81b96423a01f3fae898c52fd5"
+  },
+  "ch09-burst-sweep.csv": {
+    "bytes": 891,
+    "sha256": "128d66d4da78ca8401478d657c345340a93b50c819bb609de0a3e0b0d24c027e"
+  },
+  "ch09_a17_burst_crops.npz": {
+    "bytes": 2126765,
+    "sha256": "f379d09bbe1adf1e232627ff008660198b90210b2e1bc3f8e4244dc1796ba6a6"
+  },
+  "ch09_summary.json": {
+    "bytes": 5242,
+    "sha256": "8a2cdfee450abb4542556da13f86dc21c75121cb0e60a552b219937244c6bb81"
+  },
+  "device_info.json": {
+    "bytes": 381,
+    "sha256": "9b9ce1ec9b3ca010acb531309d5365d1bff6e4bf40a566231ef8e88c1b42c00a"
+  },
+  "dumpsys_media_camera.txt": {
+    "bytes": 389517,
+    "sha256": "d2b4b62ed51c954d492070e73b6c74a62531928a307534aa38c5334640ea1425"
+  },
+  "status.json": {
+    "bytes": 148,
+    "sha256": "0e8fe551cd23d7b71e195881d5e2c7a8416d02cb4e2cb2ebd0331bbb88eaa89e"
+  }
+}

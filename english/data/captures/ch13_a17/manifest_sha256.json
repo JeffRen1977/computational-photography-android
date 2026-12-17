@@ -1,0 +1,158 @@
+{
+  "13A_wide_raw/001_13A_wide_ref_f01.jpg": {
+    "bytes": 2653845,
+    "sha256": "af3fcdfd01f8b408a0c3eef0bf9b846116f7e05b8e5e670f570c0667b0ac64a5"
+  },
+  "13A_wide_raw/001_13A_wide_ref_f01.raw16": {
+    "bytes": 25100288,
+    "sha256": "b7cab730644a98bcffced801a6652584dd9c5e9190304e8e1af68914c1157758"
+  },
+  "13A_wide_raw/002_13A_wide_ref_f02.jpg": {
+    "bytes": 2478588,
+    "sha256": "7317829b6309934235eaaadec6bacc425b8028b9306dd29fc1b16eb19859b5e5"
+  },
+  "13A_wide_raw/002_13A_wide_ref_f02.raw16": {
+    "bytes": 25100288,
+    "sha256": "bbc39e69d6c9eb36507a8909805928802cc7441a717afe5d45753303f2261816"
+  },
+  "13A_wide_raw/003_13A_wide_ref_f03.jpg": {
+    "bytes": 2658598,
+    "sha256": "7a4ab543e12bd59f3bcb56ff647516d4051a15efe980a594ad559ca26b3c320c"
+  },
+  "13A_wide_raw/003_13A_wide_ref_f03.raw16": {
+    "bytes": 25100288,
+    "sha256": "1f5d51b2e99befbedd358018366eae8998e0d7e756aabd23a0c8e21aaa7b5061"
+  },
+  "13A_wide_raw/004_13A_wide_ref_f04.jpg": {
+    "bytes": 2622919,
+    "sha256": "02ec35b9b50c23e85eea6d657eb86e62b7fa4917e3c876a3ce6b5e6d25dedbd4"
+  },
+  "13A_wide_raw/004_13A_wide_ref_f04.raw16": {
+    "bytes": 25100288,
+    "sha256": "10e8c2b1547e29fc95ae65ae87c40fbe3cb90ea39a5cf0f1225b58788a18043a"
+  },
+  "13A_wide_raw/capabilities.json": {
+    "bytes": 4701,
+    "sha256": "e45dc2a3bdd9652e15f1dd675c884a98cf74d32deab235e2e82d3a9e89c8595c"
+  },
+  "13A_wide_raw/capture_ledger.json": {
+    "bytes": 10446,
+    "sha256": "9c170f663c8ae64a5be014768e02baa1ba3a37692b185c2f7c576683d1891e3a"
+  },
+  "13A_wide_raw/capture_spec.json": {
+    "bytes": 312,
+    "sha256": "11502b458b660b03ee2e65f48dfeb16e359881a9dfea63e8845666f53b80e3e1"
+  },
+  "13A_wide_raw/device_info.json": {
+    "bytes": 381,
+    "sha256": "9b9ce1ec9b3ca010acb531309d5365d1bff6e4bf40a566231ef8e88c1b42c00a"
+  },
+  "13A_wide_raw/dumpsys_media_camera.txt": {
+    "bytes": 390826,
+    "sha256": "8fddcb769460cb485d1059f6257266231fe8d85cc2746a3a22f2eb0bd26cdc1a"
+  },
+  "13A_wide_raw/status.json": {
+    "bytes": 155,
+    "sha256": "db51e1681af19ad684b5bd0a66deded3b8b939be749043b285d1357f56c84893"
+  },
+  "13A_wide_tele/13A_wide_tele_f01_p2.jpg": {
+    "bytes": 753451,
+    "sha256": "090a127ed44883d0d67bee12bb22b1fa438c0da7322fdb0d0d985d6387ac726c"
+  },
+  "13A_wide_tele/13A_wide_tele_f01_p4.jpg": {
+    "bytes": 588006,
+    "sha256": "7a55b742064277f17183fbc4faafb261141cb2fbe4980e831507a55c82c7116d"
+  },
+  "13A_wide_tele/13A_wide_tele_f02_p2.jpg": {
+    "bytes": 737822,
+    "sha256": "6dc0a09a6e81c81bf355735c59df15624ca1bd7a7f4f88af08e6dc1172a874ec"
+  },
+  "13A_wide_tele/13A_wide_tele_f02_p4.jpg": {
+    "bytes": 561377,
+    "sha256": "f3bfbd399acc68fd054f85dc00668ba5e9f494c5dffc5c3daf98617eb998b380"
+  },
+  "13A_wide_tele/13A_wide_tele_f03_p2.jpg": {
+    "bytes": 749864,
+    "sha256": "a8eabf6fa91463b48543605613d8792e61450dcf613cbafd96614e181a6a0cf8"
+  },
+  "13A_wide_tele/13A_wide_tele_f03_p4.jpg": {
+    "bytes": 591338,
+    "sha256": "c3bd8cfd520e56d87c69cae3b1507308e9546597c59d3f1499989e72fe1ec128"
+  },
+  "13A_wide_tele/capture_spec.json": {
+    "bytes": 266,
+    "sha256": "24ddd906bcef86e3bf3bf8b10f4c70b4a850083c2a2478b50a25eae7af867dee"
+  },
+  "13A_wide_tele/ch10_multicam.json": {
+    "bytes": 12850,
+    "sha256": "3fa79b94e8ea3104c2e35faeeb7fc964c15b7bae142e33da201e2fbb28686f2f"
+  },
+  "13A_wide_tele/device_info.json": {
+    "bytes": 381,
+    "sha256": "9b9ce1ec9b3ca010acb531309d5365d1bff6e4bf40a566231ef8e88c1b42c00a"
+  },
+  "13A_wide_tele/dumpsys_media_camera.txt": {
+    "bytes": 391750,
+    "sha256": "2dd5c9888bdc3e0038c17a632343cad73ba800cfa75d3e3a1806835bbc34b388"
+  },
+  "13A_wide_tele/status.json": {
+    "bytes": 159,
+    "sha256": "b65881201604395e164001756265492b75249b6c61c9cca01ebd78358e94a07c"
+  },
+  "13B_handheld_burst/13B_handheld_burst_frames_i420.bin": {
+    "bytes": 110592000,
+    "sha256": "b91b1e1c0a637c3b1f0cfe12c61524a814f656fe5f7780f5c7cfe55f3d39733c"
+  },
+  "13B_handheld_burst/13B_handheld_burst_gyro.csv": {
+    "bytes": 72185,
+    "sha256": "39cd3626015b7188a8a71b75e486a38b04022e459fcd8f76ca1f4a464c582bb6"
+  },
+  "13B_handheld_burst/capture_spec.json": {
+    "bytes": 325,
+    "sha256": "a284b3acb6e813eb08c1e16c824d3f5f5ae520e1b249fe56a915381181f1b1db"
+  },
+  "13B_handheld_burst/ch12_video.json": {
+    "bytes": 38157,
+    "sha256": "807f31a0495d7975481a717cd2ecad660596edd28c87a37a51909a4a8fa26b8d"
+  },
+  "13B_handheld_burst/device_info.json": {
+    "bytes": 381,
+    "sha256": "9b9ce1ec9b3ca010acb531309d5365d1bff6e4bf40a566231ef8e88c1b42c00a"
+  },
+  "13B_handheld_burst/dumpsys_media_camera.txt": {
+    "bytes": 390511,
+    "sha256": "fc953c1448cb93a05984ecabeb9de2461ca6dd2b9443b7bf49c7281907286355"
+  },
+  "13B_handheld_burst/preview_strip.png": {
+    "bytes": 830695,
+    "sha256": "4cd4e11d604cb49f9c64d3a54cd7e8f06adf2a20fe1e426e0bbbf3d8dcffe782"
+  },
+  "13B_handheld_burst/status.json": {
+    "bytes": 179,
+    "sha256": "edd88bceb7660c30dc2d02645034602998afebe530c2033d915cd126c9ce63ab"
+  },
+  "CH13_REPORT.md": {
+    "bytes": 2898,
+    "sha256": "d5b9e065d01b307647e1e082709da3e76d7e37836ed4dc044ed53dfcb043a0d4"
+  },
+  "ch13_a17_compact.npz": {
+    "bytes": 648873,
+    "sha256": "8a90009c5dedd1909fcdc205c1468bfd5ccf3b55d946c60921237d778cb8a97e"
+  },
+  "ch13_multiframe_sr.csv": {
+    "bytes": 1250,
+    "sha256": "d577260d445867401e9ba8c84b8b4688f9bb6cb1d99a80ea3503f73a8a629b22"
+  },
+  "ch13_single_image_sr.csv": {
+    "bytes": 5729,
+    "sha256": "c7ab13782a7881df35c4ab40db996915cd9afa6a9ebdb73b938cbda8f6e26d2d"
+  },
+  "ch13_summary.json": {
+    "bytes": 2322,
+    "sha256": "54308978f91419e366b5e004f70bf2146799f21b6d30560c69f9f80a4405d344"
+  },
+  "device_info.json": {
+    "bytes": 381,
+    "sha256": "9b9ce1ec9b3ca010acb531309d5365d1bff6e4bf40a566231ef8e88c1b42c00a"
+  }
+}

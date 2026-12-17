@@ -1,0 +1,166 @@
+{
+  "device": "Android 17 phone",
+  "raw_contract": {
+    "cfa": "GBRG",
+    "width": 4080,
+    "height": 3064,
+    "row_stride_u16": 4096,
+    "black_level": 255.816,
+    "white_level": 4095,
+    "effective_span": 3839.184,
+    "wb_rgb": [
+      1.9073,
+      1.0,
+      1.9654
+    ],
+    "scale_lin": 0.3024,
+    "focus_diopters": 2.461,
+    "clean_ref_saturated_fraction": 0.0,
+    "shots": {
+      "14A_exp1p0_iso400": {
+        "exposure_ms": 4.076,
+        "iso": 400,
+        "ev_ratio_meta": 0.9957,
+        "ev_ratio_empirical": 0.9747
+      },
+      "14A_exp0p7_iso400": {
+        "exposure_ms": 2.859,
+        "iso": 400,
+        "ev_ratio_meta": 0.6985,
+        "ev_ratio_empirical": 0.6892
+      },
+      "14A_exp0p4_iso400": {
+        "exposure_ms": 1.622,
+        "iso": 400,
+        "ev_ratio_meta": 0.3963,
+        "ev_ratio_empirical": 0.3971
+      },
+      "14A_noisy_iso3200": {
+        "exposure_ms": 0.507,
+        "iso": 3200,
+        "ev_ratio_meta": 0.9907,
+        "ev_ratio_empirical": 0.998
+      }
+    }
+  },
+  "training": {
+    "train_rois": 6,
+    "val_rois": 2,
+    "test_rois": 4,
+    "hybrid_fit_ms": 426.28,
+    "packed_mlp_fit_s": 9.04,
+    "packed_mlp_full": {
+      "selected_epoch": 58,
+      "val_mse": 0.0001852,
+      "feature_weight_change_l2": 3.4713,
+      "freeze_w1": false,
+      "optimizer_steps": 10944
+    },
+    "packed_mlp_frozen": {
+      "selected_epoch": 72,
+      "val_mse": 0.000917,
+      "feature_weight_change_l2": 0.0,
+      "freeze_w1": true,
+      "optimizer_steps": 12960
+    }
+  },
+  "contract_and_transfer": [
+    {
+      "case_id": "matched_contract",
+      "label": "Matched GBRG Contract",
+      "mse": 0.0002022,
+      "psnr_db": 36.942,
+      "bias_r": -0.00092,
+      "bias_g": 0.00118,
+      "bias_b": -0.01487,
+      "out_of_range": 0
+    },
+    {
+      "case_id": "new_illum_with_meta",
+      "label": "New Light [1.6,0.8,0.6] + Meta",
+      "mse": 0.0002035,
+      "psnr_db": 36.914,
+      "bias_r": -0.0009,
+      "bias_g": 0.00119,
+      "bias_b": -0.01486,
+      "out_of_range": 0
+    },
+    {
+      "case_id": "new_illum_no_meta",
+      "label": "New Light [1.6,0.8,0.6] No Meta (Ex. 14-12)",
+      "mse": 0.0208866,
+      "psnr_db": 16.801,
+      "bias_r": 0.14145,
+      "bias_g": -0.05514,
+      "bias_b": -0.15948,
+      "out_of_range": 0
+    },
+    {
+      "case_id": "wrong_bayer_phase",
+      "label": "Wrong Bayer Phase (+1px BGGR, Ex. 14-3)",
+      "mse": 0.0302614,
+      "psnr_db": 15.191,
+      "bias_r": 0.17206,
+      "bias_g": -0.08815,
+      "bias_b": 0.14706,
+      "out_of_range": 0
+    },
+    {
+      "case_id": "wrong_black_level",
+      "label": "Wrong Black Level (b=0 vs 256, Ex. 14-4)",
+      "mse": 0.1769897,
+      "psnr_db": 7.521,
+      "bias_r": 0.47942,
+      "bias_g": 0.31996,
+      "bias_b": 0.44173,
+      "out_of_range": 17349
+    }
+  ],
+  "gray_tone_comparison": [
+    {
+      "patch": "near black",
+      "linear_rgb_mean": 0.1929,
+      "standard_srgb_from_lin": 0.4765,
+      "phone_teacher_jpeg_mean": 0.1062
+    },
+    {
+      "patch": "dark",
+      "linear_rgb_mean": 0.2531,
+      "standard_srgb_from_lin": 0.5402,
+      "phone_teacher_jpeg_mean": 0.1486
+    },
+    {
+      "patch": "middle",
+      "linear_rgb_mean": 0.3439,
+      "standard_srgb_from_lin": 0.6212,
+      "phone_teacher_jpeg_mean": 0.2686
+    },
+    {
+      "patch": "light",
+      "linear_rgb_mean": 0.4105,
+      "standard_srgb_from_lin": 0.673,
+      "phone_teacher_jpeg_mean": 0.4386
+    },
+    {
+      "patch": "near white",
+      "linear_rgb_mean": 0.4071,
+      "standard_srgb_from_lin": 0.6705,
+      "phone_teacher_jpeg_mean": 0.5792
+    },
+    {
+      "patch": "white",
+      "linear_rgb_mean": 0.3423,
+      "standard_srgb_from_lin": 0.6199,
+      "phone_teacher_jpeg_mean": 0.6489
+    }
+  ],
+  "memory_budget": {
+    "pixel_count": 12501120,
+    "hybrid45_weights_bytes": 180,
+    "hybrid_total101_weights_bytes": 404,
+    "packed_mlp1188_weights_bytes": 4752,
+    "output_3ch_f32_mb": 150.01,
+    "conv64ch_f32_mb": 3200.29,
+    "textbook_12mp_3ch_mb": 144.0
+  }
+}

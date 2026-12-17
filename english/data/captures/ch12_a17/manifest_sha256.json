@@ -1,0 +1,162 @@
+{
+  "12A_static_off/12A_static_off_frames_i420.bin": {
+    "bytes": 55296000,
+    "sha256": "6d22e17e3c95f29e3a17c57641654691fea9102eb67547d19a2b71a287873287"
+  },
+  "12A_static_off/12A_static_off_gyro.csv": {
+    "bytes": 122468,
+    "sha256": "b6daf9f202dc9bea1c9cf1b13150c3c5b0783329d86728b576a6dd01f756ec99"
+  },
+  "12A_static_off/capabilities.json": {
+    "bytes": 4701,
+    "sha256": "07c412d617edc01a3baf242d9505dd4b5a5fd2b1f1ee054d16be3bbc6ee1b721"
+  },
+  "12A_static_off/capture_spec.json": {
+    "bytes": 318,
+    "sha256": "77ee0282da98764aff40275f53d099a5240445860c488767ff5ea3dba8dea9ed"
+  },
+  "12A_static_off/ch12_video.json": {
+    "bytes": 75126,
+    "sha256": "2f655cd305cbb82bfcda1f56059107e1e0ffb2637f0aaed19b13520a5c157521"
+  },
+  "12A_static_off/device_info.json": {
+    "bytes": 381,
+    "sha256": "9b9ce1ec9b3ca010acb531309d5365d1bff6e4bf40a566231ef8e88c1b42c00a"
+  },
+  "12A_static_off/dumpsys_media_camera.txt": {
+    "bytes": 392148,
+    "sha256": "a28ca13bfe18f00ae37684fabcc21b4713445bef30573e41ea87cddeaefc9ae6"
+  },
+  "12A_static_off/preview_strip.png": {
+    "bytes": 950768,
+    "sha256": "d330cf102452683189da0bab13802996f71d160786c401e9fac4d309eac39f92"
+  },
+  "12A_static_off/status.json": {
+    "bytes": 174,
+    "sha256": "95df75f72c753b83e049f60c6f2caec190616d8d2dba4c0cd360ce4415f96274"
+  },
+  "12B_pan_off/12B_pan_off_frames_i420.bin": {
+    "bytes": 55296000,
+    "sha256": "366902322605baa68f674dfe157225488ff3b2d1ae781bce776c7dbb8420cba6"
+  },
+  "12B_pan_off/12B_pan_off_gyro.csv": {
+    "bytes": 122296,
+    "sha256": "57a5da7277d1fa1287fc2cd2b8bd3e6c100559cb34115168c07ab05447a862c9"
+  },
+  "12B_pan_off/capture_spec.json": {
+    "bytes": 312,
+    "sha256": "83b2d0449b975b6e8dcab157b92ad942803e388776168e2d3c40ce584556548d"
+  },
+  "12B_pan_off/ch12_video.json": {
+    "bytes": 75117,
+    "sha256": "f7d93244f7acb0509232bf2312c3757bfc24894d04d1e74baa98169a38e08223"
+  },
+  "12B_pan_off/device_info.json": {
+    "bytes": 381,
+    "sha256": "9b9ce1ec9b3ca010acb531309d5365d1bff6e4bf40a566231ef8e88c1b42c00a"
+  },
+  "12B_pan_off/dumpsys_media_camera.txt": {
+    "bytes": 391517,
+    "sha256": "9e318a03af39f136a211292388302b07ad94fa1207109f01803e34deef071530"
+  },
+  "12B_pan_off/preview_strip.png": {
+    "bytes": 808859,
+    "sha256": "0c0a410f5ecbae5e6d81b495ce73d1e47af57c5f4aeb59a8fedd8bccd3b6f7df"
+  },
+  "12B_pan_off/status.json": {
+    "bytes": 174,
+    "sha256": "4b036eb621b52e28c9f457edb48d4197a615dbc500a40828490bdea9d1a1374b"
+  },
+  "12C_static_ois_eis/12C_static_ois_eis_frames_i420.bin": {
+    "bytes": 55296000,
+    "sha256": "d3595c6ddbb445dc7b31778d28aab31d2196eeb6c2fb8ea2bb644421d254274f"
+  },
+  "12C_static_ois_eis/12C_static_ois_eis_gyro.csv": {
+    "bytes": 122519,
+    "sha256": "030d77b115124622e75ed5464a69c423b9f31da440f609d5fb2f8cfa6e44c720"
+  },
+  "12C_static_ois_eis/capture_spec.json": {
+    "bytes": 327,
+    "sha256": "a32ac8b5b95c59923de00f8b399995473e3e54415e4c3a0c4e25da1b2c64bde3"
+  },
+  "12C_static_ois_eis/ch12_video.json": {
+    "bytes": 75138,
+    "sha256": "c9fb4af996216ec5abf1b5aefe4958668c4f86fbd9641803ccdec2ffd56110fd"
+  },
+  "12C_static_ois_eis/device_info.json": {
+    "bytes": 381,
+    "sha256": "9b9ce1ec9b3ca010acb531309d5365d1bff6e4bf40a566231ef8e88c1b42c00a"
+  },
+  "12C_static_ois_eis/dumpsys_media_camera.txt": {
+    "bytes": 391085,
+    "sha256": "54721e19eff2519852615a5f68704b282d904fc372fdbb8336b7de24332661f4"
+  },
+  "12C_static_ois_eis/preview_strip.png": {
+    "bytes": 862640,
+    "sha256": "ee109d75e153dc4c9b7f993ca61e16d50e328b75158635f3ce3298282b4e6c05"
+  },
+  "12C_static_ois_eis/status.json": {
+    "bytes": 174,
+    "sha256": "0d51751dec29bf484311c8afeb99f40d5898d7792f350b50f8abd12d5f3a59dd"
+  },
+  "12D_fg_motion_off/12D_fg_motion_off_frames_i420.bin": {
+    "bytes": 55296000,
+    "sha256": "6fc3296cc91e5dc90f2a83e7ea29ebf5e8cf7d89cbad8e33dee4cb7737a6b941"
+  },
+  "12D_fg_motion_off/12D_fg_motion_off_gyro.csv": {
+    "bytes": 122509,
+    "sha256": "7743686e5eecd6ce558b937c054f280634601b79f196e6b794caeec7c2cf8993"
+  },
+  "12D_fg_motion_off/capture_spec.json": {
+    "bytes": 321,
+    "sha256": "06d792701ba830d4c3691f7578c8f63fb5634df1939967fcadb0dcd4fe344823"
+  },
+  "12D_fg_motion_off/ch12_video.json": {
+    "bytes": 75256,
+    "sha256": "4ae972fed83ad067c51b73dd92ff8bb56a0f9a41992ceb51fdbfe66eec371107"
+  },
+  "12D_fg_motion_off/device_info.json": {
+    "bytes": 381,
+    "sha256": "9b9ce1ec9b3ca010acb531309d5365d1bff6e4bf40a566231ef8e88c1b42c00a"
+  },
+  "12D_fg_motion_off/dumpsys_media_camera.txt": {
+    "bytes": 390789,
+    "sha256": "1e387d6a5f43f2ca7212e915b89848173e8e82f735a3ed4ab3779d8809720426"
+  },
+  "12D_fg_motion_off/preview_strip.png": {
+    "bytes": 638764,
+    "sha256": "3fda2a3dc757b32d62fbb8774866ed609f7bafdc698917ae8dba5e003ab40143"
+  },
+  "12D_fg_motion_off/status.json": {
+    "bytes": 174,
+    "sha256": "edf98293e994dcc48324d4b0418f0dfd0fdf368e69324da7a09d1c7d8c81f6fc"
+  },
+  "CH12_REPORT.md": {
+    "bytes": 2492,
+    "sha256": "62be2cce20a3f673360287552c6ae02c489398ef5977a4d0cab79c2cb7a185eb"
+  },
+  "ch12_a17_compact.npz": {
+    "bytes": 585854,
+    "sha256": "6953941a4fb0932e83c7fb86f6e43ca9ee6db57f57149452bb8936e4e271321f"
+  },
+  "ch12_clock_offset_sweep.csv": {
+    "bytes": 1614,
+    "sha256": "7dfb88c7eeda859b6350384b31c0ae8a010067a2cba926eaa5f9e97e7607dcb4"
+  },
+  "ch12_smoothing_ablation.csv": {
+    "bytes": 2139,
+    "sha256": "2bb369381b831780e0e8249477edfd5f1c69f5a5b818168b7e170d701e577396"
+  },
+  "ch12_summary.json": {
+    "bytes": 20109,
+    "sha256": "90eb3606139a2a1a02c4a50662fe95cb9c7e44e999ff28b4b79e7c577b8e6034"
+  },
+  "ch12_trajectories.csv": {
+    "bytes": 48236,
+    "sha256": "17cace8fa1b400e9b414534c46732b03a1aa08e8fddae1cfd6d6d6e8f0451967"
+  },
+  "device_info.json": {
+    "bytes": 381,
+    "sha256": "9b9ce1ec9b3ca010acb531309d5365d1bff6e4bf40a566231ef8e88c1b42c00a"
+  }
+}

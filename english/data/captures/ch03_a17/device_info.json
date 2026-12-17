@@ -1,0 +1,11 @@
+{
+  "serial": "<DEVICE_SERIAL>",
+  "ro.product.model": "<DEVICE_MODEL>",
+  "ro.product.device": "<DEVICE_NAME>",
+  "ro.product.manufacturer": "<MANUFACTURER>",
+  "ro.hardware": "<HARDWARE>",
+  "ro.board.platform": "<PLATFORM>",
+  "ro.build.version.release": "17",
+  "ro.build.version.sdk": "37",
+  "ro.build.fingerprint": "<BUILD_FINGERPRINT>"
+}

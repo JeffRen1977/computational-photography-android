@@ -1,0 +1,17 @@
+{
+  "chapter": "Chapter 13 (Android 17 Phone Image & Video Super-Resolution)",
+  "device": "Android 17 phone (API 37, serial <DEVICE_SERIAL>, device identifiers masked)",
+  "drive_parent_folder_id": "1CbyfWABftmKnuwg_DgoEf7HD7EhR10Cx",
+  "drive_chapter_folder_id": "1wcMLwP3mdtqFXJj10jU9I5oHRWR6ggzw",
+  "drive_chapter_folder_url": "https://drive.google.com/drive/folders/1wcMLwP3mdtqFXJj10jU9I5oHRWR6ggzw",
+  "files": {
+    "ch13_a17_dataset.tar.gz": {
+      "id": "1ZcTDPTo7Ks5jC2EjygRRZ1RGvA4Is9DJ",
+      "url": "https://drive.google.com/file/d/1ZcTDPTo7Ks5jC2EjygRRZ1RGvA4Is9DJ/view",
+      "size": "129.2 MB",
+      "bytes": 135494116,
+      "sha256": "7d50397fb34896c3947d22c602ffd2e640a4703ea0fb8236c55b8da1992dbf3a"
+    }
+  },
+  "local_cleanup": "Lightweight telemetry JSONs, CSV tables, compact NPZ clips, CH13_REPORT.md, manifest_sha256.json, and PNG figures retained locally; full RAW/telephoto/burst archive stored on Google Drive."
+}

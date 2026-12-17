@@ -1,0 +1,110 @@
+{
+  "10A_wide_uw_f01_p2.jpg": {
+    "bytes": 729317,
+    "sha256": "4e7683ad6eac5795c92365bf6a140102006f9dce8d3c7b52e5a6cf990f30702e"
+  },
+  "10A_wide_uw_f01_p3.jpg": {
+    "bytes": 806955,
+    "sha256": "3151d9abdcd6f5735e9f57f08541a2449e551ef21d419a31bf801028462eba8e"
+  },
+  "10A_wide_uw_f02_p2.jpg": {
+    "bytes": 896716,
+    "sha256": "d16abebb81ba388e4cf1f5780e1ead451534ab385028988aab257b6d1b99be3e"
+  },
+  "10A_wide_uw_f02_p3.jpg": {
+    "bytes": 782798,
+    "sha256": "0a2e1936f663c5bd26161133dbf4254dccd301130c5ed018ac795d226f5fd6ca"
+  },
+  "10A_wide_uw_f03_p2.jpg": {
+    "bytes": 888370,
+    "sha256": "2b24c084fcd0168992631a15eb259569649910c4d39b63a72a0f7a70c1fdd1e3"
+  },
+  "10A_wide_uw_f03_p3.jpg": {
+    "bytes": 900642,
+    "sha256": "eb40c6de8520ef298a6bc1cd2fc733392de9387fe046bcd87945f224dcedd715"
+  },
+  "10A_wide_uw_f04_p2.jpg": {
+    "bytes": 887813,
+    "sha256": "747550af351184ae9876f8d056aa529acb4a945d09b48e079077008509129511"
+  },
+  "10A_wide_uw_f04_p3.jpg": {
+    "bytes": 899586,
+    "sha256": "3c6d7c049d5621c806e44d01eb0e89a0aa36ec04cd8a1e114f11c5631c45db68"
+  },
+  "10A_wide_uw_f05_p2.jpg": {
+    "bytes": 890550,
+    "sha256": "22997641dcf8cb4cc2c0af5b8d75c02bad93fbe843729da309255493a22859e1"
+  },
+  "10A_wide_uw_f05_p3.jpg": {
+    "bytes": 489095,
+    "sha256": "e5d45fe5705112b90fbc4f532e89b7e7d8e324976706ad055e8e7d27426ccc70"
+  },
+  "10B_wide_tele_f01_p2.jpg": {
+    "bytes": 491177,
+    "sha256": "7d8dbf8a46753083211db0ffd9f2105e4f700bf46e7eb0e4e2986bf7a9b9c2ac"
+  },
+  "10B_wide_tele_f01_p4.jpg": {
+    "bytes": 412136,
+    "sha256": "6a1eec828bbd02df4ac7cca868212fce0f66f574d4bafa439e1d1c474f712d76"
+  },
+  "10B_wide_tele_f02_p2.jpg": {
+    "bytes": 698222,
+    "sha256": "f2840b475ba9b5b3fe13e36d0808fb592f7a91dd51e6c721cbe2c92796157f0e"
+  },
+  "10B_wide_tele_f02_p4.jpg": {
+    "bytes": 607016,
+    "sha256": "32fbcfcfb6594c338c9af4f57548f880e379345b71493c7633f26b6346ac92be"
+  },
+  "10B_wide_tele_f03_p2.jpg": {
+    "bytes": 845744,
+    "sha256": "78374b5ab2fc4aeff1ad1dc7684921f7a5e87501b31126441ebf0241d01b4297"
+  },
+  "10B_wide_tele_f03_p4.jpg": {
+    "bytes": 600906,
+    "sha256": "e60fe49b2c76be6af9add5f87ce7ac503578db1beb85f4987579b4a91d9f898d"
+  },
+  "CH10_REPORT.md": {
+    "bytes": 2466,
+    "sha256": "f71e5a3d68f6561a86d0a500c335e6c07b16cc8c2d6e6a77cc1d53914f72f3f7"
+  },
+  "capabilities.json": {
+    "bytes": 4701,
+    "sha256": "a78f1c9ba5589c561ad15c74a41ad2cb161dc9168417d11d0ea2247efc5005ef"
+  },
+  "capture_spec.json": {
+    "bytes": 367,
+    "sha256": "9842bfa41a51492092a0581014b27614125f04a58a0ea646b050c8cb058f71a6"
+  },
+  "ch10-stereo-regions.csv": {
+    "bytes": 306,
+    "sha256": "bd2a3e0d4ba11d6e7f9e2164b247d6efa607e79fff9fad7b6522f45a2c5a5929"
+  },
+  "ch10-sync-skew.csv": {
+    "bytes": 536,
+    "sha256": "fef40a3ffb2b6578d86335b659315fddbfc3d96e880a695912b9ffff132d213f"
+  },
+  "ch10_a17_rectified_pair.npz": {
+    "bytes": 88832,
+    "sha256": "e79a385197b696a0a9dba6882464df5182c6f177e4cc7d3c867b46faa296c429"
+  },
+  "ch10_multicam.json": {
+    "bytes": 22196,
+    "sha256": "f938f7254006c0aa57d1d0abe095eb31c72be29232a895c34d1231074c1c5dad"
+  },
+  "ch10_summary.json": {
+    "bytes": 5367,
+    "sha256": "247462004c4ac3370730296f8f58aef9b7640c4c118c921dfc9b10d8a7caba3a"
+  },
+  "device_info.json": {
+    "bytes": 381,
+    "sha256": "9b9ce1ec9b3ca010acb531309d5365d1bff6e4bf40a566231ef8e88c1b42c00a"
+  },
+  "dumpsys_media_camera.txt": {
+    "bytes": 392277,
+    "sha256": "a1bc107aedda77659dba5e39d1e30147f5263086f0a0060eb97306763841c01e"
+  },
+  "status.json": {
+    "bytes": 150,
+    "sha256": "0d25b8c8a1d2b27d3ab345ee6d0b533d73e246e55df167272304501ee9986ea2"
+  }
+}

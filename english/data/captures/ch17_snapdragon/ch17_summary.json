@@ -1,0 +1,296 @@
+{
+  "device": {
+    "device_label": "Snapdragon phone",
+    "serial": "<DEVICE_SERIAL>",
+    "ro.product.manufacturer": "<MANUFACTURER>",
+    "ro.product.model": "<MODEL>",
+    "ro.product.device": "<DEVICE>",
+    "ro.hardware": "<HARDWARE>",
+    "ro.board.platform": "<PLATFORM>",
+    "ro.build.version.release": "16",
+    "ro.build.version.sdk": "36",
+    "ro.build.fingerprint": "<BUILD_FINGERPRINT>"
+  },
+  "ort_version": "1.29.0",
+  "qnn_runtime_version": "2.42.0",
+  "htp_access_boundary": {
+    "requested_backend": "QNN_HTP_V81",
+    "actual_backend": "UNAVAILABLE_PERMISSION_BOUNDARY",
+    "reason": "On this Snapdragon phone (Android 16 SELinux Enforcing), /dev/fastrpc-cdsp is owned by system:system (crw-rw-r--); unprivileged APKs cannot open IDspService/CDSP session (libQnnHtpV81Stub -> libcdsprpc DspClient::openSession)."
+  },
+  "quicksr_matrix": [
+    {
+      "case": "sr_cpu_1t_fp32",
+      "model": "quicksr_fp32.onnx",
+      "requested_backend": "CPU_1T_FP32",
+      "actual_backend": "CPU_1T_FP32 (10 CPU nodes)",
+      "ok": true,
+      "init_ms": 10.93,
+      "first_call_ms": 277.51,
+      "median_ms": 253.49,
+      "p90_ms": 269.82,
+      "fps_median": 3.94,
+      "error": "",
+      "mae_vs_fp32": 1.9316752641884705e-08,
+      "max_abs_vs_fp32": 1.7881393432617188e-07,
+      "psnr_vs_fp32_db": 120.0,
+      "psnr_vs_gt_db": 39.72,
+      "shadow_mae_vs_fp32": 6.465197266436462e-09
+    },
+    {
+      "case": "sr_cpu_4t_fp32",
+      "model": "quicksr_fp32.onnx",
+      "requested_backend": "CPU_4T_FP32",
+      "actual_backend": "CPU_4T_FP32 (10 CPU nodes)",
+      "ok": true,
+      "init_ms": 4.1,
+      "first_call_ms": 199.39,
+      "median_ms": 217.54,
+      "p90_ms": 231.55,
+      "fps_median": 4.6,
+      "error": "",
+      "mae_vs_fp32": 1.9316752641884705e-08,
+      "max_abs_vs_fp32": 1.7881393432617188e-07,
+      "psnr_vs_fp32_db": 120.0,
+      "psnr_vs_gt_db": 39.72,
+      "shadow_mae_vs_fp32": 6.465197266436462e-09
+    },
+    {
+      "case": "sr_cpu_4t_w8a8",
+      "model": "quicksr_w8a8.onnx",
+      "requested_backend": "CPU_4T_W8A8",
+      "actual_backend": "CPU_4T_W8A8 (15 CPU nodes)",
+      "ok": true,
+      "init_ms": 6.97,
+      "first_call_ms": 86.26,
+      "median_ms": 71.86,
+      "p90_ms": 72.64,
+      "fps_median": 13.92,
+      "error": "",
+      "mae_vs_fp32": 0.0011975857196375728,
+      "max_abs_vs_fp32": 0.005304455757141113,
+      "psnr_vs_fp32_db": 56.75,
+      "psnr_vs_gt_db": 39.56,
+      "shadow_mae_vs_fp32": 0.0011530232150107622
+    },
+    {
+      "case": "sr_cpu_4t_w8a8_darkcal",
+      "model": "quicksr_w8a8_darkcal.onnx",
+      "requested_backend": "CPU_4T_W8A8_DARKCAL",
+      "actual_backend": "CPU_4T_W8A8_DARKCAL (15 CPU nodes)",
+      "ok": true,
+      "init_ms": 6.07,
+      "first_call_ms": 78.33,
+      "median_ms": 70.67,
+      "p90_ms": 71.42,
+      "fps_median": 14.15,
+      "error": "",
+      "mae_vs_fp32": 0.3807687759399414,
+      "max_abs_vs_fp32": 0.7159923315048218,
+      "psnr_vs_fp32_db": 6.95,
+      "psnr_vs_gt_db": 6.93,
+      "shadow_mae_vs_fp32": 0.004115201998502016
+    },
+    {
+      "case": "sr_cpu_4t_w8a16",
+      "model": "quicksr_w8a16.onnx",
+      "requested_backend": "CPU_4T_W8A16",
+      "actual_backend": "CPU_4T_W8A16 (42 CPU nodes)",
+      "ok": true,
+      "init_ms": 17.16,
+      "first_call_ms": 221.11,
+      "median_ms": 218.74,
+      "p90_ms": 224.09,
+      "fps_median": 4.57,
+      "error": "",
+      "mae_vs_fp32": 3.5451525036478415e-05,
+      "max_abs_vs_fp32": 0.00014400482177734375,
+      "psnr_vs_fp32_db": 87.36,
+      "psnr_vs_gt_db": 39.72,
+      "shadow_mae_vs_fp32": 3.544013816281222e-05
+    },
+    {
+      "case": "sr_qnn_gpu_adreno622",
+      "model": "quicksr_fp32.onnx",
+      "requested_backend": "QNN_GPU_ADRENO622",
+      "actual_backend": "QNN_GPU_ADRENO622 (100% QNN)",
+      "ok": true,
+      "init_ms": 615.72,
+      "first_call_ms": 122.93,
+      "median_ms": 77.36,
+      "p90_ms": 80.78,
+      "fps_median": 12.93,
+      "error": "",
+      "mae_vs_fp32": 2.041865876378779e-08,
+      "max_abs_vs_fp32": 1.7881393432617188e-07,
+      "psnr_vs_fp32_db": 120.0,
+      "psnr_vs_gt_db": 39.72,
+      "shadow_mae_vs_fp32": 6.8024834654067945e-09
+    },
+    {
+      "case": "sr_nnapi_fp32",
+      "model": "quicksr_fp32.onnx",
+      "requested_backend": "NNAPI_FP32",
+      "actual_backend": "NNAPI_INIT_FAILED",
+      "ok": false,
+      "init_ms": -1.0,
+      "first_call_ms": -1.0,
+      "median_ms": -1.0,
+      "p90_ms": -1.0,
+      "fps_median": 0.0,
+      "error": "OrtException: Error code - ORT_INVALID_ARGUMENT - message: This binary was not compiled with NNAPI support."
+    },
+    {
+      "case": "sr_qnn_htp_v81",
+      "model": "quicksr_w8a8.onnx",
+      "requested_backend": "QNN_HTP_V81",
+      "actual_backend": "UNAVAILABLE_PERMISSION_BOUNDARY",
+      "ok": false,
+      "init_ms": -1.0,
+      "first_call_ms": -1.0,
+      "median_ms": -1.0,
+      "p90_ms": -1.0,
+      "fps_median": 0.0,
+      "error": "On this Snapdragon phone (Android 16 SELinux Enforcing), /dev/fastrpc-cdsp is owned by system:system (crw-rw-r--); unprivileged APKs cannot open IDspService/CDSP session (libQnnHtpV81Stub -> libcdsprpc DspClient::openSession)."
+    }
+  ],
+  "lowlight_matrix": [
+    {
+      "case": "ll_cpu_4t_fp32",
+      "model": "lowlight_fp32.onnx",
+      "actual_backend": "CPU_4T_FP32 (9 CPU nodes)",
+      "ok": true,
+      "median_ms": 143.47,
+      "p90_ms": 148.64,
+      "mae_vs_fp32": 1.7479621305938053e-08,
+      "max_abs_vs_fp32": 1.7881393432617188e-07,
+      "psnr_vs_fp32_db": 120.0,
+      "psnr_vs_gt_db": 23.91,
+      "shadow_mae_vs_fp32": 7.376313782003763e-09
+    },
+    {
+      "case": "ll_cpu_4t_w8a8",
+      "model": "lowlight_w8a8.onnx",
+      "actual_backend": "CPU_4T_W8A8 (14 CPU nodes)",
+      "ok": true,
+      "median_ms": 53.93,
+      "p90_ms": 95.7,
+      "mae_vs_fp32": 0.0014639723813161254,
+      "max_abs_vs_fp32": 0.005586564540863037,
+      "psnr_vs_fp32_db": 54.79,
+      "psnr_vs_gt_db": 23.9,
+      "shadow_mae_vs_fp32": 0.0014873289037495852
+    },
+    {
+      "case": "ll_cpu_4t_w8a16",
+      "model": "lowlight_w8a16.onnx",
+      "actual_backend": "CPU_4T_W8A16 (47 CPU nodes)",
+      "ok": true,
+      "median_ms": 159.75,
+      "p90_ms": 167.21,
+      "mae_vs_fp32": 0.00029525920399464667,
+      "max_abs_vs_fp32": 0.0011824369430541992,
+      "psnr_vs_fp32_db": 68.01,
+      "psnr_vs_gt_db": 23.91,
+      "shadow_mae_vs_fp32": 0.00021261705842334777
+    },
+    {
+      "case": "ll_qnn_gpu_fp32",
+      "model": "lowlight_fp32.onnx",
+      "actual_backend": "QNN_GPU_FP32 (100% QNN)",
+      "ok": true,
+      "median_ms": 88.01,
+      "p90_ms": 91.71,
+      "mae_vs_fp32": 1.2437179286450828e-08,
+      "max_abs_vs_fp32": 1.7881393432617188e-07,
+      "psnr_vs_fp32_db": 120.0,
+      "psnr_vs_gt_db": 23.91,
+      "shadow_mae_vs_fp32": 5.33831645554983e-09
+    }
+  ],
+  "fallback_surgery": {
+    "rows": [
+      {
+        "case": "fb_unoptimized_qnn_gpu",
+        "model": "quicksr_fallback.onnx",
+        "actual_backend": "QNN_GPU (HYBRID: 1 QNN, 1 CPU)",
+        "profiler_node_providers": {
+          "QNNExecutionProvider": 1,
+          "CPUExecutionProvider": 1
+        },
+        "init_ms": 771.21,
+        "median_ms": 317.52,
+        "p90_ms": 393.26
+      },
+      {
+        "case": "fb_optimized_qnn_gpu",
+        "model": "quicksr_fp32.onnx",
+        "actual_backend": "QNN_GPU (100% QNN)",
+        "profiler_node_providers": {
+          "QNNExecutionProvider": 1
+        },
+        "init_ms": 643.82,
+        "median_ms": 81.45,
+        "p90_ms": 84.57
+      }
+    ],
+    "speedup": 3.9
+  },
+  "end_to_end_budget": [
+    {
+      "route": "CPU 1-Thread FP32",
+      "camera2_acquire_ms": 60.48,
+      "preprocess_ms": 2.56,
+      "inference_ms": 253.49,
+      "postprocess_ms": 7.46,
+      "total_ms": 323.99,
+      "speedup_vs_cpu1t": 1.0
+    },
+    {
+      "route": "CPU 4-Thread FP32",
+      "camera2_acquire_ms": 60.48,
+      "preprocess_ms": 2.56,
+      "inference_ms": 217.54,
+      "postprocess_ms": 7.46,
+      "total_ms": 288.04,
+      "speedup_vs_cpu1t": 1.12
+    },
+    {
+      "route": "QNN Adreno 622 GPU",
+      "camera2_acquire_ms": 60.48,
+      "preprocess_ms": 2.56,
+      "inference_ms": 77.36,
+      "postprocess_ms": 7.46,
+      "total_ms": 147.86,
+      "speedup_vs_cpu1t": 2.19
+    },
+    {
+      "route": "CPU 4-Thread W8A8",
+      "camera2_acquire_ms": 60.48,
+      "preprocess_ms": 2.56,
+      "inference_ms": 71.86,
+      "postprocess_ms": 7.46,
+      "total_ms": 142.36,
+      "speedup_vs_cpu1t": 2.28
+    },
+    {
+      "route": "Ideal 0 ms Inference (Amdahl Limit)",
+      "camera2_acquire_ms": 60.48,
+      "preprocess_ms": 2.56,
+      "inference_ms": 0.0,
+      "postprocess_ms": 7.46,
+      "total_ms": 70.5,
+      "speedup_vs_cpu1t": 4.6
+    }
+  ],
+  "sustained_45s": {
+    "cpu_4t_total_frames": 237,
+    "cpu_4t_avg_fps": 5.27,
+    "cpu_4t_peak_cpu_C": 45.3,
+    "qnn_gpu_total_frames": 574,
+    "qnn_gpu_avg_fps": 12.76,
+    "qnn_gpu_peak_cpu_C": 44.6,
+    "qnn_gpu_peak_gpu_C": 38.4,
+    "sustained_throughput_ratio": 2.42
+  }
+}

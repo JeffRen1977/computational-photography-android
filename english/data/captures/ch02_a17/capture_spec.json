@@ -1,0 +1,146 @@
+{
+  "mode": "capture",
+  "dump_capabilities": true,
+  "camera_id": "0",
+  "raw": true,
+  "dng": false,
+  "jpeg": true,
+  "yuv": false,
+  "max_images": 4,
+  "warmup_frames": 8,
+  "shots": [
+    {
+      "label": "2A_auto_baseline",
+      "ae_mode": "AUTO",
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "AUTO",
+      "count": 1
+    },
+    {
+      "label": "2B_iso100_0p041ms_dark",
+      "ae_mode": "OFF",
+      "exposure_ns": 41000,
+      "iso": 100,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 2
+    },
+    {
+      "label": "2B_iso100_5ms",
+      "ae_mode": "OFF",
+      "exposure_ns": 5000000,
+      "iso": 100,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 2
+    },
+    {
+      "label": "2B_iso100_15ms",
+      "ae_mode": "OFF",
+      "exposure_ns": 15000000,
+      "iso": 100,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 2
+    },
+    {
+      "label": "2B_iso100_40ms",
+      "ae_mode": "OFF",
+      "exposure_ns": 40000000,
+      "iso": 100,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 2
+    },
+    {
+      "label": "2B_iso100_60ms",
+      "ae_mode": "OFF",
+      "exposure_ns": 60000000,
+      "iso": 100,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 2
+    },
+    {
+      "label": "2B_iso100_120ms_clip",
+      "ae_mode": "OFF",
+      "exposure_ns": 120000000,
+      "iso": 100,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 2
+    },
+    {
+      "label": "2B_iso400_0p041ms_dark",
+      "ae_mode": "OFF",
+      "exposure_ns": 41000,
+      "iso": 400,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 2
+    },
+    {
+      "label": "2B_iso400_2ms",
+      "ae_mode": "OFF",
+      "exposure_ns": 2000000,
+      "iso": 400,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 2
+    },
+    {
+      "label": "2B_iso400_5ms",
+      "ae_mode": "OFF",
+      "exposure_ns": 5000000,
+      "iso": 400,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 2
+    },
+    {
+      "label": "2B_iso400_10ms",
+      "ae_mode": "OFF",
+      "exposure_ns": 10000000,
+      "iso": 400,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 2
+    },
+    {
+      "label": "2B_iso400_15ms",
+      "ae_mode": "OFF",
+      "exposure_ns": 15000000,
+      "iso": 400,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 2
+    },
+    {
+      "label": "2B_iso400_35ms_clip",
+      "ae_mode": "OFF",
+      "exposure_ns": 35000000,
+      "iso": 400,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 2
+    },
+    {
+      "label": "2C_iso1600_2p5ms",
+      "ae_mode": "OFF",
+      "exposure_ns": 2500000,
+      "iso": 1600,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 2
+    },
+    {
+      "label": "2D_fpn_iso400_10ms",
+      "ae_mode": "OFF",
+      "exposure_ns": 10000000,
+      "iso": 400,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 6
+    }
+  ]
+}

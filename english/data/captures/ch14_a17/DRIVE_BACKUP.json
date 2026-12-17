@@ -1,0 +1,17 @@
+{
+  "chapter": "Chapter 14 (Android 17 Phone Learning-Based ISP & Neural Imaging)",
+  "device": "Android 17 phone (API 37, serial <DEVICE_SERIAL>, device identifiers masked)",
+  "drive_parent_folder_id": "1CbyfWABftmKnuwg_DgoEf7HD7EhR10Cx",
+  "drive_chapter_folder_id": "1MwoQO4gOMZB5XXuT7jkYF4hpxrF__0JG",
+  "drive_chapter_folder_url": "https://drive.google.com/drive/folders/1MwoQO4gOMZB5XXuT7jkYF4hpxrF__0JG",
+  "files": {
+    "ch14_a17_dataset.tar.gz": {
+      "id": "1APDyLEv1TNyzTOAzFn500oKIEUIVp6ll",
+      "url": "https://drive.google.com/file/d/1APDyLEv1TNyzTOAzFn500oKIEUIVp6ll/view",
+      "size": "216.5 MB",
+      "bytes": 227067977,
+      "sha256": "51de25ed7c2453e1d5bcf9941733bf5deddfded51152619ad403e877768560ce"
+    }
+  },
+  "local_cleanup": "Lightweight telemetry JSONs, CSV tables, compact NPZ crops, CH14_REPORT.md, manifest_sha256.json, and PNG figures retained locally; full RAW/JPEG/DNG archive stored on Google Drive."
+}

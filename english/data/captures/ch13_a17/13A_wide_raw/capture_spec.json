@@ -1,0 +1,19 @@
+{
+  "mode": "capture",
+  "camera_id": "0",
+  "raw": true,
+  "dng": false,
+  "jpeg": true,
+  "yuv": false,
+  "warmup_frames": 8,
+  "dump_capabilities": true,
+  "shots": [
+    {
+      "label": "13A_wide_ref",
+      "count": 4,
+      "ae_mode": "AUTO",
+      "af_mode": "AUTO",
+      "awb_mode": "AUTO"
+    }
+  ]
+}

@@ -1,0 +1,806 @@
+{
+  "logical_camera_id": "0",
+  "calibration": {
+    "logical_id": "0",
+    "sensor_sync_type": 0,
+    "sensor_sync_type_name": "APPROXIMATE",
+    "physical_ids": [
+      "2",
+      "3",
+      "4"
+    ],
+    "logical": {
+      "camera_id": "0",
+      "timestamp_source": 1,
+      "lens_facing": 1,
+      "min_focus_distance": 9.523809,
+      "hyperfocal_distance": 0.16937616,
+      "pose_reference": 0,
+      "active_array_size": [
+        0,
+        0,
+        4080,
+        3064
+      ],
+      "physical_size_mm": [
+        9.792,
+        7.3536
+      ],
+      "focal_lengths_mm": [
+        6.900000095367432
+      ],
+      "apertures": [
+        1.6799999475479126
+      ],
+      "intrinsic_calibration": [
+        2837.44970703125,
+        2837.44970703125,
+        2048.7724609375,
+        1524.2042236328125,
+        0
+      ],
+      "distortion": [
+        0.10097600519657135,
+        -0.18970175087451935,
+        0.1466473788022995,
+        0,
+        0
+      ],
+      "pose_translation": [
+        0,
+        0,
+        0
+      ],
+      "pose_rotation": [
+        -0.7071067690849304,
+        0.7071067690849304,
+        0,
+        0
+      ],
+      "jpeg_sizes": [
+        "4032x3024",
+        "4000x3000",
+        "4032x2268",
+        "3840x2160",
+        "4000x2000",
+        "3264x2448",
+        "3264x1836",
+        "2560x1920",
+        "2688x1512",
+        "1920x1920",
+        "2560x1280",
+        "2048x1536",
+        "1920x1440",
+        "1920x1080",
+        "4080x3064"
+      ]
+    },
+    "physical": {
+      "2": {
+        "camera_id": "2",
+        "timestamp_source": 1,
+        "lens_facing": 1,
+        "min_focus_distance": 9.523809,
+        "hyperfocal_distance": 0.16937616,
+        "pose_reference": 0,
+        "active_array_size": [
+          0,
+          0,
+          4080,
+          3064
+        ],
+        "physical_size_mm": [
+          9.792,
+          7.3536
+        ],
+        "focal_lengths_mm": [
+          6.900000095367432
+        ],
+        "apertures": [
+          1.6799999475479126
+        ],
+        "intrinsic_calibration": [
+          2837.44970703125,
+          2837.44970703125,
+          2048.7724609375,
+          1524.2042236328125,
+          0
+        ],
+        "distortion": [
+          0.10097600519657135,
+          -0.18970175087451935,
+          0.1466473788022995,
+          0,
+          0
+        ],
+        "pose_translation": [
+          0,
+          0,
+          0
+        ],
+        "pose_rotation": [
+          -0.7071067690849304,
+          0.7071067690849304,
+          0,
+          0
+        ],
+        "jpeg_sizes": [
+          "4032x3024",
+          "4000x3000",
+          "4032x2268",
+          "3840x2160",
+          "4000x2000",
+          "3264x2448",
+          "3264x1836",
+          "2560x1920",
+          "2688x1512",
+          "1920x1920",
+          "2560x1280",
+          "2048x1536",
+          "1920x1440",
+          "1920x1080",
+          "1600x1200",
+          "1920x960",
+          "1792x1008",
+          "1440x1080",
+          "1344x1008",
+          "1280x960",
+          "1080x1080",
+          "1280x720",
+          "1024x768",
+          "1024x576",
+          "800x600",
+          "720x480",
+          "640x480",
+          "640x360",
+          "352x288",
+          "320x240",
+          "176x144",
+          "4080x3064"
+        ]
+      },
+      "3": {
+        "camera_id": "3",
+        "timestamp_source": 1,
+        "lens_facing": 1,
+        "min_focus_distance": 50,
+        "hyperfocal_distance": 1.1665524,
+        "pose_reference": 0,
+        "active_array_size": [
+          0,
+          0,
+          4032,
+          3024
+        ],
+        "physical_size_mm": [
+          5.6448,
+          4.2336
+        ],
+        "focal_lengths_mm": [
+          2.0199999809265137
+        ],
+        "apertures": [
+          1.7000000476837158
+        ],
+        "intrinsic_calibration": [
+          1410.6300048828125,
+          1410.6300048828125,
+          2033.8521728515625,
+          1532.4830322265625,
+          0
+        ],
+        "distortion": [
+          -0.0014693549601361156,
+          0.0036448128521442413,
+          -0.001202626503072679,
+          0.0011536282254382968,
+          8.9627894340083E-5
+        ],
+        "pose_translation": [
+          -0.01678926683962345,
+          5.809003778267652E-5,
+          8.672816911712289E-4
+        ],
+        "pose_rotation": [
+          0.7083947062492371,
+          -0.7058162093162537,
+          -6.23691885266453E-4,
+          -1.3334069808479398E-4
+        ],
+        "jpeg_sizes": [
+          "4032x3024",
+          "4000x3000",
+          "4032x2268",
+          "3840x2160",
+          "4000x2000",
+          "3264x2448",
+          "3264x1836",
+          "2560x1920",
+          "2688x1512",
+          "1920x1920",
+          "2560x1280",
+          "2048x1536",
+          "1920x1440",
+          "1920x1080",
+          "1600x1200",
+          "1920x960",
+          "1792x1008",
+          "1440x1080",
+          "1344x1008",
+          "1280x960",
+          "1080x1080",
+          "1280x720",
+          "1024x768",
+          "1024x576",
+          "800x600",
+          "720x480",
+          "640x480",
+          "640x360",
+          "352x288",
+          "320x240",
+          "176x144"
+        ]
+      },
+      "4": {
+        "camera_id": "4",
+        "timestamp_source": 1,
+        "lens_facing": 1,
+        "min_focus_distance": 3.3333333,
+        "hyperfocal_distance": 0.023851113,
+        "pose_reference": 0,
+        "active_array_size": [
+          0,
+          0,
+          4032,
+          3024
+        ],
+        "physical_size_mm": [
+          6.4512,
+          4.8384
+        ],
+        "focal_lengths_mm": [
+          19.520000457763672
+        ],
+        "apertures": [
+          2.8399999141693115
+        ],
+        "intrinsic_calibration": [
+          12356.701171875,
+          12356.701171875,
+          2055.842529296875,
+          1538.5179443359375,
+          0
+        ],
+        "distortion": [
+          0.3302028179168701,
+          1.423876166343689,
+          24.029399871826172,
+          0,
+          0
+        ],
+        "pose_translation": [
+          -0.030053719878196716,
+          -0.00234676874242723,
+          0.005755829159170389
+        ],
+        "pose_rotation": [
+          0.724195122718811,
+          -0.6887742280960083,
+          0.033571891486644745,
+          0.0021069340873509645
+        ],
+        "jpeg_sizes": [
+          "4032x3024",
+          "4000x3000",
+          "4032x2268",
+          "3840x2160",
+          "4000x2000",
+          "3264x2448",
+          "3264x1836",
+          "2560x1920",
+          "2688x1512",
+          "1920x1920",
+          "2560x1280",
+          "2048x1536",
+          "1920x1440",
+          "1920x1080",
+          "1600x1200",
+          "1920x960",
+          "1792x1008",
+          "1440x1080",
+          "1344x1008",
+          "1280x960",
+          "1080x1080",
+          "1280x720",
+          "1024x768",
+          "1024x576",
+          "800x600",
+          "720x480",
+          "640x480",
+          "640x360",
+          "352x288",
+          "320x240",
+          "176x144"
+        ]
+      }
+    }
+  },
+  "pairs": [
+    {
+      "label": "10A_wide_uw",
+      "phys_a": "2",
+      "phys_b": "3",
+      "size_a": "2048x1536",
+      "size_b": "2048x1536",
+      "simultaneous": true,
+      "frames": [
+        {
+          "index": 0,
+          "ok_a": true,
+          "ok_b": true,
+          "file_a": "10A_wide_uw_f01_p2.jpg",
+          "bytes_a": 729317,
+          "file_b": "10A_wide_uw_f01_p3.jpg",
+          "bytes_b": 806955,
+          "logical_result": {
+            "SENSOR_TIMESTAMP_ns": 69404320223583,
+            "SENSOR_EXPOSURE_TIME_ns": 12938640,
+            "SENSOR_SENSITIVITY": 149,
+            "LENS_FOCUS_DISTANCE": 3.1672792,
+            "LENS_FOCAL_LENGTH": 6.9,
+            "CONTROL_AE_STATE": 1,
+            "CONTROL_AF_STATE": 1,
+            "COLOR_CORRECTION_GAINS": [
+              1.9188107252120972,
+              1,
+              1,
+              1.9379174709320068
+            ]
+          },
+          "physical_results": {
+            "2": {
+              "SENSOR_TIMESTAMP_ns": 69404320223583,
+              "SENSOR_EXPOSURE_TIME_ns": 12938640,
+              "SENSOR_SENSITIVITY": 149,
+              "LENS_FOCUS_DISTANCE": 3.1672792,
+              "LENS_FOCAL_LENGTH": 6.9,
+              "CONTROL_AE_STATE": 1,
+              "CONTROL_AF_STATE": 1,
+              "COLOR_CORRECTION_GAINS": [
+                1.9188107252120972,
+                1,
+                1,
+                1.9379174709320068
+              ]
+            },
+            "3": {
+              "SENSOR_TIMESTAMP_ns": 69404321246529,
+              "SENSOR_EXPOSURE_TIME_ns": 12954220,
+              "SENSOR_SENSITIVITY": 156,
+              "LENS_FOCUS_DISTANCE": 3.0914304,
+              "LENS_FOCAL_LENGTH": 2.02,
+              "CONTROL_AE_STATE": 1,
+              "CONTROL_AF_STATE": 1,
+              "COLOR_CORRECTION_GAINS": [
+                1.8107579946517944,
+                1,
+                1,
+                1.9913767576217651
+              ]
+            }
+          },
+          "timestamp_skew_ms": -1.022946
+        },
+        {
+          "index": 1,
+          "ok_a": true,
+          "ok_b": true,
+          "file_a": "10A_wide_uw_f02_p2.jpg",
+          "bytes_a": 896716,
+          "file_b": "10A_wide_uw_f02_p3.jpg",
+          "bytes_b": 782798,
+          "logical_result": {
+            "SENSOR_TIMESTAMP_ns": 69404625624977,
+            "SENSOR_EXPOSURE_TIME_ns": 7665840,
+            "SENSOR_SENSITIVITY": 268,
+            "LENS_FOCUS_DISTANCE": 2.1678894,
+            "LENS_FOCAL_LENGTH": 6.9,
+            "CONTROL_AE_STATE": 1,
+            "CONTROL_AF_STATE": 2,
+            "COLOR_CORRECTION_GAINS": [
+              1.9309998750686646,
+              1,
+              1,
+              1.941609501838684
+            ]
+          },
+          "physical_results": {
+            "2": {
+              "SENSOR_TIMESTAMP_ns": 69404625624977,
+              "SENSOR_EXPOSURE_TIME_ns": 7665840,
+              "SENSOR_SENSITIVITY": 268,
+              "LENS_FOCUS_DISTANCE": 2.1678894,
+              "LENS_FOCAL_LENGTH": 6.9,
+              "CONTROL_AE_STATE": 1,
+              "CONTROL_AF_STATE": 2,
+              "COLOR_CORRECTION_GAINS": [
+                1.9309998750686646,
+                1,
+                1,
+                1.941609501838684
+              ]
+            },
+            "3": {
+              "SENSOR_TIMESTAMP_ns": 69404626263667,
+              "SENSOR_EXPOSURE_TIME_ns": 7673410,
+              "SENSOR_SENSITIVITY": 281,
+              "LENS_FOCUS_DISTANCE": 2.2696435,
+              "LENS_FOCAL_LENGTH": 2.02,
+              "CONTROL_AE_STATE": 1,
+              "CONTROL_AF_STATE": 1,
+              "COLOR_CORRECTION_GAINS": [
+                1.8248083591461182,
+                1,
+                1,
+                1.9969526529312134
+              ]
+            }
+          },
+          "timestamp_skew_ms": -0.63869
+        },
+        {
+          "index": 2,
+          "ok_a": true,
+          "ok_b": true,
+          "file_a": "10A_wide_uw_f03_p2.jpg",
+          "bytes_a": 888370,
+          "file_b": "10A_wide_uw_f03_p3.jpg",
+          "bytes_b": 900642,
+          "logical_result": {
+            "SENSOR_TIMESTAMP_ns": 69404900565770,
+            "SENSOR_EXPOSURE_TIME_ns": 33380880,
+            "SENSOR_SENSITIVITY": 61,
+            "LENS_FOCUS_DISTANCE": 2.1678894,
+            "LENS_FOCAL_LENGTH": 6.9,
+            "CONTROL_AE_STATE": 2,
+            "CONTROL_AF_STATE": 2,
+            "COLOR_CORRECTION_GAINS": [
+              1.9359456300735474,
+              1,
+              1,
+              1.9419869184494019
+            ]
+          },
+          "physical_results": {
+            "2": {
+              "SENSOR_TIMESTAMP_ns": 69404900565770,
+              "SENSOR_EXPOSURE_TIME_ns": 33380880,
+              "SENSOR_SENSITIVITY": 61,
+              "LENS_FOCUS_DISTANCE": 2.1678894,
+              "LENS_FOCAL_LENGTH": 6.9,
+              "CONTROL_AE_STATE": 2,
+              "CONTROL_AF_STATE": 2,
+              "COLOR_CORRECTION_GAINS": [
+                1.9359456300735474,
+                1,
+                1,
+                1.9419869184494019
+              ]
+            },
+            "3": {
+              "SENSOR_TIMESTAMP_ns": 69404901524945,
+              "SENSOR_EXPOSURE_TIME_ns": 33103330,
+              "SENSOR_SENSITIVITY": 65,
+              "LENS_FOCUS_DISTANCE": 2.2696435,
+              "LENS_FOCAL_LENGTH": 2.02,
+              "CONTROL_AE_STATE": 2,
+              "CONTROL_AF_STATE": 1,
+              "COLOR_CORRECTION_GAINS": [
+                1.8301547765731812,
+                1,
+                1,
+                1.996673822402954
+              ]
+            }
+          },
+          "timestamp_skew_ms": -0.959175
+        },
+        {
+          "index": 3,
+          "ok_a": true,
+          "ok_b": true,
+          "file_a": "10A_wide_uw_f04_p2.jpg",
+          "bytes_a": 887813,
+          "file_b": "10A_wide_uw_f04_p3.jpg",
+          "bytes_b": 899586,
+          "logical_result": {
+            "SENSOR_TIMESTAMP_ns": 69405236498062,
+            "SENSOR_EXPOSURE_TIME_ns": 33380880,
+            "SENSOR_SENSITIVITY": 61,
+            "LENS_FOCUS_DISTANCE": 2.1678894,
+            "LENS_FOCAL_LENGTH": 6.9,
+            "CONTROL_AE_STATE": 2,
+            "CONTROL_AF_STATE": 2,
+            "COLOR_CORRECTION_GAINS": [
+              1.9365156888961792,
+              1,
+              1,
+              1.9421850442886353
+            ]
+          },
+          "physical_results": {
+            "2": {
+              "SENSOR_TIMESTAMP_ns": 69405236498062,
+              "SENSOR_EXPOSURE_TIME_ns": 33380880,
+              "SENSOR_SENSITIVITY": 61,
+              "LENS_FOCUS_DISTANCE": 2.1678894,
+              "LENS_FOCAL_LENGTH": 6.9,
+              "CONTROL_AE_STATE": 2,
+              "CONTROL_AF_STATE": 2,
+              "COLOR_CORRECTION_GAINS": [
+                1.9365156888961792,
+                1,
+                1,
+                1.9421850442886353
+              ]
+            },
+            "3": {
+              "SENSOR_TIMESTAMP_ns": 69405237543617,
+              "SENSOR_EXPOSURE_TIME_ns": 33103330,
+              "SENSOR_SENSITIVITY": 65,
+              "LENS_FOCUS_DISTANCE": 2.2696435,
+              "LENS_FOCAL_LENGTH": 2.02,
+              "CONTROL_AE_STATE": 2,
+              "CONTROL_AF_STATE": 1,
+              "COLOR_CORRECTION_GAINS": [
+                1.8325754404067993,
+                1,
+                1,
+                1.9988923072814941
+              ]
+            }
+          },
+          "timestamp_skew_ms": -1.045555
+        },
+        {
+          "index": 4,
+          "ok_a": true,
+          "ok_b": true,
+          "file_a": "10A_wide_uw_f05_p2.jpg",
+          "bytes_a": 890550,
+          "file_b": "10A_wide_uw_f05_p3.jpg",
+          "bytes_b": 489095,
+          "logical_result": {
+            "SENSOR_TIMESTAMP_ns": 69405572430379,
+            "SENSOR_EXPOSURE_TIME_ns": 33380880,
+            "SENSOR_SENSITIVITY": 61,
+            "LENS_FOCUS_DISTANCE": 2.1678894,
+            "LENS_FOCAL_LENGTH": 6.9,
+            "CONTROL_AE_STATE": 2,
+            "CONTROL_AF_STATE": 2,
+            "COLOR_CORRECTION_GAINS": [
+              1.9375957250595093,
+              1,
+              1,
+              1.9426425695419312
+            ]
+          },
+          "physical_results": {
+            "2": {
+              "SENSOR_TIMESTAMP_ns": 69405572430379,
+              "SENSOR_EXPOSURE_TIME_ns": 33380880,
+              "SENSOR_SENSITIVITY": 61,
+              "LENS_FOCUS_DISTANCE": 2.1678894,
+              "LENS_FOCAL_LENGTH": 6.9,
+              "CONTROL_AE_STATE": 2,
+              "CONTROL_AF_STATE": 2,
+              "COLOR_CORRECTION_GAINS": [
+                1.9375957250595093,
+                1,
+                1,
+                1.9426425695419312
+              ]
+            },
+            "3": {
+              "SENSOR_TIMESTAMP_ns": 69405578536091,
+              "SENSOR_EXPOSURE_TIME_ns": 33103330,
+              "SENSOR_SENSITIVITY": 65,
+              "LENS_FOCUS_DISTANCE": 2.2696435,
+              "LENS_FOCAL_LENGTH": 2.02,
+              "CONTROL_AE_STATE": 2,
+              "CONTROL_AF_STATE": 1,
+              "COLOR_CORRECTION_GAINS": [
+                1.834454894065857,
+                1,
+                1,
+                1.9994136095046997
+              ]
+            }
+          },
+          "timestamp_skew_ms": -6.105712
+        }
+      ]
+    },
+    {
+      "label": "10B_wide_tele",
+      "phys_a": "2",
+      "phys_b": "4",
+      "size_a": "2048x1536",
+      "size_b": "2048x1536",
+      "simultaneous": true,
+      "frames": [
+        {
+          "index": 0,
+          "ok_a": true,
+          "ok_b": true,
+          "file_a": "10B_wide_tele_f01_p2.jpg",
+          "bytes_a": 491177,
+          "file_b": "10B_wide_tele_f01_p4.jpg",
+          "bytes_b": 412136,
+          "logical_result": {
+            "SENSOR_TIMESTAMP_ns": 69406442874335,
+            "SENSOR_EXPOSURE_TIME_ns": 11295960,
+            "SENSOR_SENSITIVITY": 168,
+            "LENS_FOCUS_DISTANCE": 0.25554484,
+            "LENS_FOCAL_LENGTH": 6.9,
+            "CONTROL_AE_STATE": 2,
+            "CONTROL_AF_STATE": 1,
+            "COLOR_CORRECTION_GAINS": [
+              1.9405977725982666,
+              1,
+              1,
+              1.948388934135437
+            ]
+          },
+          "physical_results": {
+            "2": {
+              "SENSOR_TIMESTAMP_ns": 69406442874335,
+              "SENSOR_EXPOSURE_TIME_ns": 11295960,
+              "SENSOR_SENSITIVITY": 168,
+              "LENS_FOCUS_DISTANCE": 0.25554484,
+              "LENS_FOCAL_LENGTH": 6.9,
+              "CONTROL_AE_STATE": 2,
+              "CONTROL_AF_STATE": 1,
+              "COLOR_CORRECTION_GAINS": [
+                1.9405977725982666,
+                1,
+                1,
+                1.948388934135437
+              ]
+            },
+            "4": {
+              "SENSOR_TIMESTAMP_ns": 69406430883374,
+              "SENSOR_EXPOSURE_TIME_ns": 23931585,
+              "SENSOR_SENSITIVITY": 242,
+              "LENS_FOCUS_DISTANCE": 0.25478682,
+              "LENS_FOCAL_LENGTH": 19.52,
+              "CONTROL_AE_STATE": 2,
+              "CONTROL_AF_STATE": 1,
+              "COLOR_CORRECTION_GAINS": [
+                1.8054442405700684,
+                1,
+                1,
+                1.899566888809204
+              ]
+            }
+          },
+          "timestamp_skew_ms": 11.990961
+        },
+        {
+          "index": 1,
+          "ok_a": true,
+          "ok_b": true,
+          "file_a": "10B_wide_tele_f02_p2.jpg",
+          "bytes_a": 698222,
+          "file_b": "10B_wide_tele_f02_p4.jpg",
+          "bytes_b": 607016,
+          "logical_result": {
+            "SENSOR_TIMESTAMP_ns": 69406743793849,
+            "SENSOR_EXPOSURE_TIME_ns": 10342800,
+            "SENSOR_SENSITIVITY": 194,
+            "LENS_FOCUS_DISTANCE": 3.1672792,
+            "LENS_FOCAL_LENGTH": 6.9,
+            "CONTROL_AE_STATE": 1,
+            "CONTROL_AF_STATE": 2,
+            "COLOR_CORRECTION_GAINS": [
+              1.9425045251846313,
+              1,
+              1,
+              1.946300745010376
+            ]
+          },
+          "physical_results": {
+            "2": {
+              "SENSOR_TIMESTAMP_ns": 69406743793849,
+              "SENSOR_EXPOSURE_TIME_ns": 10342800,
+              "SENSOR_SENSITIVITY": 194,
+              "LENS_FOCUS_DISTANCE": 3.1672792,
+              "LENS_FOCAL_LENGTH": 6.9,
+              "CONTROL_AE_STATE": 1,
+              "CONTROL_AF_STATE": 2,
+              "COLOR_CORRECTION_GAINS": [
+                1.9425045251846313,
+                1,
+                1,
+                1.946300745010376
+              ]
+            },
+            "4": {
+              "SENSOR_TIMESTAMP_ns": 69406731296306,
+              "SENSOR_EXPOSURE_TIME_ns": 23684643,
+              "SENSOR_SENSITIVITY": 260,
+              "LENS_FOCUS_DISTANCE": 2.542995,
+              "LENS_FOCAL_LENGTH": 19.52,
+              "CONTROL_AE_STATE": 1,
+              "CONTROL_AF_STATE": 1,
+              "COLOR_CORRECTION_GAINS": [
+                1.807238221168518,
+                1,
+                1,
+                1.8974887132644653
+              ]
+            }
+          },
+          "timestamp_skew_ms": 12.497543
+        },
+        {
+          "index": 2,
+          "ok_a": true,
+          "ok_b": true,
+          "file_a": "10B_wide_tele_f03_p2.jpg",
+          "bytes_a": 845744,
+          "file_b": "10B_wide_tele_f03_p4.jpg",
+          "bytes_b": 600906,
+          "logical_result": {
+            "SENSOR_TIMESTAMP_ns": 69407021391349,
+            "SENSOR_EXPOSURE_TIME_ns": 33320040,
+            "SENSOR_SENSITIVITY": 59,
+            "LENS_FOCUS_DISTANCE": 2.209812,
+            "LENS_FOCAL_LENGTH": 6.9,
+            "CONTROL_AE_STATE": 2,
+            "CONTROL_AF_STATE": 2,
+            "COLOR_CORRECTION_GAINS": [
+              1.9430865049362183,
+              1,
+              1,
+              1.9430102109909058
+            ]
+          },
+          "physical_results": {
+            "2": {
+              "SENSOR_TIMESTAMP_ns": 69407021391349,
+              "SENSOR_EXPOSURE_TIME_ns": 33320040,
+              "SENSOR_SENSITIVITY": 59,
+              "LENS_FOCUS_DISTANCE": 2.209812,
+              "LENS_FOCAL_LENGTH": 6.9,
+              "CONTROL_AE_STATE": 2,
+              "CONTROL_AF_STATE": 2,
+              "COLOR_CORRECTION_GAINS": [
+                1.9430865049362183,
+                1,
+                1,
+                1.9430102109909058
+              ]
+            },
+            "4": {
+              "SENSOR_TIMESTAMP_ns": 69407022230807,
+              "SENSOR_EXPOSURE_TIME_ns": 33329907,
+              "SENSOR_SENSITIVITY": 182,
+              "LENS_FOCUS_DISTANCE": 2.542995,
+              "LENS_FOCAL_LENGTH": 19.52,
+              "CONTROL_AE_STATE": 2,
+              "CONTROL_AF_STATE": 1,
+              "COLOR_CORRECTION_GAINS": [
+                1.808987021446228,
+                1,
+                1,
+                1.89351224899292
+              ]
+            }
+          },
+          "timestamp_skew_ms": -0.839458
+        }
+      ]
+    }
+  ]
+}

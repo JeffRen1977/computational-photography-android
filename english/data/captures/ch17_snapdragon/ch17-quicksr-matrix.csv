@@ -1,0 +1,9 @@
+case,model,requested_backend,actual_backend,ok,init_ms,median_ms,p90_ms,fps,mae_vs_fp32,max_abs_vs_fp32,psnr_vs_fp32_db,psnr_vs_gt_db
+sr_cpu_1t_fp32,quicksr_fp32.onnx,CPU_1T_FP32,CPU_1T_FP32 (10 CPU nodes),True,10.93,253.49,269.82,3.94,0.000000,0.000000,120.0,39.72
+sr_cpu_4t_fp32,quicksr_fp32.onnx,CPU_4T_FP32,CPU_4T_FP32 (10 CPU nodes),True,4.1,217.54,231.55,4.6,0.000000,0.000000,120.0,39.72
+sr_cpu_4t_w8a8,quicksr_w8a8.onnx,CPU_4T_W8A8,CPU_4T_W8A8 (15 CPU nodes),True,6.97,71.86,72.64,13.92,0.001198,0.005304,56.75,39.56
+sr_cpu_4t_w8a8_darkcal,quicksr_w8a8_darkcal.onnx,CPU_4T_W8A8_DARKCAL,CPU_4T_W8A8_DARKCAL (15 CPU nodes),True,6.07,70.67,71.42,14.15,0.380769,0.715992,6.95,6.93
+sr_cpu_4t_w8a16,quicksr_w8a16.onnx,CPU_4T_W8A16,CPU_4T_W8A16 (42 CPU nodes),True,17.16,218.74,224.09,4.57,0.000035,0.000144,87.36,39.72
+sr_qnn_gpu_adreno622,quicksr_fp32.onnx,QNN_GPU_ADRENO622,QNN_GPU_ADRENO622 (100% QNN),True,615.72,77.36,80.78,12.93,0.000000,0.000000,120.0,39.72
+sr_nnapi_fp32,quicksr_fp32.onnx,NNAPI_FP32,NNAPI_INIT_FAILED,False,-1.0,-1.0,-1.0,0.0,,,,
+sr_qnn_htp_v81,quicksr_w8a8.onnx,QNN_HTP_V81,UNAVAILABLE_PERMISSION_BOUNDARY,False,-1.0,-1.0,-1.0,0.0,,,,

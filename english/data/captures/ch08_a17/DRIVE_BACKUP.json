@@ -1,0 +1,17 @@
+{
+  "chapter": "Chapter 08 (Android 17 Phone HDR Imaging & Tone Mapping)",
+  "device": "Android 17 phone (API 37, serial <DEVICE_SERIAL>, device identifiers masked)",
+  "drive_parent_folder_id": "1CbyfWABftmKnuwg_DgoEf7HD7EhR10Cx",
+  "drive_chapter_folder_id": "1-OqkNhPv6DWDDrbpSWFew2EM9qbQUF_t",
+  "drive_chapter_folder_url": "https://drive.google.com/drive/folders/1-OqkNhPv6DWDDrbpSWFew2EM9qbQUF_t",
+  "files": {
+    "ch08_a17_dataset.tar.gz": {
+      "id": "1EDmS38_etMAIsVuIxIP82LpgKfU4NM7w",
+      "url": "https://drive.google.com/file/d/1EDmS38_etMAIsVuIxIP82LpgKfU4NM7w/view",
+      "size": "200.0 MB",
+      "bytes": 209732890,
+      "sha256": "e4f54bbc3fb29fdfe8d68e2032228d1d33851719b617a7852bf4414f53eb831d"
+    }
+  },
+  "local_cleanup": "Lightweight telemetry JSONs, CSV tables, compact NPZ HDR bracket, CH08_REPORT.md, manifest_sha256.json, and PNG figures retained locally; full RAW/JPEG/DNG archive stored on Google Drive."
+}

@@ -1,0 +1,6 @@
+case_id,label,mse,psnr_db,bias_r,bias_g,bias_b,out_of_range
+matched_contract,Matched GBRG Contract,0.0002022,36.942,-0.00092,0.00118,-0.01487,0
+new_illum_with_meta,"New Light [1.6,0.8,0.6] + Meta",0.0002035,36.914,-0.0009,0.00119,-0.01486,0
+new_illum_no_meta,"New Light [1.6,0.8,0.6] No Meta (Ex. 14-12)",0.0208866,16.801,0.14145,-0.05514,-0.15948,0
+wrong_bayer_phase,"Wrong Bayer Phase (+1px BGGR, Ex. 14-3)",0.0302614,15.191,0.17206,-0.08815,0.14706,0
+wrong_black_level,"Wrong Black Level (b=0 vs 256, Ex. 14-4)",0.1769897,7.521,0.47942,0.31996,0.44173,17349

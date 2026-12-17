@@ -1,0 +1,246 @@
+{
+  "device": {
+    "device_label": "Android 17 phone (API 37)",
+    "serial": "<DEVICE_SERIAL>",
+    "ro.product.manufacturer": "<MANUFACTURER>",
+    "ro.product.model": "<MODEL>",
+    "ro.product.device": "<DEVICE>",
+    "ro.hardware": "<HARDWARE>",
+    "ro.board.platform": "<PLATFORM>",
+    "ro.build.version.release": "17",
+    "ro.build.version.sdk": "37",
+    "ro.build.fingerprint": "<BUILD_FINGERPRINT>"
+  },
+  "bracket_exposures_ms": [
+    1.987,
+    7.99,
+    31.982,
+    127.987,
+    511.989,
+    1023.978
+  ],
+  "capture_span_2ms_to_8ms_ms": 127.3,
+  "capture_span_full_6exp_ms": 4153.5,
+  "auto_ae_valid_pct": 46.32,
+  "auto_ae_low_pct": 51.52,
+  "auto_ae_sat_pct": 2.17,
+  "hdr_6exp_valid_coverage_pct": 92.14,
+  "hdr_6exp_multi_exposure_pct": 88.36,
+  "naive_unmasked_highlight_bias_pct": -42.99,
+  "shadow_noise_sigma_L": {
+    "single_32ms": 9.5e-06,
+    "equal_weight_32_128_512": 3.5e-06,
+    "precision_weight_32_128_512": 1.9e-06,
+    "snr_gain_equal_db": 8.6,
+    "snr_gain_precision_db": 13.98
+  },
+  "tone_mapping_rg_ratio_drift_pct": {
+    "u_bins": [
+      "0.25-0.5",
+      "0.5-1",
+      "1-2",
+      "2-4",
+      "4-8"
+    ],
+    "per_channel_reinhard": [
+      4.68,
+      4.36,
+      4.24,
+      6.91,
+      9.13
+    ],
+    "luminance_preserving_reinhard": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.12
+    ]
+  },
+  "real_a17_motion_ablation_32_128ms": {
+    "direct": {
+      "linear_radiance_rmse": 0.010641,
+      "rejected_pixels": 0,
+      "estimated_dx": 0,
+      "estimated_dy": 0,
+      "align_success": true
+    },
+    "aligned": {
+      "linear_radiance_rmse": 0.007096,
+      "rejected_pixels": 0,
+      "estimated_dx": 2,
+      "estimated_dy": 0,
+      "align_success": true
+    },
+    "fallback": {
+      "linear_radiance_rmse": 0.00218,
+      "rejected_pixels": 291,
+      "estimated_dx": 2,
+      "estimated_dy": 0,
+      "align_success": true
+    }
+  },
+  "synthetic_t09_hdr": {
+    "static": {
+      "direct": {
+        "linear_radiance_rmse": 0.014769,
+        "encoded_display_rmse": 0.013113,
+        "valid_fraction": 1.0,
+        "rejected_samples": 0
+      },
+      "aligned": {
+        "linear_radiance_rmse": 0.000987,
+        "encoded_display_rmse": 0.002996,
+        "valid_fraction": 1.0,
+        "rejected_samples": 0
+      },
+      "fallback": {
+        "linear_radiance_rmse": 0.000987,
+        "encoded_display_rmse": 0.002996,
+        "valid_fraction": 1.0,
+        "rejected_samples": 0
+      }
+    },
+    "motion": {
+      "direct": {
+        "linear_radiance_rmse": 0.019768,
+        "encoded_display_rmse": 0.017288,
+        "valid_fraction": 1.0,
+        "rejected_samples": 0
+      },
+      "aligned": {
+        "linear_radiance_rmse": 0.014062,
+        "encoded_display_rmse": 0.012592,
+        "valid_fraction": 1.0,
+        "rejected_samples": 0
+      },
+      "fallback": {
+        "linear_radiance_rmse": 0.000988,
+        "encoded_display_rmse": 0.003005,
+        "valid_fraction": 1.0,
+        "rejected_samples": 48
+      }
+    }
+  },
+  "bracket_rows": [
+    {
+      "label": "2 ms",
+      "exp_ms": 1.987,
+      "iso": 100,
+      "timestamp_offset_ms": 0.0,
+      "raw_mean": 0.01243,
+      "low_pct": 93.87,
+      "valid_pct": 6.13,
+      "sat_pct": 0.0,
+      "hi_roi_raw": 0.03939,
+      "hi_roi_rad_per_ms": 0.019819,
+      "hi_roi_jpeg": 0.27765,
+      "hi_roi_jpeg_per_ms": 0.1397,
+      "dark_roi_raw": 0.00013,
+      "dark_sigma_y": 0.000126,
+      "dark_sigma_L_per_ms": 6.32e-05
+    },
+    {
+      "label": "8 ms",
+      "exp_ms": 7.99,
+      "iso": 100,
+      "timestamp_offset_ms": 260.6,
+      "raw_mean": 0.04589,
+      "low_pct": 73.1,
+      "valid_pct": 26.59,
+      "sat_pct": 0.3,
+      "hi_roi_raw": 0.15865,
+      "hi_roi_rad_per_ms": 0.019855,
+      "hi_roi_jpeg": 0.63992,
+      "hi_roi_jpeg_per_ms": 0.080087,
+      "dark_roi_raw": 0.00047,
+      "dark_sigma_y": 0.000182,
+      "dark_sigma_L_per_ms": 2.28e-05
+    },
+    {
+      "label": "32 ms",
+      "exp_ms": 31.982,
+      "iso": 100,
+      "timestamp_offset_ms": 503.3,
+      "raw_mean": 0.16652,
+      "low_pct": 48.5,
+      "valid_pct": 47.9,
+      "sat_pct": 3.6,
+      "hi_roi_raw": 0.63876,
+      "hi_roi_rad_per_ms": 0.019973,
+      "hi_roi_jpeg": 0.96948,
+      "hi_roi_jpeg_per_ms": 0.030314,
+      "dark_roi_raw": 0.00203,
+      "dark_sigma_y": 0.000305,
+      "dark_sigma_L_per_ms": 9.5e-06
+    },
+    {
+      "label": "128 ms",
+      "exp_ms": 127.987,
+      "iso": 100,
+      "timestamp_offset_ms": 902.1,
+      "raw_mean": 0.3798,
+      "low_pct": 20.38,
+      "valid_pct": 57.93,
+      "sat_pct": 21.68,
+      "hi_roi_raw": 1.0,
+      "hi_roi_rad_per_ms": 0.007813,
+      "hi_roi_jpeg": 1.0,
+      "hi_roi_jpeg_per_ms": 0.007813,
+      "dark_roi_raw": 0.0083,
+      "dark_sigma_y": 0.000571,
+      "dark_sigma_L_per_ms": 4.5e-06
+    },
+    {
+      "label": "512 ms",
+      "exp_ms": 511.989,
+      "iso": 100,
+      "timestamp_offset_ms": 1799.6,
+      "raw_mean": 0.62,
+      "low_pct": 11.44,
+      "valid_pct": 44.61,
+      "sat_pct": 43.96,
+      "hi_roi_raw": 1.0,
+      "hi_roi_rad_per_ms": 0.001953,
+      "hi_roi_jpeg": 1.0,
+      "hi_roi_jpeg_per_ms": 0.001953,
+      "dark_roi_raw": 0.03346,
+      "dark_sigma_y": 0.001114,
+      "dark_sigma_L_per_ms": 2.2e-06
+    },
+    {
+      "label": "1024 ms",
+      "exp_ms": 1023.978,
+      "iso": 100,
+      "timestamp_offset_ms": 4153.5,
+      "raw_mean": 0.74235,
+      "low_pct": 7.83,
+      "valid_pct": 33.99,
+      "sat_pct": 58.18,
+      "hi_roi_raw": 1.0,
+      "hi_roi_rad_per_ms": 0.000977,
+      "hi_roi_jpeg": 1.0,
+      "hi_roi_jpeg_per_ms": 0.000977,
+      "dark_roi_raw": 0.06692,
+      "dark_sigma_y": 0.005799,
+      "dark_sigma_L_per_ms": 5.7e-06
+    },
+    {
+      "label": "Auto-AE",
+      "exp_ms": 11.093,
+      "iso": 251,
+      "timestamp_offset_ms": 8549.7,
+      "raw_mean": 0.14719,
+      "low_pct": 51.52,
+      "valid_pct": 46.32,
+      "sat_pct": 2.17,
+      "hi_roi_raw": 0.55627,
+      "hi_roi_rad_per_ms": 0.019978,
+      "hi_roi_jpeg": 0.96189,
+      "hi_roi_jpeg_per_ms": 0.0,
+      "dark_roi_raw": 0.00184,
+      "dark_sigma_y": 0.0,
+      "dark_sigma_L_per_ms": 0.0
+    }
+  ]
+}

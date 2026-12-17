@@ -1,0 +1,100 @@
+{
+  "mode": "capture",
+  "camera_id": "0",
+  "raw": true,
+  "dng": false,
+  "jpeg": true,
+  "yuv": false,
+  "warmup_frames": 4,
+  "dump_capabilities": true,
+  "shots": [
+    {
+      "label": "7A_ref_iso50",
+      "ae_mode": "OFF",
+      "exposure_ns": 120000000,
+      "iso": 50,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 0,
+      "edge_mode": 0,
+      "count": 10
+    },
+    {
+      "label": "7B_iso200",
+      "ae_mode": "OFF",
+      "exposure_ns": 30000000,
+      "iso": 200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 0,
+      "edge_mode": 0,
+      "count": 2
+    },
+    {
+      "label": "7B_iso800",
+      "ae_mode": "OFF",
+      "exposure_ns": 7500000,
+      "iso": 800,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 0,
+      "edge_mode": 0,
+      "count": 2
+    },
+    {
+      "label": "7B_iso1600",
+      "ae_mode": "OFF",
+      "exposure_ns": 3750000,
+      "iso": 1600,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 0,
+      "edge_mode": 0,
+      "count": 2
+    },
+    {
+      "label": "7B_iso3200",
+      "ae_mode": "OFF",
+      "exposure_ns": 1875000,
+      "iso": 3200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 0,
+      "edge_mode": 0,
+      "count": 2
+    },
+    {
+      "label": "7C_isp_off",
+      "ae_mode": "OFF",
+      "exposure_ns": 3750000,
+      "iso": 1600,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 0,
+      "edge_mode": 0,
+      "count": 1
+    },
+    {
+      "label": "7C_isp_fast",
+      "ae_mode": "OFF",
+      "exposure_ns": 3750000,
+      "iso": 1600,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 1,
+      "edge_mode": 1,
+      "count": 1
+    },
+    {
+      "label": "7C_isp_hq",
+      "ae_mode": "OFF",
+      "exposure_ns": 3750000,
+      "iso": 1600,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 2,
+      "edge_mode": 2,
+      "count": 1
+    }
+  ]
+}

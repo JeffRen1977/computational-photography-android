@@ -1,0 +1,4 @@
+mode,nr_mode,edge_mode,exp_ms,iso,jpeg_dark_std,jpeg_laplacian_var,jpeg_mb
+"OFF (NR=0, Edge=0)",0,0,3.732,1600,0.02358,0.00075,3.68
+"FAST (NR=1, Edge=1)",1,1,3.732,1600,0.0203,0.00013,2.0
+"HIGH_QUALITY (NR=2, Edge=2)",2,2,3.732,1600,0.01989,7e-05,1.5

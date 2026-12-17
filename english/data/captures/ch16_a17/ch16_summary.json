@@ -1,0 +1,119 @@
+{
+  "device_label": "Android 17 phone (API 37)",
+  "android_release": "17",
+  "android_sdk": "37",
+  "camera_contract": {
+    "camera_id": "0",
+    "hardware_level": "FULL",
+    "timestamp_source": "REALTIME"
+  },
+  "exp16a": {
+    "total_cases": 10,
+    "configured_cases": 10,
+    "failed_cases": [],
+    "median_open_ms": 21.22,
+    "median_config_ms": 51.36,
+    "median_close_ms": 97.72
+  },
+  "exp16b_medians_ms": {
+    "soe_to_first_partial_ms": 62.0,
+    "soe_to_started_cb_ms": 11.46,
+    "soe_to_yuv_ms": 80.61,
+    "soe_to_raw_ms": 28.11,
+    "soe_to_jpeg_ms": 136.51,
+    "soe_to_total_result_ms": 71.2,
+    "raw_copy_ms": 33.11,
+    "raw_copy_p90_ms": 39.11,
+    "yuv_copy_ms": 4.57,
+    "yuv_copy_p90_ms": 6.12,
+    "jpeg_copy_ms": 1.99,
+    "jpeg_copy_p90_ms": 2.79,
+    "raw_bytes": 25100288,
+    "jpeg_median_mb": 1.59,
+    "unique_arrival_orders": [
+      "STARTED -> RAW -> PARTIAL_1 -> TOTAL_RESULT -> YUV -> JPEG"
+    ]
+  },
+  "exp16c": {
+    "resolutions": [
+      {
+        "resolution": "640x480",
+        "y_row_stride": 640,
+        "y_row_padding_bytes": 0,
+        "u_pixel_stride": 2,
+        "hwbuffer_median_ms": 0.0356,
+        "bulk_copy_median_ms": 0.307,
+        "stride_packed_copy_median_ms": 0.609,
+        "ratio_packed_vs_hwbuffer": 17.1
+      },
+      {
+        "resolution": "1920x1080",
+        "y_row_stride": 1920,
+        "y_row_padding_bytes": 0,
+        "u_pixel_stride": 2,
+        "hwbuffer_median_ms": 0.0329,
+        "bulk_copy_median_ms": 1.91,
+        "stride_packed_copy_median_ms": 3.813,
+        "ratio_packed_vs_hwbuffer": 116.0
+      },
+      {
+        "resolution": "4080x3064",
+        "y_row_stride": 4096,
+        "y_row_padding_bytes": 16,
+        "u_pixel_stride": 2,
+        "hwbuffer_median_ms": 0.0317,
+        "bulk_copy_median_ms": 10.056,
+        "stride_packed_copy_median_ms": 22.325,
+        "ratio_packed_vs_hwbuffer": 703.7
+      }
+    ],
+    "max_images_exhaustion": {
+      "max_images": 3,
+      "frames_submitted": 5,
+      "held_before_exception": 3,
+      "caught_exception": "IllegalStateException: maxImages (3) has already been acquired, call #close before acquiring more.",
+      "released_in_finally": 3
+    }
+  },
+  "exp16d": {
+    "hdr_3frame_span_ms": 69.5,
+    "hdr_3frame_motion_span_ms": 109.49,
+    "hdr_exps_ms": [
+      2.494,
+      9.998,
+      39.992
+    ],
+    "hdr_frame_durs_ms": [
+      33.336,
+      33.336,
+      40.195
+    ],
+    "mfnr_8frame_span_ms": 233.31,
+    "mfnr_median_dt_ms": 33.33,
+    "mfnr_median_soe_to_raw_ms": 31.77,
+    "isp_mode_latency": [
+      {
+        "isp_mode": "OFF",
+        "samples": 5,
+        "sof_to_yuv_median_ms": 52.974566,
+        "sof_to_jpeg_median_ms": 88.710678
+      },
+      {
+        "isp_mode": "FAST",
+        "samples": 5,
+        "sof_to_yuv_median_ms": 82.933369,
+        "sof_to_jpeg_median_ms": 139.139736
+      },
+      {
+        "isp_mode": "HIGH_QUALITY",
+        "samples": 5,
+        "sof_to_yuv_median_ms": 82.907402,
+        "sof_to_jpeg_median_ms": 140.634016
+      }
+    ]
+  },
+  "thermal_mC": {
+    "before": {},
+    "after": {}
+  }
+}

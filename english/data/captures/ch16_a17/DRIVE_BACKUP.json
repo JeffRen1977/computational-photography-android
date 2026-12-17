@@ -1,0 +1,41 @@
+{
+  "chapter": "Chapter 16 (Android 17 Phone Camera2 Telemetry, Zero-Copy HardwareBuffer & Computational Photography Bursts)",
+  "device": "Android 17 phone (API 37, serial <DEVICE_SERIAL>, device identifiers masked)",
+  "drive_parent_folder_id": "1CbyfWABftmKnuwg_DgoEf7HD7EhR10Cx",
+  "drive_chapter_folder_id": "1MJvAMTRP0GW2FLhNCkP-CoUdqmlmYprc",
+  "drive_chapter_folder_url": "https://drive.google.com/drive/folders/1MJvAMTRP0GW2FLhNCkP-CoUdqmlmYprc",
+  "files": {
+    "ch16_a17_dataset.tar.gz": {
+      "id": "1c5SerGdveJGgkV34Snpf3RHJ_38lH3_w",
+      "url": "https://drive.google.com/file/d/1c5SerGdveJGgkV34Snpf3RHJ_38lH3_w/view",
+      "size": "1.7 MB",
+      "bytes": 1804325,
+      "sha256": "6b0f2d6955f2e5a140c8c0e9c07471c2f9bac7c68c8e302dfde5d65c106d0584"
+    },
+    "CH16_REPORT.md": {
+      "id": "13d3VJNb4gXC9Jnf7F4VUkr6NlTxXR65y",
+      "url": "https://drive.google.com/file/d/13d3VJNb4gXC9Jnf7F4VUkr6NlTxXR65y/view"
+    },
+    "ch16_summary.json": {
+      "id": "1iy_NPALuhsorw_8z0qOes87IHLV7eJ0L",
+      "url": "https://drive.google.com/file/d/1iy_NPALuhsorw_8z0qOes87IHLV7eJ0L/view"
+    },
+    "ch16_bench.json": {
+      "id": "1Z4Y1vGlywX0qKIHtObVKaR4i4nj2R9Ew",
+      "url": "https://drive.google.com/file/d/1Z4Y1vGlywX0qKIHtObVKaR4i4nj2R9Ew/view"
+    },
+    "capabilities.json": {
+      "id": "1rezKvugFhUWvAKuYM4e9QLnwAtNX0stR",
+      "url": "https://drive.google.com/file/d/1rezKvugFhUWvAKuYM4e9QLnwAtNX0stR/view"
+    },
+    "hw_profile.json": {
+      "id": "1BYaOu1Ye4y0amJ00OwN0A0xVM5v84afQ",
+      "url": "https://drive.google.com/file/d/1BYaOu1Ye4y0amJ00OwN0A0xVM5v84afQ/view"
+    },
+    "manifest_sha256.json": {
+      "id": "1bfnO_3hho1kLuDiPyMZk9niIvu1wp5q_",
+      "url": "https://drive.google.com/file/d/1bfnO_3hho1kLuDiPyMZk9niIvu1wp5q_/view"
+    }
+  },
+  "local_cleanup": "Lightweight telemetry JSONs, CSV tables, CH16_REPORT.md, manifest_sha256.json, and PNG figures retained locally; reference YUV/JPEG binaries and .tar.gz archive stored on Google Drive."
+}

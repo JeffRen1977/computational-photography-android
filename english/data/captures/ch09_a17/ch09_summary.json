@@ -1,0 +1,199 @@
+{
+  "device": {
+    "device_label": "Android 17 phone (API 37)",
+    "serial": "<DEVICE_SERIAL>",
+    "ro.product.manufacturer": "<MANUFACTURER>",
+    "ro.product.model": "<MODEL>",
+    "ro.product.device": "<DEVICE>",
+    "ro.hardware": "<HARDWARE>",
+    "ro.board.platform": "<PLATFORM>",
+    "ro.build.version.release": "17",
+    "ro.build.version.sdk": "37",
+    "ro.build.fingerprint": "<BUILD_FINGERPRINT>"
+  },
+  "burst_iso": 3200,
+  "burst_exp_ms": 5.76,
+  "long4x_iso": 800,
+  "long4x_exp_ms": 23.058,
+  "ref_iso": 50,
+  "ref_exp_ms": 368.974,
+  "sweep_rows": [
+    {
+      "method": "Burst N=1",
+      "N": 1,
+      "capture_span_ms": 0.0,
+      "raw16_mib": 23.84,
+      "weave_mse": 0.00028787637284547444,
+      "weave_psnr_db": 35.41,
+      "edge_mse": 0.00012820951972663868,
+      "edge_psnr_db": 38.92,
+      "dark_mse": 3.168137393057326e-05,
+      "dark_psnr_db": 44.99
+    },
+    {
+      "method": "Burst N=2",
+      "N": 2,
+      "capture_span_ms": 233.3,
+      "raw16_mib": 47.69,
+      "weave_mse": 0.00014654281634397456,
+      "weave_psnr_db": 38.34,
+      "edge_mse": 6.502257266922053e-05,
+      "edge_psnr_db": 41.87,
+      "dark_mse": 1.6999457331531817e-05,
+      "dark_psnr_db": 47.7
+    },
+    {
+      "method": "Burst N=4",
+      "N": 4,
+      "capture_span_ms": 699.9,
+      "raw16_mib": 95.38,
+      "weave_mse": 7.656807038683536e-05,
+      "weave_psnr_db": 41.16,
+      "edge_mse": 3.406024864221026e-05,
+      "edge_psnr_db": 44.68,
+      "dark_mse": 9.47624050609499e-06,
+      "dark_psnr_db": 50.23
+    },
+    {
+      "method": "Burst N=9",
+      "N": 9,
+      "capture_span_ms": 1833.1,
+      "raw16_mib": 214.6,
+      "weave_mse": 3.791028623604725e-05,
+      "weave_psnr_db": 44.21,
+      "edge_mse": 1.668590597050363e-05,
+      "edge_psnr_db": 47.78,
+      "dark_mse": 5.316891333355744e-06,
+      "dark_psnr_db": 52.74
+    },
+    {
+      "method": "Burst N=16",
+      "N": 16,
+      "capture_span_ms": 3366.3,
+      "raw16_mib": 381.5,
+      "weave_mse": 2.463623014661905e-05,
+      "weave_psnr_db": 46.08,
+      "edge_mse": 1.0720185539490273e-05,
+      "edge_psnr_db": 49.7,
+      "dark_mse": 3.790951791358864e-06,
+      "dark_psnr_db": 54.21
+    },
+    {
+      "method": "Single N=1 + box3",
+      "N": 1,
+      "capture_span_ms": 0.0,
+      "raw16_mib": 23.84,
+      "weave_mse": 3.7196814220419055e-05,
+      "weave_psnr_db": 44.29,
+      "edge_mse": 1.650624840888972e-05,
+      "edge_psnr_db": 47.82,
+      "dark_mse": 4.935556169254308e-06,
+      "dark_psnr_db": 53.07
+    },
+    {
+      "method": "Long4x (1x 23ms ISO 800)",
+      "N": 1,
+      "capture_span_ms": 0.0,
+      "raw16_mib": 23.84,
+      "weave_mse": 7.966478564737917e-05,
+      "weave_psnr_db": 40.99,
+      "edge_mse": 3.180260186951081e-05,
+      "edge_psnr_db": 44.98,
+      "dark_mse": 5.867561153010925e-06,
+      "dark_psnr_db": 52.32
+    }
+  ],
+  "disjoint_temporal_var_dark": {
+    "1": 2.987609482515891e-05,
+    "2": 1.4983145877939674e-05,
+    "4": 7.508401393106659e-06,
+    "8": 3.7382035202853825e-06
+  },
+  "disjoint_temporal_ratio_vs_N1": {
+    "1": 1.0,
+    "2": 1.99,
+    "4": 3.98,
+    "8": 7.99
+  },
+  "dark_bias_floor_b2": 1.923695864786432e-06,
+  "dark_bias_floor_b": 0.00139,
+  "dark_red_unclipped_vs_clipped": {
+    "ref_mean": 0.005357,
+    "unclipped_mean": 0.006538,
+    "clipped_mean": 0.006709,
+    "neg_pct": 8.27,
+    "clip_bias_pct": 2.61,
+    "dark_current_offset_b": 0.001181
+  },
+  "equal_integration_4short_vs_1long": {
+    "weave_N4_psnr_db": 41.16,
+    "weave_long4x_psnr_db": 40.99,
+    "dark_N4_psnr_db": 50.23,
+    "dark_long4x_psnr_db": 52.32,
+    "dark_read_noise_advantage_db": 2.09
+  },
+  "real_a17_motion_ablation_N9": {
+    "single_N1": {
+      "static_mse": 0.00011379617045061443,
+      "motion_mse": 0.00011002160482255105,
+      "static_neff_mean": 1.0,
+      "motion_neff_mean": 1.0
+    },
+    "avg_N9": {
+      "static_mse": 1.3484813194321222e-05,
+      "motion_mse": 0.03308122129166833,
+      "static_neff_mean": 9.0,
+      "motion_neff_mean": 9.0
+    },
+    "robust_N9": {
+      "static_mse": 1.351852614069358e-05,
+      "motion_mse": 0.00011002160482255105,
+      "static_neff_mean": 8.99,
+      "motion_neff_mean": 1.0
+    }
+  },
+  "t10_noise_trials": [
+    {
+      "N": 1,
+      "rho": 0,
+      "variance_theory": 0.0009,
+      "variance_observed": 0.0009022027829047952,
+      "independent_bursts": 4000
+    },
+    {
+      "N": 1,
+      "rho": 0.25,
+      "variance_theory": 0.0009,
+      "variance_observed": 0.0009196841486491506,
+      "independent_bursts": 4000
+    },
+    {
+      "N": 4,
+      "rho": 0,
+      "variance_theory": 0.000225,
+      "variance_observed": 0.0002275048668181935,
+      "independent_bursts": 4000
+    },
+    {
+      "N": 4,
+      "rho": 0.25,
+      "variance_theory": 0.00039375,
+      "variance_observed": 0.0003846972348485942,
+      "independent_bursts": 4000
+    },
+    {
+      "N": 9,
+      "rho": 0,
+      "variance_theory": 9.999999999999999e-05,
+      "variance_observed": 0.0001001923612964079,
+      "independent_bursts": 4000
+    },
+    {
+      "N": 9,
+      "rho": 0.25,
+      "variance_theory": 0.00030000000000000003,
+      "variance_observed": 0.00030092746687701604,
+      "independent_bursts": 4000
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "mode": "ch12_video",
+  "camera_id": "0",
+  "label": "13B_handheld_burst",
+  "width": 1280,
+  "height": 960,
+  "target_fps": 30,
+  "num_frames": 60,
+  "countdown_sec": 3,
+  "ois_mode": 0,
+  "eis_mode": 0,
+  "lock_ae_awb": true,
+  "dump_capabilities": false,
+  "prompt": "Hold naturally by hand (2s sub-pixel SR burst)"
+}

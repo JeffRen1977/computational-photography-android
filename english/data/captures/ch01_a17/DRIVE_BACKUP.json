@@ -1,0 +1,41 @@
+{
+  "chapter": "Chapter 01 (Android 17 Phone Test Chart)",
+  "device": "Android 17 phone (API 37, serial <DEVICE_SERIAL>, device identifiers masked)",
+  "drive_parent_folder_id": "1CbyfWABftmKnuwg_DgoEf7HD7EhR10Cx",
+  "drive_chapter_folder_id": "1gYwpctOUONuYf9PrxxoJPai1jmPfJm4a",
+  "drive_chapter_folder_url": "https://drive.google.com/drive/folders/1gYwpctOUONuYf9PrxxoJPai1jmPfJm4a",
+  "files": {
+    "ch01_a17_dataset.tar.gz": {
+      "id": "1tdOkVh1_x112jtUywOOGKS82L6mSB0PZ",
+      "url": "https://drive.google.com/file/d/1tdOkVh1_x112jtUywOOGKS82L6mSB0PZ/view",
+      "size": "315 MB",
+      "bytes": 330042500,
+      "sha256": "c5242a568395a7d6dafb0a53a0229f14fa838e02eebc840bdd8ead7650bfd389"
+    },
+    "CH01_REPORT.md": {
+      "id": "1YT6Lb2Me9GuMeJogpB2DufEvRO2OMi87",
+      "url": "https://drive.google.com/file/d/1YT6Lb2Me9GuMeJogpB2DufEvRO2OMi87/view"
+    },
+    "ch01_summary.json": {
+      "id": "1Nz8V27tF_oImLS3tN1BK1gIy7aL7rsqB",
+      "url": "https://drive.google.com/file/d/1Nz8V27tF_oImLS3tN1BK1gIy7aL7rsqB/view"
+    },
+    "manifest_sha256.json": {
+      "id": "1f2VT8BFoaTpVwaDXI6BwxV1Tm6airW93",
+      "url": "https://drive.google.com/file/d/1f2VT8BFoaTpVwaDXI6BwxV1Tm6airW93/view"
+    },
+    "ch01_comparison.png": {
+      "id": "1KWsCUqX6KwfOKz1aQfonpKzxNAeFOaya",
+      "url": "https://drive.google.com/file/d/1KWsCUqX6KwfOKz1aQfonpKzxNAeFOaya/view"
+    },
+    "ch01_exp_verification.png": {
+      "id": "1dfCTm6FkBcme6GAvT9-aJ7E84jwvYzwt",
+      "url": "https://drive.google.com/file/d/1dfCTm6FkBcme6GAvT9-aJ7E84jwvYzwt/view"
+    },
+    "run_lab_l01.py": {
+      "id": "1rDFH8vkC47dKOZ2vWcsZGbGL_VaQFRku",
+      "url": "https://drive.google.com/file/d/1rDFH8vkC47dKOZ2vWcsZGbGL_VaQFRku/view"
+    }
+  },
+  "local_cleanup": "Deleted local .raw16, .dng, .jpg, and .tar.gz files after verifying Drive upload; lightweight reports, metadata ledgers, checksums, and PNG plots retained locally."
+}

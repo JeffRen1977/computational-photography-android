@@ -1,0 +1,6 @@
+estimator,pixels,g_R,g_G,g_B,angle_vs_auto_deg
+Camera_AutoAWB_ref,3125280,1.2853,1.0,2.4721,0.0
+Neutral_Desk_ROI,394128,1.213,1.0,2.6904,2.3
+Whole_Frame_GrayWorld,3125280,1.1773,1.0,2.7742,3.33
+Wood_Wall_ROI_only,2029800,1.178,1.0,2.7761,3.32
+Desk_ROI_NoBlackSub,394128,1.0485,1.0,1.1982,14.4

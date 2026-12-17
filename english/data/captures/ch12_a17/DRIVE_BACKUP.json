@@ -1,0 +1,17 @@
+{
+  "chapter": "Chapter 12 (Android 17 Phone Video Stabilization & Temporal Consistency)",
+  "device": "Android 17 phone (API 37, serial <DEVICE_SERIAL>, device identifiers masked)",
+  "drive_parent_folder_id": "1CbyfWABftmKnuwg_DgoEf7HD7EhR10Cx",
+  "drive_chapter_folder_id": "108xfJjkhSF82JUrI-zpdCAW68ku9iSyB",
+  "drive_chapter_folder_url": "https://drive.google.com/drive/folders/108xfJjkhSF82JUrI-zpdCAW68ku9iSyB",
+  "files": {
+    "ch12_a17_dataset.tar.gz": {
+      "id": "1W_GNsGdK6sK1e9aN3ZmyrtMuue_BBVFx",
+      "url": "https://drive.google.com/file/d/1W_GNsGdK6sK1e9aN3ZmyrtMuue_BBVFx/view",
+      "size": "120.8 MB",
+      "bytes": 126647103,
+      "sha256": "aafd1362be84b0e648429fc5f9d61d9c5a74cd0d8a55f120ed86934efd7768da"
+    }
+  },
+  "local_cleanup": "Lightweight telemetry JSONs, CSV tables, compact NPZ clips, CH12_REPORT.md, manifest_sha256.json, and PNG figures retained locally; full video/IMU archive stored on Google Drive."
+}

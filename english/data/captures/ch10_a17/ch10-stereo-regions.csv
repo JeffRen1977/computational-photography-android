@@ -1,0 +1,6 @@
+region,valid_pct,median_disp_px_256,median_depth_m,sigma_Z_0.5px_m,depth_plus3pct_f_m
+Near MIT Bottle,4.8,13.0,0.23,0.009,0.237
+Near Notebook,13.37,15.0,0.2,0.007,0.206
+Mid Chart & Wall,7.72,8.0,0.374,0.023,0.385
+Far Left Office,6.73,1.0,2.993,1.497,3.083
+Flat White Desk,1.48,18.0,0.166,0.005,0.171

@@ -1,0 +1,41 @@
+{
+  "chapter": "Chapter 17 (Snapdragon Phone Edge AI Deployment & Performance Analysis)",
+  "device": "Snapdragon phone (Android 16, API 36, serial <DEVICE_SERIAL>, device identifiers masked)",
+  "drive_parent_folder_id": "1CbyfWABftmKnuwg_DgoEf7HD7EhR10Cx",
+  "drive_chapter_folder_id": "1sUz571wc0aiI8ZkW03UxcY_hYPzKpcaN",
+  "drive_chapter_folder_url": "https://drive.google.com/drive/folders/1sUz571wc0aiI8ZkW03UxcY_hYPzKpcaN",
+  "files": {
+    "ch17_snapdragon_dataset.tar.gz": {
+      "id": "1adVqdPocUTZ8lAsgatDnoqGlgxRz13Fu",
+      "url": "https://drive.google.com/file/d/1adVqdPocUTZ8lAsgatDnoqGlgxRz13Fu/view",
+      "size": "28.0 MB",
+      "bytes": 29321061,
+      "sha256": "79b53af75ac79d33014bb131df15446fd21d5eac8fdef2425201ed88d045dafa"
+    },
+    "CH17_REPORT.md": {
+      "id": "1S0zj3LoDK8XW708AOljbcmTjkVRK9Tdn",
+      "url": "https://drive.google.com/file/d/1S0zj3LoDK8XW708AOljbcmTjkVRK9Tdn/view"
+    },
+    "ch17_summary.json": {
+      "id": "1RNgHsQSvzj3g8bVmcSaIM7cUV7IK1isV",
+      "url": "https://drive.google.com/file/d/1RNgHsQSvzj3g8bVmcSaIM7cUV7IK1isV/view"
+    },
+    "ch17_qnn_backends_snapdragon.png": {
+      "id": "18j1LpHVwoKTU1CjFeAjGNjpm0P7V96IF",
+      "url": "https://drive.google.com/file/d/18j1LpHVwoKTU1CjFeAjGNjpm0P7V96IF/view"
+    },
+    "ch17_quant_fidelity_snapdragon.png": {
+      "id": "1IIKZfbD3evBG5Gkuv8aYTrO2-dL_cn8Y",
+      "url": "https://drive.google.com/file/d/1IIKZfbD3evBG5Gkuv8aYTrO2-dL_cn8Y/view"
+    },
+    "ch17_thermal_sustained_snapdragon.png": {
+      "id": "1vJnAiT2hf6t1T0YNSRV-xtpwLe2B549u",
+      "url": "https://drive.google.com/file/d/1vJnAiT2hf6t1T0YNSRV-xtpwLe2B549u/view"
+    },
+    "run_lab_l17.py": {
+      "id": "1QK4XglKuUR1MOyJNDH7J_FykruFW5GAB",
+      "url": "https://drive.google.com/file/d/1QK4XglKuUR1MOyJNDH7J_FykruFW5GAB/view"
+    }
+  },
+  "local_cleanup": "Lightweight telemetry JSONs, CSV tables, CH17_REPORT.md, snapdragon_chart_ref.png, and PNG figures retained locally; ONNX models, pulled output tensors, and .tar.gz archive stored on Google Drive."
+}

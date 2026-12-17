@@ -1,0 +1,12 @@
+{
+  "device_label": "Snapdragon phone",
+  "serial": "<DEVICE_SERIAL>",
+  "ro.product.manufacturer": "<MANUFACTURER>",
+  "ro.product.model": "<MODEL>",
+  "ro.product.device": "<DEVICE>",
+  "ro.hardware": "<HARDWARE>",
+  "ro.board.platform": "<PLATFORM>",
+  "ro.build.version.release": "16",
+  "ro.build.version.sdk": "36",
+  "ro.build.fingerprint": "<BUILD_FINGERPRINT>"
+}

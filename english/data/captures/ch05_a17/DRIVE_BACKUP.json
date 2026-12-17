@@ -1,0 +1,18 @@
+{
+  "chapter": "Chapter 05 (Android 17 Phone Auto Exposure & Dynamic Scenes)",
+  "device": "Android 17 phone (API 37, serial <DEVICE_SERIAL>, device identifiers masked)",
+  "drive_parent_folder_id": "1CbyfWABftmKnuwg_DgoEf7HD7EhR10Cx",
+  "drive_chapter_folder_id": "1UESlbp69Vu2x3IhFnJrfUAXo8jBtQa4u",
+  "drive_chapter_folder_url": "https://drive.google.com/drive/folders/1UESlbp69Vu2x3IhFnJrfUAXo8jBtQa4u",
+  "files": {
+    "ch05_a17_dataset.tar.gz": {
+      "id": "1zQsvrGp68z36135-FkKtPbG141BtYQv0",
+      "url": "https://drive.google.com/file/d/1zQsvrGp68z36135-FkKtPbG141BtYQv0/view",
+      "size": "433.8 MB",
+      "bytes": 454916207,
+      "sha256": "1773040ee9a0c4f4c9f91f2c6fb11b3d27107362e81cbeeb38841b4b56340d62"
+    }
+  },
+  "local_cleanup": "Lightweight telemetry JSONs, the CSV table, CH05_REPORT.md, manifest_sha256.json, and PNG figures retained locally; full RAW/JPEG archive stored on Google Drive.",
+  "verified": "Uploaded 2026-12-08; the public download matches the size and SHA-256 above. Old files moved to the Drive trash and the folder renamed to ch05_a17 the same day."
+}

@@ -1,0 +1,49 @@
+{
+  "chapter": "Chapter 02 (Android 17 Phone Photon Transfer Curve & Noise)",
+  "device": "Android 17 phone (API 37, serial <DEVICE_SERIAL>, device identifiers masked)",
+  "drive_parent_folder_id": "1CbyfWABftmKnuwg_DgoEf7HD7EhR10Cx",
+  "drive_chapter_folder_id": "1YPYGoAM_I2UE_sb-fslUjiK2MhoxOzvN",
+  "drive_chapter_folder_url": "https://drive.google.com/drive/folders/1YPYGoAM_I2UE_sb-fslUjiK2MhoxOzvN",
+  "files": {
+    "ch02_a17_dataset.tar.gz": {
+      "id": "1Z9jUhPAOO__c6xLojPBE937lDV2nluW4",
+      "url": "https://drive.google.com/file/d/1Z9jUhPAOO__c6xLojPBE937lDV2nluW4/view",
+      "size": "574 MB",
+      "bytes": 601557088,
+      "sha256": "d62d80b164e4ecb04e368718b0102ae0f566131020d8c94780188021f0b1e3d6"
+    },
+    "CH02_REPORT.md": {
+      "id": "1VSmkMshqBZp9tOU6_efxdVPyXjd4KrvS",
+      "url": "https://drive.google.com/file/d/1VSmkMshqBZp9tOU6_efxdVPyXjd4KrvS/view"
+    },
+    "ch02_summary.json": {
+      "id": "1GetpHMo402We28XsTjvb_RjwCNbu2DuF",
+      "url": "https://drive.google.com/file/d/1GetpHMo402We28XsTjvb_RjwCNbu2DuF/view"
+    },
+    "frame-statistics.csv": {
+      "id": "1-wbQPTBi1HFeQM_ixRnGt1oS-fYBeIfI",
+      "url": "https://drive.google.com/file/d/1-wbQPTBi1HFeQM_ixRnGt1oS-fYBeIfI/view"
+    },
+    "temporal-pairs.csv": {
+      "id": "11mn3wFREqB4NSaW0zTBlW_PQl0d-rd47",
+      "url": "https://drive.google.com/file/d/11mn3wFREqB4NSaW0zTBlW_PQl0d-rd47/view"
+    },
+    "manifest_sha256.json": {
+      "id": "1NT18dudNMfDs76hs6KHBZGhlDCxsnNNP",
+      "url": "https://drive.google.com/file/d/1NT18dudNMfDs76hs6KHBZGhlDCxsnNNP/view"
+    },
+    "ch02_ptc_a17.png": {
+      "id": "1Q8qeKmdsVngAGEfTp7hymiyg_KZ18Ozh",
+      "url": "https://drive.google.com/file/d/1Q8qeKmdsVngAGEfTp7hymiyg_KZ18Ozh/view"
+    },
+    "ch02_same_brightness_a17.png": {
+      "id": "18BiDzKeRjlNS2D4U1UXbzOjLB8rsU4WN",
+      "url": "https://drive.google.com/file/d/18BiDzKeRjlNS2D4U1UXbzOjLB8rsU4WN/view"
+    },
+    "run_lab_l02.py": {
+      "id": "1Q53NuQ39mDWpTJPxd1cHSDe_ISp4XvYG",
+      "url": "https://drive.google.com/file/d/1Q53NuQ39mDWpTJPxd1cHSDe_ISp4XvYG/view"
+    }
+  },
+  "local_cleanup": "Deleted local .raw16, .jpg, and .tar.gz files after verifying Drive upload; lightweight reports, CSV tables, metadata ledgers, checksums, and PNG plots retained locally."
+}

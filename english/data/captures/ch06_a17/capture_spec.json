@@ -1,0 +1,183 @@
+{
+  "mode": "capture",
+  "camera_id": "0",
+  "raw": true,
+  "dng": false,
+  "jpeg": true,
+  "yuv": false,
+  "warmup_frames": 4,
+  "dump_capabilities": true,
+  "shots": [
+    {
+      "name": "6A_awb_auto",
+      "ae_mode": "OFF",
+      "exposure_ms": 30.0,
+      "iso": 200,
+      "af_mode": "AUTO",
+      "awb_mode": "AUTO",
+      "count": 2
+    },
+    {
+      "name": "6A_awb_lock",
+      "ae_mode": "OFF",
+      "exposure_ms": 30.0,
+      "iso": 200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "count": 2
+    },
+    {
+      "name": "6B_preset_incandescent",
+      "ae_mode": "OFF",
+      "exposure_ms": 30.0,
+      "iso": 200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "INCANDESCENT",
+      "count": 1
+    },
+    {
+      "name": "6B_preset_fluorescent",
+      "ae_mode": "OFF",
+      "exposure_ms": 30.0,
+      "iso": 200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "FLUORESCENT",
+      "count": 1
+    },
+    {
+      "name": "6B_preset_daylight",
+      "ae_mode": "OFF",
+      "exposure_ms": 30.0,
+      "iso": 200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "DAYLIGHT",
+      "count": 1
+    },
+    {
+      "name": "6B_preset_cloudy",
+      "ae_mode": "OFF",
+      "exposure_ms": 30.0,
+      "iso": 200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "CLOUDY_DAYLIGHT",
+      "count": 1
+    },
+    {
+      "name": "6B_preset_shade",
+      "ae_mode": "OFF",
+      "exposure_ms": 30.0,
+      "iso": 200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "SHADE",
+      "count": 1
+    },
+    {
+      "name": "6C_manual_unit",
+      "ae_mode": "OFF",
+      "exposure_ms": 30.0,
+      "iso": 200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "wb_gains": [
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "count": 1
+    },
+    {
+      "name": "6C_manual_subunity_r0625",
+      "ae_mode": "OFF",
+      "exposure_ms": 30.0,
+      "iso": 200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "wb_gains": [
+        0.625,
+        1.0,
+        1.0,
+        1.42857
+      ],
+      "count": 1
+    },
+    {
+      "name": "6C_manual_rescaled_1p6x",
+      "ae_mode": "OFF",
+      "exposure_ms": 30.0,
+      "iso": 200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "wb_gains": [
+        1.0,
+        1.6,
+        1.6,
+        2.28571
+      ],
+      "count": 1
+    },
+    {
+      "name": "6C_manual_warm_bias",
+      "ae_mode": "OFF",
+      "exposure_ms": 30.0,
+      "iso": 200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "wb_gains": [
+        2.4,
+        1.0,
+        1.0,
+        1.1
+      ],
+      "count": 1
+    },
+    {
+      "name": "6C_manual_cool_bias",
+      "ae_mode": "OFF",
+      "exposure_ms": 30.0,
+      "iso": 200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "wb_gains": [
+        1.1,
+        1.0,
+        1.0,
+        2.4
+      ],
+      "count": 1
+    },
+    {
+      "name": "6C_auto_override_test",
+      "ae_mode": "OFF",
+      "exposure_ms": 30.0,
+      "iso": 200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "AUTO_OVERRIDE_TEST",
+      "wb_gains": [
+        2.8,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "count": 1
+    },
+    {
+      "name": "6D_chart_normal",
+      "ae_mode": "OFF",
+      "exposure_ms": 50.0,
+      "iso": 200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "count": 1
+    },
+    {
+      "name": "6D_chart_clipped",
+      "ae_mode": "OFF",
+      "exposure_ms": 220.0,
+      "iso": 400,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "count": 1
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "chapter": "Chapter 09 (Android 17 Phone Low-Light Imaging & Multi-Frame Denoising)",
+  "device": "Android 17 phone (API 37, serial <DEVICE_SERIAL>, device identifiers masked)",
+  "drive_parent_folder_id": "1CbyfWABftmKnuwg_DgoEf7HD7EhR10Cx",
+  "drive_chapter_folder_id": "16pUnlSnVLGM-FMUC5zHpTwI_3x3ty2Xv",
+  "drive_chapter_folder_url": "https://drive.google.com/drive/folders/16pUnlSnVLGM-FMUC5zHpTwI_3x3ty2Xv",
+  "files": {
+    "ch09_a17_dataset.tar.gz": {
+      "id": "14-v3ZOoMYRVjNqvc7bnnANk0hdYJC4x7",
+      "url": "https://drive.google.com/file/d/14-v3ZOoMYRVjNqvc7bnnANk0hdYJC4x7/view",
+      "size": "452.7 MB",
+      "bytes": 474676256,
+      "sha256": "1904f6135d4cd608895a9d3be53f9a152ca5418619476158bbcf531c9debf9c7"
+    }
+  },
+  "local_cleanup": "Lightweight telemetry JSONs, CSV tables, compact NPZ burst crops, CH09_REPORT.md, manifest_sha256.json, and PNG figures retained locally; full RAW/JPEG/DNG burst archive stored on Google Drive."
+}

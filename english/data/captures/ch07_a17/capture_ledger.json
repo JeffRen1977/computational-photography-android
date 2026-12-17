@@ -1,0 +1,2114 @@
+{
+  "camera_id": "0",
+  "baseline_auto_exposure_ns": 16649880,
+  "baseline_auto_iso": 376,
+  "baseline_auto_focus_diopters": 0.25554484,
+  "frames": [
+    {
+      "index": 1,
+      "stem": "001_7A_ref_iso50_f01",
+      "label": "7A_ref_iso50",
+      "frame_number": 4,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 120000000,
+        "iso": 50,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 119996760,
+        "SENSOR_SENSITIVITY": 50,
+        "SENSOR_FRAME_DURATION_ns": 120213856,
+        "SENSOR_TIMESTAMP_ns": 63037849549290,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          255.8186492919922,
+          255.81907653808594,
+          255.81312561035156,
+          255.81341552734375
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            4.652157367216107E-5,
+            1.0517169156491817E-8
+          ],
+          [
+            4.4801259368636425E-5,
+            1.0667308105947349E-8
+          ],
+          [
+            4.27413279603298E-5,
+            1.0411666265168925E-8
+          ],
+          [
+            4.6501050700783545E-5,
+            1.0429898328101326E-8
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63037824276402,
+        "result_callback_elapsed_ns": 63038095032050,
+        "image_callback_elapsed_ns": 63037986208639
+      },
+      "files": {
+        "raw16": "001_7A_ref_iso50_f01.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "001_7A_ref_iso50_f01.jpg",
+        "jpeg_bytes": 1794369
+      }
+    },
+    {
+      "index": 2,
+      "stem": "002_7A_ref_iso50_f02",
+      "label": "7A_ref_iso50",
+      "frame_number": 5,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 120000000,
+        "iso": 50,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 119996760,
+        "SENSOR_SENSITIVITY": 50,
+        "SENSOR_FRAME_DURATION_ns": 120213856,
+        "SENSOR_TIMESTAMP_ns": 63038210141634,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          255.8186492919922,
+          255.81907653808594,
+          255.81312561035156,
+          255.81341552734375
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            4.652157367216107E-5,
+            1.0517169156491817E-8
+          ],
+          [
+            4.4801259368636425E-5,
+            1.0667308105947349E-8
+          ],
+          [
+            4.27413279603298E-5,
+            1.0411666265168925E-8
+          ],
+          [
+            4.6501050700783545E-5,
+            1.0429898328101326E-8
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63038135755539,
+        "result_callback_elapsed_ns": 63038466876394,
+        "image_callback_elapsed_ns": 63038347529728
+      },
+      "files": {
+        "raw16": "002_7A_ref_iso50_f02.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "002_7A_ref_iso50_f02.jpg",
+        "jpeg_bytes": 1680396
+      }
+    },
+    {
+      "index": 3,
+      "stem": "003_7A_ref_iso50_f03",
+      "label": "7A_ref_iso50",
+      "frame_number": 6,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 120000000,
+        "iso": 50,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 119996760,
+        "SENSOR_SENSITIVITY": 50,
+        "SENSOR_FRAME_DURATION_ns": 120213856,
+        "SENSOR_TIMESTAMP_ns": 63038570733977,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          255.8186492919922,
+          255.81907653808594,
+          255.81312561035156,
+          255.81341552734375
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            4.652157367216107E-5,
+            1.0517169156491817E-8
+          ],
+          [
+            4.4801259368636425E-5,
+            1.0667308105947349E-8
+          ],
+          [
+            4.27413279603298E-5,
+            1.0411666265168925E-8
+          ],
+          [
+            4.6501050700783545E-5,
+            1.0429898328101326E-8
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63038547011929,
+        "result_callback_elapsed_ns": 63038820757067,
+        "image_callback_elapsed_ns": 63038708426027
+      },
+      "files": {
+        "raw16": "003_7A_ref_iso50_f03.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "003_7A_ref_iso50_f03.jpg",
+        "jpeg_bytes": 1637549
+      }
+    },
+    {
+      "index": 4,
+      "stem": "004_7A_ref_iso50_f04",
+      "label": "7A_ref_iso50",
+      "frame_number": 7,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 120000000,
+        "iso": 50,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 119996760,
+        "SENSOR_SENSITIVITY": 50,
+        "SENSOR_FRAME_DURATION_ns": 120213856,
+        "SENSOR_TIMESTAMP_ns": 63038931326321,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          255.8186492919922,
+          255.81907653808594,
+          255.81312561035156,
+          255.81341552734375
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            4.652157367216107E-5,
+            1.0517169156491817E-8
+          ],
+          [
+            4.4801259368636425E-5,
+            1.0667308105947349E-8
+          ],
+          [
+            4.27413279603298E-5,
+            1.0411666265168925E-8
+          ],
+          [
+            4.6501050700783545E-5,
+            1.0429898328101326E-8
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63038886863237,
+        "result_callback_elapsed_ns": 63039181094614,
+        "image_callback_elapsed_ns": 63039069314892
+      },
+      "files": {
+        "raw16": "004_7A_ref_iso50_f04.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "004_7A_ref_iso50_f04.jpg",
+        "jpeg_bytes": 1632901
+      }
+    },
+    {
+      "index": 5,
+      "stem": "005_7A_ref_iso50_f05",
+      "label": "7A_ref_iso50",
+      "frame_number": 8,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 120000000,
+        "iso": 50,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 119996760,
+        "SENSOR_SENSITIVITY": 50,
+        "SENSOR_FRAME_DURATION_ns": 120213856,
+        "SENSOR_TIMESTAMP_ns": 63039291918665,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          255.8186492919922,
+          255.81907653808594,
+          255.81312561035156,
+          255.81341552734375
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            4.652157367216107E-5,
+            1.0517169156491817E-8
+          ],
+          [
+            4.4801259368636425E-5,
+            1.0667308105947349E-8
+          ],
+          [
+            4.27413279603298E-5,
+            1.0411666265168925E-8
+          ],
+          [
+            4.6501050700783545E-5,
+            1.0429898328101326E-8
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63039274123779,
+        "result_callback_elapsed_ns": 63039536659531,
+        "image_callback_elapsed_ns": 63039430657882
+      },
+      "files": {
+        "raw16": "005_7A_ref_iso50_f05.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "005_7A_ref_iso50_f05.jpg",
+        "jpeg_bytes": 1634387
+      }
+    },
+    {
+      "index": 6,
+      "stem": "006_7A_ref_iso50_f06",
+      "label": "7A_ref_iso50",
+      "frame_number": 9,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 120000000,
+        "iso": 50,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 119996760,
+        "SENSOR_SENSITIVITY": 50,
+        "SENSOR_FRAME_DURATION_ns": 120213856,
+        "SENSOR_TIMESTAMP_ns": 63039652511009,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          255.8186492919922,
+          255.81907653808594,
+          255.81312561035156,
+          255.81341552734375
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            4.652157367216107E-5,
+            1.0517169156491817E-8
+          ],
+          [
+            4.4801259368636425E-5,
+            1.0667308105947349E-8
+          ],
+          [
+            4.27413279603298E-5,
+            1.0411666265168925E-8
+          ],
+          [
+            4.6501050700783545E-5,
+            1.0429898328101326E-8
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63039624412967,
+        "result_callback_elapsed_ns": 63039904773355,
+        "image_callback_elapsed_ns": 63039790866064
+      },
+      "files": {
+        "raw16": "006_7A_ref_iso50_f06.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "006_7A_ref_iso50_f06.jpg",
+        "jpeg_bytes": 1634880
+      }
+    },
+    {
+      "index": 7,
+      "stem": "007_7A_ref_iso50_f07",
+      "label": "7A_ref_iso50",
+      "frame_number": 10,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 120000000,
+        "iso": 50,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 119996760,
+        "SENSOR_SENSITIVITY": 50,
+        "SENSOR_FRAME_DURATION_ns": 120213856,
+        "SENSOR_TIMESTAMP_ns": 63040133300826,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          255.8186492919922,
+          255.81907653808594,
+          255.81312561035156,
+          255.81341552734375
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            4.652157367216107E-5,
+            1.0517169156491817E-8
+          ],
+          [
+            4.4801259368636425E-5,
+            1.0667308105947349E-8
+          ],
+          [
+            4.27413279603298E-5,
+            1.0411666265168925E-8
+          ],
+          [
+            4.6501050700783545E-5,
+            1.0429898328101326E-8
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63040004933640,
+        "result_callback_elapsed_ns": 63040387697880,
+        "image_callback_elapsed_ns": 63040271387777
+      },
+      "files": {
+        "raw16": "007_7A_ref_iso50_f07.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "007_7A_ref_iso50_f07.jpg",
+        "jpeg_bytes": 1635570
+      }
+    },
+    {
+      "index": 8,
+      "stem": "008_7A_ref_iso50_f08",
+      "label": "7A_ref_iso50",
+      "frame_number": 11,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 120000000,
+        "iso": 50,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 119996760,
+        "SENSOR_SENSITIVITY": 50,
+        "SENSOR_FRAME_DURATION_ns": 120213856,
+        "SENSOR_TIMESTAMP_ns": 63040614090592,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          255.8186492919922,
+          255.81907653808594,
+          255.81312561035156,
+          255.81341552734375
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            4.652157367216107E-5,
+            1.0517169156491817E-8
+          ],
+          [
+            4.4801259368636425E-5,
+            1.0667308105947349E-8
+          ],
+          [
+            4.27413279603298E-5,
+            1.0411666265168925E-8
+          ],
+          [
+            4.6501050700783545E-5,
+            1.0429898328101326E-8
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63040482929415,
+        "result_callback_elapsed_ns": 63040866499540,
+        "image_callback_elapsed_ns": 63040751906302
+      },
+      "files": {
+        "raw16": "008_7A_ref_iso50_f08.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "008_7A_ref_iso50_f08.jpg",
+        "jpeg_bytes": 1635795
+      }
+    },
+    {
+      "index": 9,
+      "stem": "009_7A_ref_iso50_f09",
+      "label": "7A_ref_iso50",
+      "frame_number": 12,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 120000000,
+        "iso": 50,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 119996760,
+        "SENSOR_SENSITIVITY": 50,
+        "SENSOR_FRAME_DURATION_ns": 120213856,
+        "SENSOR_TIMESTAMP_ns": 63041094880384,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          255.8186492919922,
+          255.81907653808594,
+          255.81312561035156,
+          255.81341552734375
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            4.652157367216107E-5,
+            1.0517169156491817E-8
+          ],
+          [
+            4.4801259368636425E-5,
+            1.0667308105947349E-8
+          ],
+          [
+            4.27413279603298E-5,
+            1.0411666265168925E-8
+          ],
+          [
+            4.6501050700783545E-5,
+            1.0429898328101326E-8
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63040969931804,
+        "result_callback_elapsed_ns": 63041343667554,
+        "image_callback_elapsed_ns": 63041232572113
+      },
+      "files": {
+        "raw16": "009_7A_ref_iso50_f09.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "009_7A_ref_iso50_f09.jpg",
+        "jpeg_bytes": 1639991
+      }
+    },
+    {
+      "index": 10,
+      "stem": "010_7A_ref_iso50_f10",
+      "label": "7A_ref_iso50",
+      "frame_number": 13,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 120000000,
+        "iso": 50,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 119996760,
+        "SENSOR_SENSITIVITY": 50,
+        "SENSOR_FRAME_DURATION_ns": 120213856,
+        "SENSOR_TIMESTAMP_ns": 63041455472753,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          255.8186492919922,
+          255.81907653808594,
+          255.81312561035156,
+          255.81341552734375
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            4.652157367216107E-5,
+            1.0517169156491817E-8
+          ],
+          [
+            4.4801259368636425E-5,
+            1.0667308105947349E-8
+          ],
+          [
+            4.27413279603298E-5,
+            1.0411666265168925E-8
+          ],
+          [
+            4.6501050700783545E-5,
+            1.0429898328101326E-8
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63041437353127,
+        "result_callback_elapsed_ns": 63041711223540,
+        "image_callback_elapsed_ns": 63041592937907
+      },
+      "files": {
+        "raw16": "010_7A_ref_iso50_f10.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "010_7A_ref_iso50_f10.jpg",
+        "jpeg_bytes": 1636951
+      }
+    },
+    {
+      "index": 11,
+      "stem": "011_7B_iso200_f01",
+      "label": "7B_iso200",
+      "frame_number": 14,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 30000000,
+        "iso": 200,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 29994120,
+        "SENSOR_SENSITIVITY": 200,
+        "SENSOR_FRAME_DURATION_ns": 33334144,
+        "SENSOR_TIMESTAMP_ns": 63041819199873,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          255.96849060058594,
+          255.96852111816406,
+          255.95523071289062,
+          255.95411682128906
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            1.6450822262374429E-4,
+            5.861070195936908E-8
+          ],
+          [
+            1.643489198964457E-4,
+            5.8896291616157584E-8
+          ],
+          [
+            1.6030822190441922E-4,
+            5.7826073040202795E-8
+          ],
+          [
+            1.6442125065263416E-4,
+            5.7693938422621226E-8
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63041804860231,
+        "result_callback_elapsed_ns": 63041920337876,
+        "image_callback_elapsed_ns": 63041866440596
+      },
+      "files": {
+        "raw16": "011_7B_iso200_f01.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "011_7B_iso200_f01.jpg",
+        "jpeg_bytes": 1923388
+      }
+    },
+    {
+      "index": 12,
+      "stem": "012_7B_iso200_f02",
+      "label": "7B_iso200",
+      "frame_number": 15,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 30000000,
+        "iso": 200,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 29994120,
+        "SENSOR_SENSITIVITY": 200,
+        "SENSOR_FRAME_DURATION_ns": 33334144,
+        "SENSOR_TIMESTAMP_ns": 63042052507034,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          255.96849060058594,
+          255.96852111816406,
+          255.95523071289062,
+          255.95411682128906
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            1.6450822262374429E-4,
+            5.861070195936908E-8
+          ],
+          [
+            1.643489198964457E-4,
+            5.8896291616157584E-8
+          ],
+          [
+            1.6030822190441922E-4,
+            5.7826073040202795E-8
+          ],
+          [
+            1.6442125065263416E-4,
+            5.7693938422621226E-8
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63042016018588,
+        "result_callback_elapsed_ns": 63042150584133,
+        "image_callback_elapsed_ns": 63042100180150
+      },
+      "files": {
+        "raw16": "012_7B_iso200_f02.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "012_7B_iso200_f02.jpg",
+        "jpeg_bytes": 2009378
+      }
+    },
+    {
+      "index": 13,
+      "stem": "013_7B_iso800_f01",
+      "label": "7B_iso800",
+      "frame_number": 16,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 7500000,
+        "iso": 800,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 7483320,
+        "SENSOR_SENSITIVITY": 800,
+        "SENSOR_FRAME_DURATION_ns": 33334144,
+        "SENSOR_TIMESTAMP_ns": 63042308324995,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          256.1780090332031,
+          256.17840576171875,
+          256.151611328125,
+          256.1520080566406
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            6.364548184300771E-4,
+            8.538097278705225E-7
+          ],
+          [
+            6.425395620076828E-4,
+            8.56758614829287E-7
+          ],
+          [
+            6.305757976807769E-4,
+            8.419473440663307E-7
+          ],
+          [
+            6.361020504600367E-4,
+            8.395086818475177E-7
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63042244603169,
+        "result_callback_elapsed_ns": 63042376123948,
+        "image_callback_elapsed_ns": 63042332797360
+      },
+      "files": {
+        "raw16": "013_7B_iso800_f01.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "013_7B_iso800_f01.jpg",
+        "jpeg_bytes": 2548715
+      }
+    },
+    {
+      "index": 14,
+      "stem": "014_7B_iso800_f02",
+      "label": "7B_iso800",
+      "frame_number": 17,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 7500000,
+        "iso": 800,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 7483320,
+        "SENSOR_SENSITIVITY": 800,
+        "SENSOR_FRAME_DURATION_ns": 33334144,
+        "SENSOR_TIMESTAMP_ns": 63042508302574,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          256.1780090332031,
+          256.17840576171875,
+          256.151611328125,
+          256.1520080566406
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            6.364548184300771E-4,
+            8.538097278705225E-7
+          ],
+          [
+            6.425395620076828E-4,
+            8.56758614829287E-7
+          ],
+          [
+            6.305757976807769E-4,
+            8.419473440663307E-7
+          ],
+          [
+            6.361020504600367E-4,
+            8.395086818475177E-7
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63042449589311,
+        "result_callback_elapsed_ns": 63042585735898,
+        "image_callback_elapsed_ns": 63042533729076
+      },
+      "files": {
+        "raw16": "014_7B_iso800_f02.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "014_7B_iso800_f02.jpg",
+        "jpeg_bytes": 2715215
+      }
+    },
+    {
+      "index": 15,
+      "stem": "015_7B_iso1600_f01",
+      "label": "7B_iso1600",
+      "frame_number": 18,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 3750000,
+        "iso": 1600,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 3731520,
+        "SENSOR_SENSITIVITY": 1600,
+        "SENSOR_FRAME_DURATION_ns": 33334144,
+        "SENSOR_TIMESTAMP_ns": 63042745361509,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          256.1780090332031,
+          256.17840576171875,
+          256.151611328125,
+          256.1520080566406
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            0.0012657169461718543,
+            3.41523891148209E-6
+          ],
+          [
+            0.0012801270848226656,
+            3.427034459317148E-6
+          ],
+          [
+            0.0012575992320492536,
+            3.3677893762653227E-6
+          ],
+          [
+            0.0012650097835365734,
+            3.3580347273900707E-6
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63042692872798,
+        "result_callback_elapsed_ns": 63042818415817,
+        "image_callback_elapsed_ns": 63042766927406
+      },
+      "files": {
+        "raw16": "015_7B_iso1600_f01.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "015_7B_iso1600_f01.jpg",
+        "jpeg_bytes": 3269674
+      }
+    },
+    {
+      "index": 16,
+      "stem": "016_7B_iso1600_f02",
+      "label": "7B_iso1600",
+      "frame_number": 19,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 3750000,
+        "iso": 1600,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 3731520,
+        "SENSOR_SENSITIVITY": 1600,
+        "SENSOR_FRAME_DURATION_ns": 33334144,
+        "SENSOR_TIMESTAMP_ns": 63042978668670,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          256.1780090332031,
+          256.17840576171875,
+          256.151611328125,
+          256.1520080566406
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            0.0012657169461718543,
+            3.41523891148209E-6
+          ],
+          [
+            0.0012801270848226656,
+            3.427034459317148E-6
+          ],
+          [
+            0.0012575992320492536,
+            3.3677893762653227E-6
+          ],
+          [
+            0.0012650097835365734,
+            3.3580347273900707E-6
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63042904826546,
+        "result_callback_elapsed_ns": 63043053368018,
+        "image_callback_elapsed_ns": 63043000415685
+      },
+      "files": {
+        "raw16": "016_7B_iso1600_f02.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "016_7B_iso1600_f02.jpg",
+        "jpeg_bytes": 3432909
+      }
+    },
+    {
+      "index": 17,
+      "stem": "017_7B_iso3200_f01",
+      "label": "7B_iso3200",
+      "frame_number": 20,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 1875000,
+        "iso": 3200,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 1865760,
+        "SENSOR_SENSITIVITY": 3200,
+        "SENSOR_FRAME_DURATION_ns": 33334144,
+        "SENSOR_TIMESTAMP_ns": 63043213841592,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          256.1780090332031,
+          256.17840576171875,
+          256.151611328125,
+          256.1520080566406
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            0.0025242412016554085,
+            1.366095564592836E-5
+          ],
+          [
+            0.0025553021304526315,
+            1.3708137837268592E-5
+          ],
+          [
+            0.0025116461007862073,
+            1.347115750506129E-5
+          ],
+          [
+            0.002522825249689647,
+            1.3432138909560283E-5
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63043156217037,
+        "result_callback_elapsed_ns": 63043285083796,
+        "image_callback_elapsed_ns": 63043233232375
+      },
+      "files": {
+        "raw16": "017_7B_iso3200_f01.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "017_7B_iso3200_f01.jpg",
+        "jpeg_bytes": 3858100
+      }
+    },
+    {
+      "index": 18,
+      "stem": "018_7B_iso3200_f02",
+      "label": "7B_iso3200",
+      "frame_number": 21,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 1875000,
+        "iso": 3200,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 1865760,
+        "SENSOR_SENSITIVITY": 3200,
+        "SENSOR_FRAME_DURATION_ns": 33334144,
+        "SENSOR_TIMESTAMP_ns": 63043413819170,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          256.1780090332031,
+          256.17840576171875,
+          256.151611328125,
+          256.1520080566406
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            0.0025242412016554085,
+            1.366095564592836E-5
+          ],
+          [
+            0.0025553021304526315,
+            1.3708137837268592E-5
+          ],
+          [
+            0.0025116461007862073,
+            1.347115750506129E-5
+          ],
+          [
+            0.002522825249689647,
+            1.3432138909560283E-5
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63043372011019,
+        "result_callback_elapsed_ns": 63043483659767,
+        "image_callback_elapsed_ns": 63043432911955
+      },
+      "files": {
+        "raw16": "018_7B_iso3200_f02.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "018_7B_iso3200_f02.jpg",
+        "jpeg_bytes": 4033785
+      }
+    },
+    {
+      "index": 19,
+      "stem": "019_7C_isp_off",
+      "label": "7C_isp_off",
+      "frame_number": 22,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 3750000,
+        "iso": 1600,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 0,
+        "edge_mode": 0
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 3731520,
+        "SENSOR_SENSITIVITY": 1600,
+        "SENSOR_FRAME_DURATION_ns": 33334144,
+        "SENSOR_TIMESTAMP_ns": 63043611930962,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 0,
+        "EDGE_MODE": 0,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          256.1780090332031,
+          256.17840576171875,
+          256.151611328125,
+          256.1520080566406
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            0.0012657169461718543,
+            3.41523891148209E-6
+          ],
+          [
+            0.0012801270848226656,
+            3.427034459317148E-6
+          ],
+          [
+            0.0012575992320492536,
+            3.3677893762653227E-6
+          ],
+          [
+            0.0012650097835365734,
+            3.3580347273900707E-6
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63043568014194,
+        "result_callback_elapsed_ns": 63043674862603,
+        "image_callback_elapsed_ns": 63043632566042
+      },
+      "files": {
+        "raw16": "019_7C_isp_off.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "019_7C_isp_off.jpg",
+        "jpeg_bytes": 3679003
+      }
+    },
+    {
+      "index": 20,
+      "stem": "020_7C_isp_fast",
+      "label": "7C_isp_fast",
+      "frame_number": 23,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 3750000,
+        "iso": 1600,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 1,
+        "edge_mode": 1
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 3731520,
+        "SENSOR_SENSITIVITY": 1600,
+        "SENSOR_FRAME_DURATION_ns": 33334144,
+        "SENSOR_TIMESTAMP_ns": 63043811908540,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 1,
+        "EDGE_MODE": 1,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          256.1780090332031,
+          256.17840576171875,
+          256.151611328125,
+          256.1520080566406
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            0.0012657169461718543,
+            3.41523891148209E-6
+          ],
+          [
+            0.0012801270848226656,
+            3.427034459317148E-6
+          ],
+          [
+            0.0012575992320492536,
+            3.3677893762653227E-6
+          ],
+          [
+            0.0012650097835365734,
+            3.3580347273900707E-6
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63043753210744,
+        "result_callback_elapsed_ns": 63043888061872,
+        "image_callback_elapsed_ns": 63043833064163
+      },
+      "files": {
+        "raw16": "020_7C_isp_fast.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "020_7C_isp_fast.jpg",
+        "jpeg_bytes": 2002107
+      }
+    },
+    {
+      "index": 21,
+      "stem": "021_7C_isp_hq",
+      "label": "7C_isp_hq",
+      "frame_number": 24,
+      "requested": {
+        "ae_mode": "OFF",
+        "exposure_ns": 3750000,
+        "iso": 1600,
+        "af_mode": "LOCK_BASELINE",
+        "focus_diopters": 0.25554484,
+        "awb_mode": "LOCK_BASELINE",
+        "awb_lock": true,
+        "nr_mode": 2,
+        "edge_mode": 2
+      },
+      "actual": {
+        "SENSOR_EXPOSURE_TIME_ns": 3731520,
+        "SENSOR_SENSITIVITY": 1600,
+        "SENSOR_FRAME_DURATION_ns": 33334144,
+        "SENSOR_TIMESTAMP_ns": 63044045215702,
+        "SENSOR_ROLLING_SHUTTER_SKEW_ns": 15534480,
+        "CONTROL_AE_MODE": 0,
+        "CONTROL_AE_STATE": 0,
+        "CONTROL_AE_LOCK": false,
+        "CONTROL_AF_MODE": 0,
+        "CONTROL_AF_STATE": 0,
+        "LENS_FOCUS_DISTANCE": 0.25554484,
+        "LENS_STATE": 0,
+        "LENS_APERTURE": 1.68,
+        "LENS_FOCAL_LENGTH": 6.9,
+        "CONTROL_AWB_MODE": 1,
+        "CONTROL_AWB_STATE": 3,
+        "NOISE_REDUCTION_MODE": 2,
+        "EDGE_MODE": 2,
+        "SENSOR_DYNAMIC_BLACK_LEVEL": [
+          256.1780090332031,
+          256.17840576171875,
+          256.151611328125,
+          256.1520080566406
+        ],
+        "SENSOR_DYNAMIC_WHITE_LEVEL": 4095,
+        "CONTROL_POST_RAW_SENSITIVITY_BOOST": 100,
+        "SENSOR_NOISE_PROFILE": [
+          [
+            0.0012657169461718543,
+            3.41523891148209E-6
+          ],
+          [
+            0.0012801270848226656,
+            3.427034459317148E-6
+          ],
+          [
+            0.0012575992320492536,
+            3.3677893762653227E-6
+          ],
+          [
+            0.0012650097835365734,
+            3.3580347273900707E-6
+          ]
+        ],
+        "COLOR_CORRECTION_GAINS": [
+          1.3013219,
+          1,
+          1,
+          2.415481
+        ],
+        "COLOR_CORRECTION_TRANSFORM": [
+          1.58203125,
+          0.28515625,
+          -0.8671875,
+          -0.62890625,
+          1.625,
+          0.00390625,
+          -0.33984375,
+          -0.765625,
+          2.10546875
+        ]
+      },
+      "timing": {
+        "submit_elapsed_ns": 63043978563485,
+        "result_callback_elapsed_ns": 63044120821660,
+        "image_callback_elapsed_ns": 63044067172416
+      },
+      "files": {
+        "raw16": "021_7C_isp_hq.raw16",
+        "raw_meta": {
+          "width": 4080,
+          "height": 3064,
+          "row_stride": 8192,
+          "pixel_stride": 2,
+          "bytes": 25100288
+        },
+        "jpeg": "021_7C_isp_hq.jpg",
+        "jpeg_bytes": 1501905
+      }
+    }
+  ],
+  "callback_order_sample": [
+    "JPEG:63037474408281",
+    "JPEG:63037574397057",
+    "JPEG:63037674385833",
+    "JPEG:63037766039555",
+    "RAW:63037849549290",
+    "RESULT:63037849549290",
+    "JPEG:63037849549290",
+    "RAW:63038210141634",
+    "RESULT:63038210141634",
+    "JPEG:63038210141634",
+    "RAW:63038570733977",
+    "RESULT:63038570733977",
+    "JPEG:63038570733977",
+    "RAW:63038931326321",
+    "RESULT:63038931326321",
+    "JPEG:63038931326321",
+    "RAW:63039291918665",
+    "RESULT:63039291918665",
+    "JPEG:63039291918665",
+    "RAW:63039652511009",
+    "RESULT:63039652511009",
+    "JPEG:63039652511009",
+    "RAW:63040133300826",
+    "RESULT:63040133300826",
+    "JPEG:63040133300826",
+    "RAW:63040614090592",
+    "RESULT:63040614090592",
+    "JPEG:63040614090592",
+    "RAW:63041094880384",
+    "RESULT:63041094880384",
+    "JPEG:63041094880384",
+    "RAW:63041455472753",
+    "RESULT:63041455472753",
+    "JPEG:63041455472753",
+    "RAW:63041819199873",
+    "RESULT:63041819199873",
+    "JPEG:63041819199873",
+    "RAW:63042052507034",
+    "RESULT:63042052507034",
+    "JPEG:63042052507034",
+    "RAW:63042308324995",
+    "RESULT:63042308324995",
+    "JPEG:63042308324995",
+    "RAW:63042508302574",
+    "RESULT:63042508302574",
+    "JPEG:63042508302574",
+    "RAW:63042745361509",
+    "RESULT:63042745361509",
+    "JPEG:63042745361509",
+    "RAW:63042978668670",
+    "RESULT:63042978668670",
+    "JPEG:63042978668670",
+    "RAW:63043213841592",
+    "RESULT:63043213841592",
+    "JPEG:63043213841592",
+    "RAW:63043413819170",
+    "RESULT:63043413819170",
+    "JPEG:63043413819170",
+    "RAW:63043611930962",
+    "RESULT:63043611930962",
+    "JPEG:63043611930962",
+    "RAW:63043811908540",
+    "RESULT:63043811908540",
+    "JPEG:63043811908540",
+    "RAW:63044045215702",
+    "RESULT:63044045215702",
+    "JPEG:63044045215702"
+  ]
+}

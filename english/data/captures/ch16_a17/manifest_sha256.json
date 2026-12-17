@@ -1,0 +1,70 @@
+{
+  "CH16_REPORT.md": {
+    "bytes": 2706,
+    "sha256": "82a6b624a4c3a81d224638c8ab30366d6dd018a401d1069f422c5707720f5cda"
+  },
+  "async-timeline.csv": {
+    "bytes": 2220,
+    "sha256": "b3d40c4b0e79ac7bed4201bb2cbdce77f74b76a87d7d2a41e9031383e168857d"
+  },
+  "burst-bench.csv": {
+    "bytes": 601,
+    "sha256": "83d3b771e85a9ce77595f9e114cce19364738bd1c9b0b3feb6bdb8998e857af6"
+  },
+  "capabilities.json": {
+    "bytes": 4701,
+    "sha256": "cbc1a8d448bcd6ff95a2373c6af397b8bcc959bde7a2f07d10e686bcc80b28b1"
+  },
+  "capture_spec.json": {
+    "bytes": 76,
+    "sha256": "8718db9a422b5c805c40c2ca8f02f14fecd7445449eece9e28efccc36007647b"
+  },
+  "ch16_bench.json": {
+    "bytes": 25166,
+    "sha256": "ae79331800e64e8000fe29145bc96f4f90541af2b9d304130ce39cfb968192a3"
+  },
+  "ch16_summary.json": {
+    "bytes": 3100,
+    "sha256": "e0e3dfe21b6c6bf09965db652bf4f01fa24a509455b893deabbc2618b2edc573"
+  },
+  "device_info.json": {
+    "bytes": 346,
+    "sha256": "288715b29f5caebaeea5663b6311b790793264c3a91fb3a2c1e26fe689e6af40"
+  },
+  "dumpsys_media_camera.txt": {
+    "bytes": 389659,
+    "sha256": "77194573baf59ff80adbf9ffce9af36907cf43da4802fd946637346f53fa707e"
+  },
+  "hw_profile.json": {
+    "bytes": 117,
+    "sha256": "093c7dfd9effac14731e2b996e1fd69f913e7dd7d11f09887f8ae175977f5435"
+  },
+  "ref_1280x720_u.bin": {
+    "bytes": 230400,
+    "sha256": "ae513f83e57f6389bc600cce28d9ad91055a0ee3e5ac3d62a7291ccf87f2b74d"
+  },
+  "ref_1280x720_v.bin": {
+    "bytes": 230400,
+    "sha256": "9e647d45f3e578fa7ef2651fb81139442ee0fe234b03341e5ecfa94c6bc006c6"
+  },
+  "ref_1280x720_y.bin": {
+    "bytes": 921600,
+    "sha256": "a6216401218c52e417a2e94d80be2793af2597e3b964f7aa4953fce83a47f367"
+  },
+  "ref_still.jpg": {
+    "bytes": 1375484,
+    "sha256": "e9f274fb2f9378cbfb2bd345ccb544f6b24995cc3767f218740ad9ec73e91fed"
+  },
+  "status.json": {
+    "bytes": 136,
+    "sha256": "9288787ad488a690e86d9959498ec90e64121f3f9287bf3afb2ede9193216fe3"
+  },
+  "stream-matrix.csv": {
+    "bytes": 1097,
+    "sha256": "34babd33cffed717e046819cea139d3b544374336fa7e88d594bf39671043a95"
+  },
+  "yuv-copy-bench.csv": {
+    "bytes": 294,
+    "sha256": "f80e779c1c216166fb221e0762d3501c1024e59d2a832edd9c28cbfee566492b"
+  }
+}

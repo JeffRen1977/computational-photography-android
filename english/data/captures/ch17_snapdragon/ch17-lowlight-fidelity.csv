@@ -1,0 +1,5 @@
+case,model,actual_backend,median_ms,mae_vs_fp32,max_abs_vs_fp32,shadow_mae_vs_fp32,psnr_vs_fp32_db,psnr_vs_gt_db
+ll_cpu_4t_fp32,lowlight_fp32.onnx,CPU_4T_FP32 (9 CPU nodes),143.47,0.000000,0.000000,0.000000,120.0,23.91
+ll_cpu_4t_w8a8,lowlight_w8a8.onnx,CPU_4T_W8A8 (14 CPU nodes),53.93,0.001464,0.005587,0.001487,54.79,23.9
+ll_cpu_4t_w8a16,lowlight_w8a16.onnx,CPU_4T_W8A16 (47 CPU nodes),159.75,0.000295,0.001182,0.000213,68.01,23.91
+ll_qnn_gpu_fp32,lowlight_fp32.onnx,QNN_GPU_FP32 (100% QNN),88.01,0.000000,0.000000,0.000000,120.0,23.91

@@ -1,0 +1,245 @@
+{
+  "device": {
+    "device_label": "Android 17 phone (API 37)",
+    "serial": "<DEVICE_SERIAL>",
+    "ro.product.manufacturer": "<MANUFACTURER>",
+    "ro.product.model": "<MODEL>",
+    "ro.product.device": "<DEVICE>",
+    "ro.hardware": "<HARDWARE>",
+    "ro.board.platform": "<PLATFORM>",
+    "ro.build.version.release": "17",
+    "ro.build.version.sdk": "37",
+    "ro.build.fingerprint": "<BUILD_FINGERPRINT>"
+  },
+  "sensor_sync_type": "APPROXIMATE",
+  "physical_cameras": {
+    "2_wide": {
+      "fl_mm": 6.9,
+      "f_px": 2837.45,
+      "active": [
+        4080,
+        3064
+      ],
+      "baseline_mm": 0.0
+    },
+    "3_ultrawide": {
+      "fl_mm": 2.02,
+      "f_px": 1410.63,
+      "active": [
+        4032,
+        3024
+      ],
+      "baseline_mm": 16.81
+    },
+    "4_telephoto": {
+      "fl_mm": 19.52,
+      "f_px": 12356.7,
+      "active": [
+        4032,
+        3024
+      ],
+      "baseline_mm": 30.69
+    }
+  },
+  "hal_crop_magnification_p2_over_p3": 1.1769,
+  "uncropped_active_focal_ratio_p2_over_p3": 2.0115,
+  "three_layer_sift_parallax_1024": {
+    "near_bottle": {
+      "count": 45,
+      "med_dx_px": 0.76,
+      "med_dy_px": 20.94
+    },
+    "near_notebook": {
+      "count": 57,
+      "med_dx_px": 0.88,
+      "med_dy_px": 21.9
+    },
+    "mid_chart": {
+      "count": 16,
+      "med_dx_px": -0.07,
+      "med_dy_px": -0.01
+    },
+    "far_office": {
+      "count": 32,
+      "med_dx_px": 0.66,
+      "med_dy_px": -26.74
+    }
+  },
+  "l10_sparse_overall_valid_pct": 5.81,
+  "sgbm_dense_overall_valid_pct": 47.08,
+  "l10_region_depths": [
+    {
+      "region": "Near MIT Bottle",
+      "valid_pct": 4.8,
+      "median_disp_px_256": 13.0,
+      "median_depth_m": 0.23,
+      "sigma_Z_0.5px_m": 0.009,
+      "depth_plus3pct_f_m": 0.237
+    },
+    {
+      "region": "Near Notebook",
+      "valid_pct": 13.37,
+      "median_disp_px_256": 15.0,
+      "median_depth_m": 0.2,
+      "sigma_Z_0.5px_m": 0.007,
+      "depth_plus3pct_f_m": 0.206
+    },
+    {
+      "region": "Mid Chart & Wall",
+      "valid_pct": 7.72,
+      "median_disp_px_256": 8.0,
+      "median_depth_m": 0.374,
+      "sigma_Z_0.5px_m": 0.023,
+      "depth_plus3pct_f_m": 0.385
+    },
+    {
+      "region": "Far Left Office",
+      "valid_pct": 6.73,
+      "median_disp_px_256": 1.0,
+      "median_depth_m": 2.993,
+      "sigma_Z_0.5px_m": 1.497,
+      "depth_plus3pct_f_m": 3.083
+    },
+    {
+      "region": "Flat White Desk",
+      "valid_pct": 1.48,
+      "median_disp_px_256": 18.0,
+      "median_depth_m": 0.166,
+      "sigma_Z_0.5px_m": 0.005,
+      "depth_plus3pct_f_m": 0.171
+    }
+  ],
+  "tele_fov_overlap": {
+    "linear_pct": 22.96,
+    "area_pct": 5.27,
+    "wide_fabric_rgb": [
+      0.5233,
+      0.5108,
+      0.4988
+    ],
+    "tele_fabric_rgb": [
+      0.5912,
+      0.5637,
+      0.5302
+    ],
+    "rgb_seam_diff": [
+      0.0678,
+      0.0529,
+      0.0314
+    ]
+  },
+  "timestamp_skew_rows": [
+    {
+      "pair": "10A_wide_uw",
+      "frame": 1,
+      "phys_a": "2",
+      "phys_b": "3",
+      "skew_ms": -1.023,
+      "exp_a_ms": 12.94,
+      "exp_b_ms": 12.95,
+      "iso_a": 149,
+      "iso_b": 156,
+      "focus_a_D": 3.167,
+      "focus_b_D": 3.091
+    },
+    {
+      "pair": "10A_wide_uw",
+      "frame": 2,
+      "phys_a": "2",
+      "phys_b": "3",
+      "skew_ms": -0.639,
+      "exp_a_ms": 7.67,
+      "exp_b_ms": 7.67,
+      "iso_a": 268,
+      "iso_b": 281,
+      "focus_a_D": 2.168,
+      "focus_b_D": 2.27
+    },
+    {
+      "pair": "10A_wide_uw",
+      "frame": 3,
+      "phys_a": "2",
+      "phys_b": "3",
+      "skew_ms": -0.959,
+      "exp_a_ms": 33.38,
+      "exp_b_ms": 33.1,
+      "iso_a": 61,
+      "iso_b": 65,
+      "focus_a_D": 2.168,
+      "focus_b_D": 2.27
+    },
+    {
+      "pair": "10A_wide_uw",
+      "frame": 4,
+      "phys_a": "2",
+      "phys_b": "3",
+      "skew_ms": -1.046,
+      "exp_a_ms": 33.38,
+      "exp_b_ms": 33.1,
+      "iso_a": 61,
+      "iso_b": 65,
+      "focus_a_D": 2.168,
+      "focus_b_D": 2.27
+    },
+    {
+      "pair": "10A_wide_uw",
+      "frame": 5,
+      "phys_a": "2",
+      "phys_b": "3",
+      "skew_ms": -6.106,
+      "exp_a_ms": 33.38,
+      "exp_b_ms": 33.1,
+      "iso_a": 61,
+      "iso_b": 65,
+      "focus_a_D": 2.168,
+      "focus_b_D": 2.27
+    },
+    {
+      "pair": "10B_wide_tele",
+      "frame": 1,
+      "phys_a": "2",
+      "phys_b": "4",
+      "skew_ms": 11.991,
+      "exp_a_ms": 11.3,
+      "exp_b_ms": 23.93,
+      "iso_a": 168,
+      "iso_b": 242,
+      "focus_a_D": 0.256,
+      "focus_b_D": 0.255
+    },
+    {
+      "pair": "10B_wide_tele",
+      "frame": 2,
+      "phys_a": "2",
+      "phys_b": "4",
+      "skew_ms": 12.498,
+      "exp_a_ms": 10.34,
+      "exp_b_ms": 23.68,
+      "iso_a": 194,
+      "iso_b": 260,
+      "focus_a_D": 3.167,
+      "focus_b_D": 2.543
+    },
+    {
+      "pair": "10B_wide_tele",
+      "frame": 3,
+      "phys_a": "2",
+      "phys_b": "4",
+      "skew_ms": -0.839,
+      "exp_a_ms": 33.32,
+      "exp_b_ms": 33.33,
+      "iso_a": 59,
+      "iso_b": 182,
+      "focus_a_D": 2.21,
+      "focus_b_D": 2.543
+    }
+  ],
+  "t11_synthetic_depth": {
+    "valid_fraction": 0.69140625,
+    "median_disparity_px": 4.0,
+    "median_depth_m": 1.7999999999999998,
+    "sigma_depth_m": 0.11249999999999999,
+    "wrong_focal_depth_m": 1.98,
+    "contract": "synthetic rectified pair, horizontal disparity, f120px B.06m; no real camera calibration"
+  }
+}

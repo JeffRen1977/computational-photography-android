@@ -1,0 +1,182 @@
+{
+  "001_11A_auto_base.jpg": {
+    "bytes": 1690162,
+    "sha256": "ae1292e813e29bb9d7a280b3de69f8a723b02ebf6ff45647108be3695703fd95"
+  },
+  "002_11A_foc_0p25D_f01.jpg": {
+    "bytes": 1671867,
+    "sha256": "a03bc650329758830e8cdb1781ed176e29bca7bd4a01e53320eb4fa5e954801f"
+  },
+  "003_11A_foc_0p25D_f02.jpg": {
+    "bytes": 1635172,
+    "sha256": "d94586794091775dedf80f964ce650cc9f7aa3f216d7b7d8c7bd6d5d29eea832"
+  },
+  "004_11A_foc_0p75D_f01.jpg": {
+    "bytes": 1644590,
+    "sha256": "5c2d78a8de7c591d14dd07ee633850c014537c55ba7cec19d5e0b0f2b34b86a5"
+  },
+  "005_11A_foc_0p75D_f02.jpg": {
+    "bytes": 1646076,
+    "sha256": "cbdfb305866e6dd5ee20f0760d1526cad5b5bae99be474b83cdc6843884f0e9d"
+  },
+  "006_11A_foc_1p50D_f01.jpg": {
+    "bytes": 1661182,
+    "sha256": "eaa203a5aca5ddb7c9c98d1e6e1cf77cf4e1edecfabf34ee6b0c7d3e51dee651"
+  },
+  "007_11A_foc_1p50D_f02.jpg": {
+    "bytes": 1671607,
+    "sha256": "78c2fb46d7b67fbde96d5e7bf604a5115e64995146341f15152dc4f7c4a09512"
+  },
+  "008_11A_foc_2p25D_f01.jpg": {
+    "bytes": 2113149,
+    "sha256": "3730eb4852519d7f3852b1d496b79eebd685de3d418af8926aa82f17266385c6"
+  },
+  "009_11A_foc_2p25D_f02.jpg": {
+    "bytes": 2135116,
+    "sha256": "fd3eb6fe5cc6a4efbbe8d7cae4914c628e8818de6c6bf8ae926cd1303229e3fe"
+  },
+  "010_11A_foc_3p00D_f01.jpg": {
+    "bytes": 2632183,
+    "sha256": "d5c9c5f35d797cd8ce21b4ae96f03ce6677e4eb7601998688b8e69d528665f3e"
+  },
+  "011_11A_foc_3p00D_f02.jpg": {
+    "bytes": 2677619,
+    "sha256": "f9d69d6ae9ee68020a27fb6a4af14a31fb2db7c9693dbcf1f6e2a1eabaca7a32"
+  },
+  "012_11A_foc_3p75D_f01.jpg": {
+    "bytes": 2354951,
+    "sha256": "dcd3781ae354888e33ccdf231349ef105fa51232b6ff97412b901d040bf4afff"
+  },
+  "013_11A_foc_3p75D_f02.jpg": {
+    "bytes": 2330902,
+    "sha256": "b901282e0337d2597f58a79a8711db85f3f2fa42813de89847729e24620893c4"
+  },
+  "014_11A_foc_4p50D_f01.jpg": {
+    "bytes": 2104794,
+    "sha256": "2c815ef4cd8108f85c5009d1d9bcac64a8ea85bcea3995950d57ce778a6412a9"
+  },
+  "015_11A_foc_4p50D_f02.jpg": {
+    "bytes": 2022373,
+    "sha256": "7be17a624452f9ae95ab1a5957f0f0fe41af68d697e08f686c93ad4a1068d784"
+  },
+  "016_11A_foc_5p50D_f01.jpg": {
+    "bytes": 1867211,
+    "sha256": "ae97fabf3f1017d7d3a1cb20ec750f512afc7e3e83d4aca6f8571d8fbb51bdcb"
+  },
+  "017_11A_foc_5p50D_f02.jpg": {
+    "bytes": 1834189,
+    "sha256": "8a5e36da66dd9856d2478190a9631336585871ec2412d300c11245c14f936412"
+  },
+  "018_11C_static_seq_f01.jpg": {
+    "bytes": 1642933,
+    "sha256": "dc1e4b01f39484af03dbc4452cd22defec0d31e0eec9e2923ed2c5e15219445e"
+  },
+  "019_11C_static_seq_f02.jpg": {
+    "bytes": 1603160,
+    "sha256": "5e6e80c327a59f3efbf5b266786016629e5b3b49a3608a00c298d65cda52f170"
+  },
+  "020_11C_static_seq_f03.jpg": {
+    "bytes": 1660508,
+    "sha256": "fa27af1bc145f9326b07a8736b86e7bb4579d9224d465041444ea559cc48973c"
+  },
+  "021_11C_static_seq_f04.jpg": {
+    "bytes": 1640375,
+    "sha256": "d61bd22a89df8a7beb107fc166a017091d768e0ef90f54150b2c28298deba8e0"
+  },
+  "022_11C_static_seq_f05.jpg": {
+    "bytes": 1696987,
+    "sha256": "71972a927bf201f9d05aabbfb7ce16d47b2514d2277232b39b57d91bd3564423"
+  },
+  "023_11C_static_seq_f06.jpg": {
+    "bytes": 1601324,
+    "sha256": "607af37f440e55a998570b504828961275fb29a54f1fad41f4fdbd26551c053b"
+  },
+  "024_11C_static_seq_f07.jpg": {
+    "bytes": 1636437,
+    "sha256": "65183a85deb768ca095ec3f70f9603bb49e8df717f9083c5cdc30a0234c7d40a"
+  },
+  "CH11_REPORT.md": {
+    "bytes": 1943,
+    "sha256": "cdf6f2307b3aaeedf7a00c11e4a7bdf218835c8b9d808aae03af5db203ad4a7a"
+  },
+  "capabilities.json": {
+    "bytes": 4701,
+    "sha256": "5c734e1eefe66751882fc0e29295a8e406147dcbf0131ac0ea56ca66a6f7d1d9"
+  },
+  "capture_ledger.json": {
+    "bytes": 57831,
+    "sha256": "8230fc2967898fd5720575437e7b10038448bccb873027ea5a421a810820a1be"
+  },
+  "capture_spec.json": {
+    "bytes": 2380,
+    "sha256": "967b3a1a30ad7e9063a46ea089819dd82a037e885bba7953e82d8cdfd4222f78"
+  },
+  "ch11-focus-sweep.csv": {
+    "bytes": 507,
+    "sha256": "dfafd415a4c9c10803c4b7c2dda986fabbbfbad6f6e45d86ff657ca81213313b"
+  },
+  "ch11_a17_bokeh_layers.npz": {
+    "bytes": 1176922,
+    "sha256": "f7b1e183379afce2bbd9239756504d54503aec753e24c3f19ae66833e9e2f7c7"
+  },
+  "ch11_summary.json": {
+    "bytes": 4317,
+    "sha256": "599b0997e893c41e522aff596ec10126f5f42257714503f5d11caf505c859eb4"
+  },
+  "device_info.json": {
+    "bytes": 381,
+    "sha256": "9b9ce1ec9b3ca010acb531309d5365d1bff6e4bf40a566231ef8e88c1b42c00a"
+  },
+  "dumpsys_media_camera.txt": {
+    "bytes": 391000,
+    "sha256": "70753f9f9d29ad8277cf890e129deee7ddc34307c5931c6cef16334dd03acf17"
+  },
+  "status.json": {
+    "bytes": 139,
+    "sha256": "6f2e5e548f8df7c24c5d56310a1f21fa8f0a25b92345d8fffa12f947f8df2cf8"
+  },
+  "stereo/11B_wide_uw_f01_p2.jpg": {
+    "bytes": 847320,
+    "sha256": "99fd0158e3414603b50eb45923585a584e64d8367b584cc6a4447d3606a0b002"
+  },
+  "stereo/11B_wide_uw_f01_p3.jpg": {
+    "bytes": 806100,
+    "sha256": "5a12587ca6b8b0a9a7bbdc996893a3e7a7e14c52deb081dd9ecccc020e801002"
+  },
+  "stereo/11B_wide_uw_f02_p2.jpg": {
+    "bytes": 862429,
+    "sha256": "83cf8ca3d94b6a8c52e5a64cfddefada686d6c52c6d2c3810ecfee5f62bc027f"
+  },
+  "stereo/11B_wide_uw_f02_p3.jpg": {
+    "bytes": 923776,
+    "sha256": "2eeca092c8efd26fcbc7c2d89e31cfa780835a031473c83557889746fac2b633"
+  },
+  "stereo/11B_wide_uw_f03_p2.jpg": {
+    "bytes": 863185,
+    "sha256": "61960c8068fc250c0488a541a4d6be4ef549c56f95b33f0c56929c7cc349a313"
+  },
+  "stereo/11B_wide_uw_f03_p3.jpg": {
+    "bytes": 919888,
+    "sha256": "c9c96675578743fad614e203a45feb3aa585f11bfa6bb9fd700d1f2b1c5ff680"
+  },
+  "stereo/capture_spec.json": {
+    "bytes": 264,
+    "sha256": "495d527d8ccf1ace933e3836a78bb7e3e500790d466761ca02c3b43405027f42"
+  },
+  "stereo/ch10_multicam.json": {
+    "bytes": 12815,
+    "sha256": "774a2989e1a1ed22544c5b63f8a9a16900c4d60b428d7e94022b1347318ae471"
+  },
+  "stereo/device_info.json": {
+    "bytes": 381,
+    "sha256": "9b9ce1ec9b3ca010acb531309d5365d1bff6e4bf40a566231ef8e88c1b42c00a"
+  },
+  "stereo/dumpsys_media_camera.txt": {
+    "bytes": 392321,
+    "sha256": "294ac9641d71469fb55e28adaf1e97d990f91dc0994b8b6f31846c4bc0320ca0"
+  },
+  "stereo/status.json": {
+    "bytes": 142,
+    "sha256": "54ec684dad64a7f3ae8e38ed620b1a768eec281f599a338b7885f8823f408a8a"
+  }
+}

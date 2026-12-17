@@ -1,0 +1,49 @@
+{
+  "chapter": "Chapter 04 (Android 17 Phone Autofocus Sweep & VCM Step Response)",
+  "device": "Android 17 phone (API 37, serial <DEVICE_SERIAL>, device identifiers masked)",
+  "drive_parent_folder_id": "1CbyfWABftmKnuwg_DgoEf7HD7EhR10Cx",
+  "drive_chapter_folder_id": "1_smNEBoFP_8A9ZtL7O3wGjcmerwVuPqC",
+  "drive_chapter_folder_url": "https://drive.google.com/drive/folders/1_smNEBoFP_8A9ZtL7O3wGjcmerwVuPqC",
+  "files": {
+    "ch04_a17_dataset.tar.gz": {
+      "id": "1vfXHsMEJQoJLHnkCBcLIj98QHxF7E4e8",
+      "url": "https://drive.google.com/file/d/1vfXHsMEJQoJLHnkCBcLIj98QHxF7E4e8/view",
+      "size": "1.10 GB",
+      "bytes": 1184037126,
+      "sha256": "d8549c1d07ac34b05f34ddfcfc9a1a73d8fe86231c936930891a74923f44d5cd"
+    },
+    "CH04_REPORT.md": {
+      "id": "17AACORq_eWmPawCQ6FrLerI0qMoaTPnf",
+      "url": "https://drive.google.com/file/d/17AACORq_eWmPawCQ6FrLerI0qMoaTPnf/view"
+    },
+    "ch04_summary.json": {
+      "id": "1mKkY9shm2Ywzlq809G2XnmUo1PB-CwEe",
+      "url": "https://drive.google.com/file/d/1mKkY9shm2Ywzlq809G2XnmUo1PB-CwEe/view"
+    },
+    "af-sweep.csv": {
+      "id": "1pxuQtdZjrzM64Ve5OqABfeIMqk_m_l-9",
+      "url": "https://drive.google.com/file/d/1pxuQtdZjrzM64Ve5OqABfeIMqk_m_l-9/view"
+    },
+    "vcm-step-response.csv": {
+      "id": "18l_Rv0LFNztLWw6fZmpfYjOdr_5SZtJG",
+      "url": "https://drive.google.com/file/d/18l_Rv0LFNztLWw6fZmpfYjOdr_5SZtJG/view"
+    },
+    "manifest_sha256.json": {
+      "id": "14GjPTp1XTuPArSTq1DUfbjTThk4pjE4o",
+      "url": "https://drive.google.com/file/d/14GjPTp1XTuPArSTq1DUfbjTThk4pjE4o/view"
+    },
+    "ch04_af_curves_a17.png": {
+      "id": "1-yiK3UeZb4JCtb6jChRJK4_-SHHA7VtW",
+      "url": "https://drive.google.com/file/d/1-yiK3UeZb4JCtb6jChRJK4_-SHHA7VtW/view"
+    },
+    "ch04_af_crops_a17.png": {
+      "id": "16zx7MjsZdWfWc72_rgpvVDGYFZnBjJAv",
+      "url": "https://drive.google.com/file/d/16zx7MjsZdWfWc72_rgpvVDGYFZnBjJAv/view"
+    },
+    "run_lab_l04.py": {
+      "id": "1q5TgRc-fH4mRiRWeiXw6okksE3QO05Nv",
+      "url": "https://drive.google.com/file/d/1q5TgRc-fH4mRiRWeiXw6okksE3QO05Nv/view"
+    }
+  },
+  "local_cleanup": "Deleted local .raw16, .jpg, and .tar.gz files after verifying Drive upload; lightweight reports, CSV tables, metadata ledgers, checksums, and PNG plots retained locally."
+}

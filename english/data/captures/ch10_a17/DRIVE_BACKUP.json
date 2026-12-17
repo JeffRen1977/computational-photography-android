@@ -1,0 +1,17 @@
+{
+  "chapter": "Chapter 10 (Android 17 Phone Multi-Camera Calibration, Depth & Fusion)",
+  "device": "Android 17 phone (API 37, serial <DEVICE_SERIAL>, device identifiers masked)",
+  "drive_parent_folder_id": "1CbyfWABftmKnuwg_DgoEf7HD7EhR10Cx",
+  "drive_chapter_folder_id": "1yjg6TexThE2URbiM5e8nx25bl9QuT2lW",
+  "drive_chapter_folder_url": "https://drive.google.com/drive/folders/1yjg6TexThE2URbiM5e8nx25bl9QuT2lW",
+  "files": {
+    "ch10_a17_dataset.tar.gz": {
+      "id": "1p2C0zuvu4Vg0daBDMjPiZ69fwm6zsGu6",
+      "url": "https://drive.google.com/file/d/1p2C0zuvu4Vg0daBDMjPiZ69fwm6zsGu6/view",
+      "size": "11.5 MB",
+      "bytes": 12011249,
+      "sha256": "ac049539247a80050ce269582c763e777f77792f393d088f1506dc6f2a7d83da"
+    }
+  },
+  "local_cleanup": "Lightweight telemetry JSONs, CSV tables, compact NPZ stereo pair, CH10_REPORT.md, manifest_sha256.json, and PNG figures retained locally; full multi-camera archive stored on Google Drive."
+}

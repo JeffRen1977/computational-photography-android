@@ -1,0 +1,53 @@
+{
+  "chapter": "Chapter 03 (Android 17 Phone Interpretable ISP & Hardware NR/Edge Ablation)",
+  "device": "Android 17 phone (API 37, serial <DEVICE_SERIAL>, device identifiers masked)",
+  "drive_parent_folder_id": "1CbyfWABftmKnuwg_DgoEf7HD7EhR10Cx",
+  "drive_chapter_folder_id": "1OlbfDwMdv0XwVZIZoncQ0QHjA0dj2x1S",
+  "drive_chapter_folder_url": "https://drive.google.com/drive/folders/1OlbfDwMdv0XwVZIZoncQ0QHjA0dj2x1S",
+  "files": {
+    "ch03_a17_dataset.tar.gz": {
+      "id": "1lJZ_HtonFdNG8LbQiv_3QyhI-SE0975o",
+      "url": "https://drive.google.com/file/d/1lJZ_HtonFdNG8LbQiv_3QyhI-SE0975o/view",
+      "size": "265 MB",
+      "bytes": 277976745,
+      "sha256": "0adb99b3d11aba86ccc349c8724f9d304432975da5d10c14b8d520f6d793e754"
+    },
+    "CH03_REPORT.md": {
+      "id": "1Qk7KnUokkPkEPAaCEKXhxjnLDBfWqAGw",
+      "url": "https://drive.google.com/file/d/1Qk7KnUokkPkEPAaCEKXhxjnLDBfWqAGw/view"
+    },
+    "ch03_summary.json": {
+      "id": "19-3CFYkWoQ6R8EuIv4WjX4eqeBe5qzDj",
+      "url": "https://drive.google.com/file/d/19-3CFYkWoQ6R8EuIv4WjX4eqeBe5qzDj/view"
+    },
+    "ch03_raw_crop_256.npz": {
+      "id": "1mEq5gOA0jqK9GU-Kdkn3ODfyeryrnIQI",
+      "url": "https://drive.google.com/file/d/1mEq5gOA0jqK9GU-Kdkn3ODfyeryrnIQI/view"
+    },
+    "hw-isp-ablation.csv": {
+      "id": "1my9TxF-_zVAjuITANRiJFFlBjf-M7GXf",
+      "url": "https://drive.google.com/file/d/1my9TxF-_zVAjuITANRiJFFlBjf-M7GXf/view"
+    },
+    "isp-fault-ablation.csv": {
+      "id": "1bJChj9mcQHnrDGuIF6CiB0Ol1W-HYEy1",
+      "url": "https://drive.google.com/file/d/1bJChj9mcQHnrDGuIF6CiB0Ol1W-HYEy1/view"
+    },
+    "manifest_sha256.json": {
+      "id": "1sv7Tcdw40z2BxGI-fsCdbzlNvHLtJuoY",
+      "url": "https://drive.google.com/file/d/1sv7Tcdw40z2BxGI-fsCdbzlNvHLtJuoY/view"
+    },
+    "ch03_isp_stages_a17.png": {
+      "id": "1Ovj-75CG__b5lMOBKB9M2PN4rfyeREPe",
+      "url": "https://drive.google.com/file/d/1Ovj-75CG__b5lMOBKB9M2PN4rfyeREPe/view"
+    },
+    "ch03_hw_isp_ablation_a17.png": {
+      "id": "13nSC7vqS9FH998o7B9OiCmMuNhjbpYad",
+      "url": "https://drive.google.com/file/d/13nSC7vqS9FH998o7B9OiCmMuNhjbpYad/view"
+    },
+    "run_lab_l03.py": {
+      "id": "1dkSc9yL14SU121Ig61GfdAY1GeIlPI5y",
+      "url": "https://drive.google.com/file/d/1dkSc9yL14SU121Ig61GfdAY1GeIlPI5y/view"
+    }
+  },
+  "local_cleanup": "Deleted local .raw16, .dng, .jpg, .yuv, and .tar.gz files after verifying Drive upload; lightweight reports, CSV tables, 256x256 RAW crop .npz, metadata ledgers, checksums, and PNG plots retained locally."
+}

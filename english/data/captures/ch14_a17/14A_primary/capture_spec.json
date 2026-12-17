@@ -1,0 +1,67 @@
+{
+  "mode": "capture",
+  "camera_id": "0",
+  "raw": true,
+  "dng": false,
+  "jpeg": true,
+  "yuv": false,
+  "warmup_frames": 6,
+  "dump_capabilities": true,
+  "shots": [
+    {
+      "label": "14A_clean_ref",
+      "ae_mode": "OFF",
+      "exposure_ns": 32753579,
+      "iso": 50,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 2,
+      "edge_mode": 2,
+      "count": 4
+    },
+    {
+      "label": "14A_exp1p0_iso400",
+      "ae_mode": "OFF",
+      "exposure_ns": 4094197,
+      "iso": 400,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 0,
+      "edge_mode": 0,
+      "count": 2
+    },
+    {
+      "label": "14A_exp0p7_iso400",
+      "ae_mode": "OFF",
+      "exposure_ns": 2865938,
+      "iso": 400,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 0,
+      "edge_mode": 0,
+      "count": 2
+    },
+    {
+      "label": "14A_exp0p4_iso400",
+      "ae_mode": "OFF",
+      "exposure_ns": 1637679,
+      "iso": 400,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 0,
+      "edge_mode": 0,
+      "count": 2
+    },
+    {
+      "label": "14A_noisy_iso3200",
+      "ae_mode": "OFF",
+      "exposure_ns": 511775,
+      "iso": 3200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 0,
+      "edge_mode": 0,
+      "count": 2
+    }
+  ]
+}

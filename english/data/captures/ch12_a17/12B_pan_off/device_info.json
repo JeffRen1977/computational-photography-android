@@ -1,0 +1,12 @@
+{
+  "device_label": "Android 17 phone (API 37)",
+  "serial": "<DEVICE_SERIAL>",
+  "ro.product.manufacturer": "<MANUFACTURER>",
+  "ro.product.model": "<MODEL>",
+  "ro.product.device": "<DEVICE>",
+  "ro.hardware": "<HARDWARE>",
+  "ro.board.platform": "<PLATFORM>",
+  "ro.build.version.release": "17",
+  "ro.build.version.sdk": "37",
+  "ro.build.fingerprint": "<BUILD_FINGERPRINT>"
+}

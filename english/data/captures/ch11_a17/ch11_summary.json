@@ -1,0 +1,171 @@
+{
+  "device": {
+    "device_label": "Android 17 phone (API 37)",
+    "serial": "<DEVICE_SERIAL>",
+    "ro.product.manufacturer": "<MANUFACTURER>",
+    "ro.product.model": "<MODEL>",
+    "ro.product.device": "<DEVICE>",
+    "ro.hardware": "<HARDWARE>",
+    "ro.board.platform": "<PLATFORM>",
+    "ro.build.version.release": "17",
+    "ro.build.version.sdk": "37",
+    "ro.build.fingerprint": "<BUILD_FINGERPRINT>"
+  },
+  "optical_focus_sweep": [
+    {
+      "label": "11A_foc_0p25D",
+      "focus_diopters": 0.256,
+      "focus_dist_m": 3.91,
+      "exp_ms": 29.89,
+      "iso": 70,
+      "bat_near_lap_1e4": 0.7,
+      "chart_mid_lap_1e4": 1.55,
+      "office_far_lap_1e4": 25.53
+    },
+    {
+      "label": "11A_foc_0p75D",
+      "focus_diopters": 0.77,
+      "focus_dist_m": 1.3,
+      "exp_ms": 33.22,
+      "iso": 67,
+      "bat_near_lap_1e4": 0.74,
+      "chart_mid_lap_1e4": 1.42,
+      "office_far_lap_1e4": 25.17
+    },
+    {
+      "label": "11A_foc_1p50D",
+      "focus_diopters": 1.494,
+      "focus_dist_m": 0.67,
+      "exp_ms": 33.22,
+      "iso": 69,
+      "bat_near_lap_1e4": 0.82,
+      "chart_mid_lap_1e4": 3.75,
+      "office_far_lap_1e4": 24.41
+    },
+    {
+      "label": "11A_foc_2p25D",
+      "focus_diopters": 2.252,
+      "focus_dist_m": 0.44,
+      "exp_ms": 33.22,
+      "iso": 69,
+      "bat_near_lap_1e4": 2.18,
+      "chart_mid_lap_1e4": 42.29,
+      "office_far_lap_1e4": 2.93
+    },
+    {
+      "label": "11A_foc_3p00D",
+      "focus_diopters": 3.002,
+      "focus_dist_m": 0.33,
+      "exp_ms": 33.22,
+      "iso": 69,
+      "bat_near_lap_1e4": 5.46,
+      "chart_mid_lap_1e4": 208.46,
+      "office_far_lap_1e4": 1.3
+    },
+    {
+      "label": "11A_foc_3p75D",
+      "focus_diopters": 3.744,
+      "focus_dist_m": 0.27,
+      "exp_ms": 24.98,
+      "iso": 92,
+      "bat_near_lap_1e4": 11.37,
+      "chart_mid_lap_1e4": 37.99,
+      "office_far_lap_1e4": 1.17
+    },
+    {
+      "label": "11A_foc_4p50D",
+      "focus_diopters": 4.519,
+      "focus_dist_m": 0.22,
+      "exp_ms": 16.65,
+      "iso": 138,
+      "bat_near_lap_1e4": 48.84,
+      "chart_mid_lap_1e4": 3.48,
+      "office_far_lap_1e4": 0.98
+    },
+    {
+      "label": "11A_foc_5p50D",
+      "focus_diopters": 5.486,
+      "focus_dist_m": 0.18,
+      "exp_ms": 16.61,
+      "iso": 139,
+      "bat_near_lap_1e4": 18.07,
+      "chart_mid_lap_1e4": 1.2,
+      "office_far_lap_1e4": 0.88
+    }
+  ],
+  "optical_role_swap_ratios": {
+    "bat_4p52D_vs_0p26D": 69.8,
+    "chart_3p00D_vs_0p26D": 134.5,
+    "office_0p26D_vs_4p52D": 26.1
+  },
+  "real_halo_comparison_r7": {
+    "bat_mask_area_pct": 20.44,
+    "empty_bg_support_px": 32960,
+    "empty_bg_support_pct_of_fg": 82.0,
+    "white_chart_band_px": 2017,
+    "rgb_optical_f1p68": [
+      0.4081,
+      0.3562,
+      0.3258
+    ],
+    "rgb_naive_blur": [
+      0.3609,
+      0.301,
+      0.2687
+    ],
+    "rgb_layered_eq11_3": [
+      0.3851,
+      0.3426,
+      0.3126
+    ],
+    "lum_drop_naive_pct": -15.5,
+    "lum_drop_layered_pct": -3.82,
+    "mae_naive_vs_optical": 0.0909,
+    "mae_layered_vs_optical": 0.0654,
+    "halo_mae_naive_vs_layered": 0.0495
+  },
+  "temporal_alpha_smoothing_7fr": {
+    "real_11C_static_frame_diff": 0.01383,
+    "jitter_raw": 0.2137,
+    "jitter_beta_0p5": 0.0751,
+    "jitter_beta_0p25": 0.0323,
+    "moving_centroid_lag_beta_0p5": [
+      0.0,
+      -0.5,
+      -0.75,
+      -0.875,
+      -0.9375,
+      -0.9688,
+      -0.9844
+    ],
+    "moving_centroid_lag_beta_0p25": [
+      0.0,
+      -0.75,
+      -1.3125,
+      -1.7344,
+      -2.0508,
+      -2.2881,
+      -2.4661
+    ]
+  },
+  "stereo_11B_timestamp_skews_ms": [
+    -0.653,
+    -0.855,
+    -3.911
+  ],
+  "t12_synthetic_portrait": {
+    "naive_background_boundary_rmse": 0.17728105208558356,
+    "layered_background_boundary_rmse": 1.6189100240553716e-16,
+    "static_mask_flicker_raw": 0.125,
+    "static_mask_flicker_smoothed": 0.018582260066812687,
+    "depth_mapping": {
+      "focus_m": 1.0,
+      "scale_px_m": 8.0,
+      "background_depth_m": 3.0,
+      "background_radius_px": 5.333333333333334,
+      "valid_fraction": 0.9986979166666666,
+      "implementation": "nearest integer radius buckets; invalid depth remains invalid with sharp fallback"
+    },
+    "limits": "oracle synthetic alpha; real depth uncertainty/matting and moving-mask warping are not solved"
+  }
+}

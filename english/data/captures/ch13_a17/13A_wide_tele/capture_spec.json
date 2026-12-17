@@ -1,0 +1,16 @@
+{
+  "mode": "ch10_multicam",
+  "logical_camera_id": "0",
+  "width": 2048,
+  "height": 1536,
+  "warmup_frames": 8,
+  "dump_capabilities": false,
+  "pairs": [
+    {
+      "label": "13A_wide_tele",
+      "phys_a": "2",
+      "phys_b": "4",
+      "count": 3
+    }
+  ]
+}

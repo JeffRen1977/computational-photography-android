@@ -1,0 +1,156 @@
+{
+  "device": "Android 17 phone (API 37)",
+  "frames_captured": 7,
+  "raw_contract": {
+    "width": 4080,
+    "height": 3064,
+    "bits": 12,
+    "cfa": "GBRG",
+    "black_level": [
+      256,
+      256,
+      256,
+      256
+    ],
+    "white_level": 4095,
+    "crop_256_origin_yx": [
+      340,
+      1940
+    ],
+    "crop_512_origin_yx": [
+      260,
+      1940
+    ]
+  },
+  "wb_gains_rgb": [
+    1.9408,
+    1.0,
+    1.9572
+  ],
+  "ccm_3x3": [
+    [
+      1.9414,
+      -0.5078,
+      -0.4336
+    ],
+    [
+      -0.4609,
+      1.6289,
+      -0.168
+    ],
+    [
+      -0.0508,
+      -1.0039,
+      2.0547
+    ]
+  ],
+  "ccm_row_sums": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "fault_ablation": [
+    {
+      "fault": "wrong_black_512",
+      "normalized_mosaic": 0.058084,
+      "camera_rgb": 0.059517,
+      "balanced_rgb": 0.098982,
+      "linear_output_rgb": 0.118929,
+      "display_rgb": 0.144413,
+      "first_difference_stage": "normalized_mosaic"
+    },
+    {
+      "fault": "wrong_phase_GRBG",
+      "normalized_mosaic": 0.0,
+      "camera_rgb": 0.012556,
+      "balanced_rgb": 0.024472,
+      "linear_output_rgb": 0.058401,
+      "display_rgb": 0.095281,
+      "first_difference_stage": "camera_rgb"
+    },
+    {
+      "fault": "skip_wb_ccm",
+      "normalized_mosaic": 0.0,
+      "camera_rgb": 0.0,
+      "balanced_rgb": 0.080333,
+      "linear_output_rgb": 0.086282,
+      "display_rgb": 0.10284,
+      "first_difference_stage": "balanced_rgb"
+    },
+    {
+      "fault": "skip_srgb_gamma",
+      "normalized_mosaic": 0.0,
+      "camera_rgb": 0.0,
+      "balanced_rgb": 0.0,
+      "linear_output_rgb": 0.0,
+      "display_rgb": 0.248492,
+      "first_difference_stage": "display_rgb"
+    }
+  ],
+  "hw_isp_ablation": [
+    {
+      "label": "3B_nr_off_edge_off",
+      "nr_mode": 0,
+      "edge_mode": 0,
+      "flat_std_luma": 2.747,
+      "max_edge_grad": 63.09,
+      "overshoot_dn": 1.07,
+      "undershoot_dn": 0.63,
+      "texture_std_luma": 33.3,
+      "jpeg_kib": 3345.6
+    },
+    {
+      "label": "3B_nr_hq_edge_off",
+      "nr_mode": 2,
+      "edge_mode": 0,
+      "flat_std_luma": 1.889,
+      "max_edge_grad": 62.02,
+      "overshoot_dn": 1.39,
+      "undershoot_dn": 0.33,
+      "texture_std_luma": 32.99,
+      "jpeg_kib": 2788.7
+    },
+    {
+      "label": "3B_nr_off_edge_hq",
+      "nr_mode": 0,
+      "edge_mode": 2,
+      "flat_std_luma": 2.405,
+      "max_edge_grad": 75.43,
+      "overshoot_dn": 2.6,
+      "undershoot_dn": 0.45,
+      "texture_std_luma": 38.96,
+      "jpeg_kib": 3547.8
+    },
+    {
+      "label": "3B_nr_hq_edge_hq",
+      "nr_mode": 2,
+      "edge_mode": 2,
+      "flat_std_luma": 1.832,
+      "max_edge_grad": 76.49,
+      "overshoot_dn": 2.59,
+      "undershoot_dn": 0.45,
+      "texture_std_luma": 38.99,
+      "jpeg_kib": 3190.2
+    }
+  ],
+  "overrange_check": [
+    {
+      "label": "3C_iso200_20ms_clean",
+      "exposure_ms": 20.0,
+      "raw_saturated_pct": 0.0,
+      "wb_over_1_pct": 0.0,
+      "ccm_over_1_pct": 0.0,
+      "raw_valid_yet_over_1_pct": 0.0,
+      "ccm_negative_pct": 6.249
+    },
+    {
+      "label": "3C_iso200_60ms_overrange",
+      "exposure_ms": 59.99,
+      "raw_saturated_pct": 25.654,
+      "wb_over_1_pct": 51.307,
+      "ccm_over_1_pct": 51.474,
+      "raw_valid_yet_over_1_pct": 25.82,
+      "ccm_negative_pct": 5.106
+    }
+  ]
+}

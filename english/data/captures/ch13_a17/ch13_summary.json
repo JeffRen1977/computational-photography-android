@@ -1,0 +1,106 @@
+{
+  "device": "Android 17 phone",
+  "raw_13a": {
+    "frames_averaged": 4,
+    "raw_shape": [
+      3064,
+      4080
+    ],
+    "linear_g_shape": [
+      1532,
+      2040
+    ],
+    "exposure_ms": 8.315,
+    "iso": 194,
+    "focus_diopters": 1.154,
+    "edge_mode_jpeg": 2,
+    "nr_mode_jpeg": 2,
+    "keys_bicubic_constant_err": 0.0,
+    "train_patches": 38400,
+    "val_patches": 12800,
+    "linear_fit_ms": 1.2,
+    "mlp_fit_s": 1.84,
+    "mlp_selected_epoch": 49,
+    "mlp_val_mse": 0.0001544
+  },
+  "wide_tele_13a": {
+    "wide_focal_mm": 6.9,
+    "tele_focal_mm": 19.52,
+    "optical_mag_ratio": 2.829,
+    "wide_exp_ms": 7.67,
+    "tele_exp_ms": 23.9,
+    "exp_ratio": 3.12,
+    "wide_iso": 135,
+    "tele_iso": 133,
+    "wide_wb_rb": [
+      1.903,
+      1.957
+    ],
+    "tele_wb_rb": [
+      1.766,
+      1.914
+    ],
+    "timestamp_skew_ms": 15.587
+  },
+  "burst_13b": {
+    "frames": 60,
+    "width": 1280,
+    "height": 960,
+    "measured_fps": 30.0034,
+    "dt_mean_ms": 33.32959,
+    "exposure_ms": 24.944,
+    "iso": 56,
+    "micro_tremor_start_frame": 43,
+    "micro_tremor_span_px": 5.66
+  },
+  "temporal_consistency": [
+    {
+      "method": "single_bilinear",
+      "lookahead_ms": 0.0,
+      "mean_psnr_db": 27.499,
+      "mc_flicker_rmse": 0.03148,
+      "raw_frame_diff_rmse": 0.03389
+    },
+    {
+      "method": "causal_4f_0ms",
+      "lookahead_ms": 0.0,
+      "mean_psnr_db": 27.934,
+      "mc_flicker_rmse": 0.02808,
+      "raw_frame_diff_rmse": 0.03733
+    },
+    {
+      "method": "centered_5f_67ms",
+      "lookahead_ms": 66.66,
+      "mean_psnr_db": 28.623,
+      "mc_flicker_rmse": 0.02472,
+      "raw_frame_diff_rmse": 0.03562
+    },
+    {
+      "method": "frozen_cheat",
+      "lookahead_ms": 0.0,
+      "mean_psnr_db": 22.646,
+      "mc_flicker_rmse": 0.02544,
+      "raw_frame_diff_rmse": 0.0
+    }
+  ],
+  "compute_budget": {
+    "input_shape": [
+      720,
+      1280
+    ],
+    "output_shape": [
+      1440,
+      2560
+    ],
+    "input_rgb_f32_mib": 10.546875,
+    "output_rgb_f32_mib": 42.1875,
+    "linear40_macs_per_px": 36,
+    "linear40_total_macs": 33177600,
+    "linear40_cpu_ms": 33.62,
+    "mlp_t15_macs_per_px": 208,
+    "mlp_t15_total_macs": 191692800,
+    "mlp_t15_cpu_ms": 133.36,
+    "scale4x_linear_macs_per_px": 144,
+    "scale4x_linear_total_macs": 132710400
+  }
+}

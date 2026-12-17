@@ -1,0 +1,110 @@
+{
+  "mode": "capture",
+  "camera_id": "0",
+  "raw": false,
+  "dng": false,
+  "jpeg": true,
+  "yuv": false,
+  "warmup_frames": 6,
+  "dump_capabilities": true,
+  "shots": [
+    {
+      "label": "11A_auto_base",
+      "ae_mode": "ON",
+      "af_mode": "CONTINUOUS",
+      "awb_mode": "AUTO",
+      "nr_mode": 2,
+      "edge_mode": 2,
+      "count": 1
+    },
+    {
+      "label": "11A_foc_0p25D",
+      "ae_mode": "LOCK_BASELINE",
+      "af_mode": "OFF",
+      "focus_diopters": 0.25,
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 2,
+      "edge_mode": 2,
+      "count": 2
+    },
+    {
+      "label": "11A_foc_0p75D",
+      "ae_mode": "LOCK_BASELINE",
+      "af_mode": "OFF",
+      "focus_diopters": 0.75,
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 2,
+      "edge_mode": 2,
+      "count": 2
+    },
+    {
+      "label": "11A_foc_1p50D",
+      "ae_mode": "LOCK_BASELINE",
+      "af_mode": "OFF",
+      "focus_diopters": 1.5,
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 2,
+      "edge_mode": 2,
+      "count": 2
+    },
+    {
+      "label": "11A_foc_2p25D",
+      "ae_mode": "LOCK_BASELINE",
+      "af_mode": "OFF",
+      "focus_diopters": 2.25,
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 2,
+      "edge_mode": 2,
+      "count": 2
+    },
+    {
+      "label": "11A_foc_3p00D",
+      "ae_mode": "LOCK_BASELINE",
+      "af_mode": "OFF",
+      "focus_diopters": 3.0,
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 2,
+      "edge_mode": 2,
+      "count": 2
+    },
+    {
+      "label": "11A_foc_3p75D",
+      "ae_mode": "LOCK_BASELINE",
+      "af_mode": "OFF",
+      "focus_diopters": 3.75,
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 2,
+      "edge_mode": 2,
+      "count": 2
+    },
+    {
+      "label": "11A_foc_4p50D",
+      "ae_mode": "LOCK_BASELINE",
+      "af_mode": "OFF",
+      "focus_diopters": 4.5,
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 2,
+      "edge_mode": 2,
+      "count": 2
+    },
+    {
+      "label": "11A_foc_5p50D",
+      "ae_mode": "LOCK_BASELINE",
+      "af_mode": "OFF",
+      "focus_diopters": 5.5,
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 2,
+      "edge_mode": 2,
+      "count": 2
+    },
+    {
+      "label": "11C_static_seq",
+      "ae_mode": "LOCK_BASELINE",
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "LOCK_BASELINE",
+      "nr_mode": 2,
+      "edge_mode": 2,
+      "count": 7
+    }
+  ]
+}

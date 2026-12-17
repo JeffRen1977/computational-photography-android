@@ -1,0 +1,15 @@
+{
+  "mode": "ch12_video",
+  "camera_id": "0",
+  "width": 640,
+  "height": 480,
+  "dump_capabilities": false,
+  "label": "12B_pan_off",
+  "ois_mode": 0,
+  "eis_mode": 0,
+  "num_frames": 120,
+  "target_fps": 30,
+  "countdown_sec": 3,
+  "lock_ae_awb": true,
+  "prompt": "Pan smoothly left -> right (OIS/EIS OFF)"
+}

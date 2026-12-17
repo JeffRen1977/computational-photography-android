@@ -1,0 +1,17 @@
+{
+  "chapter": "Chapter 07 (Android 17 Phone Image Quality Evaluation & Tuning)",
+  "device": "Android 17 phone (API 37, serial <DEVICE_SERIAL>, device identifiers masked)",
+  "drive_parent_folder_id": "1CbyfWABftmKnuwg_DgoEf7HD7EhR10Cx",
+  "drive_chapter_folder_id": "16D_7MqZzAa0izyOmJItdeRCNe5IGld_7",
+  "drive_chapter_folder_url": "https://drive.google.com/drive/folders/16D_7MqZzAa0izyOmJItdeRCNe5IGld_7",
+  "files": {
+    "ch07_a17_dataset.tar.gz": {
+      "id": "1PvYNK092Xu38bZ6nJcfi24ex5qJ0Khfq",
+      "url": "https://drive.google.com/file/d/1PvYNK092Xu38bZ6nJcfi24ex5qJ0Khfq/view",
+      "size": "338.4 MB",
+      "bytes": 354882631,
+      "sha256": "c8dd091ae4a65e333ac7470abf36e5e515ddeedd082f89204cde207b9490d294"
+    }
+  },
+  "local_cleanup": "Lightweight telemetry JSONs, CSV tables, compact NPZ crops, CH07_REPORT.md, manifest_sha256.json, and PNG figures retained locally; full RAW/JPEG/DNG archive stored on Google Drive."
+}

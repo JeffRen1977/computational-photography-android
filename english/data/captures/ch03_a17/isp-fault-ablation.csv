@@ -1,0 +1,5 @@
+fault,first_difference_stage,normalized_mosaic,camera_rgb,balanced_rgb,linear_output_rgb,display_rgb
+wrong_black_512,normalized_mosaic,0.058084,0.059517,0.098982,0.118929,0.144413
+wrong_phase_GRBG,camera_rgb,0.0,0.012556,0.024472,0.058401,0.095281
+skip_wb_ccm,balanced_rgb,0.0,0.0,0.080333,0.086282,0.10284
+skip_srgb_gamma,display_rgb,0.0,0.0,0.0,0.0,0.248492

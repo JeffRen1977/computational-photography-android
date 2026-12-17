@@ -1,0 +1,119 @@
+{
+  "mode": "capture",
+  "dump_capabilities": true,
+  "camera_id": "0",
+  "raw": true,
+  "dng": true,
+  "jpeg": true,
+  "yuv": false,
+  "max_images": 4,
+  "warmup_frames": 8,
+  "shots": [
+    {
+      "label": "1A_auto_baseline",
+      "ae_mode": "AUTO",
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "AUTO",
+      "count": 1
+    },
+    {
+      "label": "1B_req_0p01ms_clamp_lo",
+      "ae_mode": "OFF",
+      "exposure_ns": 10000,
+      "iso": 50,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 1
+    },
+    {
+      "label": "1B_req_1ms_iso50",
+      "ae_mode": "OFF",
+      "exposure_ns": 1000000,
+      "iso": 50,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 1
+    },
+    {
+      "label": "1B_req_5ms_iso50",
+      "ae_mode": "OFF",
+      "exposure_ns": 5000000,
+      "iso": 50,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 1
+    },
+    {
+      "label": "1B_req_10ms_iso50",
+      "ae_mode": "OFF",
+      "exposure_ns": 10000000,
+      "iso": 50,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 1
+    },
+    {
+      "label": "1B_req_20ms_iso50",
+      "ae_mode": "OFF",
+      "exposure_ns": 20000000,
+      "iso": 50,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 1
+    },
+    {
+      "label": "1B_req_50ms_iso50",
+      "ae_mode": "OFF",
+      "exposure_ns": 50000000,
+      "iso": 50,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 1
+    },
+    {
+      "label": "1B_req_500ms_iso50",
+      "ae_mode": "OFF",
+      "exposure_ns": 500000000,
+      "iso": 50,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 1
+    },
+    {
+      "label": "1C_exp_0p5x_iso_1x",
+      "ae_mode": "OFF",
+      "exposure_ns": 5000000,
+      "iso": 100,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 1
+    },
+    {
+      "label": "1C_exp_1p0x_iso_1x",
+      "ae_mode": "OFF",
+      "exposure_ns": 10000000,
+      "iso": 100,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 1
+    },
+    {
+      "label": "1C_exp_2p0x_iso_1x",
+      "ae_mode": "OFF",
+      "exposure_ns": 20000000,
+      "iso": 100,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 1
+    },
+    {
+      "label": "1C_exp_0p5x_iso_2x",
+      "ae_mode": "OFF",
+      "exposure_ns": 5000000,
+      "iso": 200,
+      "af_mode": "LOCK_BASELINE",
+      "awb_mode": "OFF",
+      "count": 1
+    }
+  ]
+}

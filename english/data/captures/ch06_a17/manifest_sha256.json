@@ -1,0 +1,182 @@
+{
+  "001_shot_0_f01.jpg": {
+    "bytes": 1404622,
+    "sha256": "34615ca1548e33bec769b7c0da5c1cf3c21b9995e892958807da7b57d0f09a3d"
+  },
+  "001_shot_0_f01.raw16": {
+    "bytes": 25100288,
+    "sha256": "8df796c3d364066612cb7c3bfedd384cec14816a23e17f6afe877c73bec164f4"
+  },
+  "002_shot_0_f02.jpg": {
+    "bytes": 1357288,
+    "sha256": "38a088e3753e7f30e34bb7382d511f57c3b627e520a2e372adcea81696aa822b"
+  },
+  "002_shot_0_f02.raw16": {
+    "bytes": 25100288,
+    "sha256": "a8cb5c68132af96541653121cfabca912167cc180be21bcc6ec6c25dbfe2182d"
+  },
+  "003_shot_1_f01.jpg": {
+    "bytes": 1335948,
+    "sha256": "478f8b9116ba57144b66db5ecbe633c51f2de6524e184c437c9c9d884afb380a"
+  },
+  "003_shot_1_f01.raw16": {
+    "bytes": 25100288,
+    "sha256": "3a4ab66e466549fab96743004726fa0668121ba8e675b3e263346a5a73d60f59"
+  },
+  "004_shot_1_f02.jpg": {
+    "bytes": 1334001,
+    "sha256": "ccebff4ae58e701be04eb82ca6336bf5e57e7a667a1d361e76865619cc5e3549"
+  },
+  "004_shot_1_f02.raw16": {
+    "bytes": 25100288,
+    "sha256": "7661ac2d8ead194028e26f00f44f262772d42a49898b6e1b30f2f773b8108895"
+  },
+  "005_shot_2.jpg": {
+    "bytes": 1334612,
+    "sha256": "036877d1c1a53ce0254de5abef3bb7c6a39e8d674955ea7e2e3d25058edf65d7"
+  },
+  "005_shot_2.raw16": {
+    "bytes": 25100288,
+    "sha256": "ac36d91253cbf97877a8d8f69f849e2c31598f0db12275be6caa49447530a33a"
+  },
+  "006_shot_3.jpg": {
+    "bytes": 1383439,
+    "sha256": "be39317c83eeceba5d19098ad7078ea1391da657f3c766c15a7ebb029d53f257"
+  },
+  "006_shot_3.raw16": {
+    "bytes": 25100288,
+    "sha256": "81e9c55e531e197306a175fa875ae4147f7527df40b8f330ea0500cfb9e57ab9"
+  },
+  "007_shot_4.jpg": {
+    "bytes": 1349639,
+    "sha256": "48a12de1bac74ddb652830aab091a62b143fc487ec7fbd2ae4e73d2196eb5f44"
+  },
+  "007_shot_4.raw16": {
+    "bytes": 25100288,
+    "sha256": "a324e930a8a646dd73df58fb2de31814c1067af4d033c279fac746f65669887f"
+  },
+  "008_shot_5.jpg": {
+    "bytes": 1312991,
+    "sha256": "e21d245724daa30e8764da58877da13bb1f1aee2360dacaeaeaccc28b4c7623b"
+  },
+  "008_shot_5.raw16": {
+    "bytes": 25100288,
+    "sha256": "856a34411650b3e1e0ab68dd3b116d3e17a7036a11ab5105e8d871ed59938999"
+  },
+  "009_shot_6.jpg": {
+    "bytes": 1329203,
+    "sha256": "7514fa8bfe3c25c2ea60482db88aaa2c590ff6d6393250ed1b3cf49e2c2c0f56"
+  },
+  "009_shot_6.raw16": {
+    "bytes": 25100288,
+    "sha256": "3542f6325864c3cd87e897a725ab27fd98cc03bfed82f986154ac76b2d1f3368"
+  },
+  "010_shot_7.jpg": {
+    "bytes": 1362208,
+    "sha256": "52945eb4c0db15822633709c36c019962a5a6b817b25ea0b632176c32d0ba4f0"
+  },
+  "010_shot_7.raw16": {
+    "bytes": 25100288,
+    "sha256": "fd98c80b7f6818febc691449847ea6b3321897b3d09ce90a7b6f31247621b5bd"
+  },
+  "011_shot_8.jpg": {
+    "bytes": 1367245,
+    "sha256": "e08e6b8ef65d119580235f75e6b17144dde44d35e4ee8e61029872a537cf1d65"
+  },
+  "011_shot_8.raw16": {
+    "bytes": 25100288,
+    "sha256": "c3683cd16f45c6791b7a4c3ad235f01001e3c1e81ee3c6faac4f0bc15ad4a899"
+  },
+  "012_shot_9.jpg": {
+    "bytes": 1443439,
+    "sha256": "41c36c4278b120bc841f10d80b7e05a7b78a8dbeb86713750a8fc146f6209bbc"
+  },
+  "012_shot_9.raw16": {
+    "bytes": 25100288,
+    "sha256": "bcc75ed6b573213c1580c934c36196b26c3a0b52967bbf57ce2bffd87e466b14"
+  },
+  "013_shot_10.jpg": {
+    "bytes": 1369968,
+    "sha256": "23377518dac091039a44db50b9509393308e460edd10c54428661999f3fc679b"
+  },
+  "013_shot_10.raw16": {
+    "bytes": 25100288,
+    "sha256": "1dad863020dc6ca19ac215e1e7fc9ac24786aad405aa4543f3e8ea2982344e8c"
+  },
+  "014_shot_11.jpg": {
+    "bytes": 1355120,
+    "sha256": "e658b97a97ca8a90b47756ee8780163d7329147759559ddd52d6c9672a6b4caa"
+  },
+  "014_shot_11.raw16": {
+    "bytes": 25100288,
+    "sha256": "ecff2a6c3857869d09ad2d2ac24e366464a9345670a908fe4074ae75763e2c14"
+  },
+  "015_shot_12.jpg": {
+    "bytes": 1349954,
+    "sha256": "aa27f5d1af1beb2f2c5412e40ead5d57d32426fd8dd5f3106ab8d21889404493"
+  },
+  "015_shot_12.raw16": {
+    "bytes": 25100288,
+    "sha256": "e83974829b0b50c934e796c66f102ec86af8128dea471a6260a6de98a4f14f33"
+  },
+  "016_shot_13.jpg": {
+    "bytes": 1323867,
+    "sha256": "5009d2e1775baa1c9d233ba3cb4d6a765222196f2df68431646d2c60c0f80c77"
+  },
+  "016_shot_13.raw16": {
+    "bytes": 25100288,
+    "sha256": "50206ab9d08b611e8bc2476059929ac3886007b0c8e9d75bec568d9bd1eca438"
+  },
+  "017_shot_14.jpg": {
+    "bytes": 1400261,
+    "sha256": "663e2d4964c53942ce07f3f7176596f4792f8b529d7a89fde34f138bc2752b13"
+  },
+  "017_shot_14.raw16": {
+    "bytes": 25100288,
+    "sha256": "ad9359ec425258d1e63c8a3cdb6359d401c818d9043db89e0ee52271386d3d91"
+  },
+  "CH06_REPORT.md": {
+    "bytes": 1647,
+    "sha256": "9649a70f82d33131541b9f92326d65999f2c88fa1b783512d93625b7fe725cc4"
+  },
+  "awb-estimators.csv": {
+    "bytes": 299,
+    "sha256": "bcf7805b26f1b06d7f20d3d4594de3d8403b9c61645fc638d9a7af4310ba67db"
+  },
+  "awb-sweep.csv": {
+    "bytes": 2101,
+    "sha256": "d37b0ba7ce086f372a8ea3169527047a660bf3555d60ee300471b168d0f77acb"
+  },
+  "capabilities.json": {
+    "bytes": 4701,
+    "sha256": "f477e753b50c5be50d5b22caa9ee79ef82c369a4e5e6efb5f5ccb6c7cf4d1d8f"
+  },
+  "capture_ledger.json": {
+    "bytes": 44745,
+    "sha256": "24774ab1509065378b3f0fc23c3dca826783cb84544f6a536d2d504ea874d499"
+  },
+  "capture_spec.json": {
+    "bytes": 3644,
+    "sha256": "9a843bae099948993a30da69c3e6216566a04bdf25a3166c046fa5278f29fa77"
+  },
+  "ch06_a17_raw_thumb.npz": {
+    "bytes": 260964,
+    "sha256": "0d7f7ddae23a10f0305645bef8576065e1279dfb2ff843649e3bf5c69321e74b"
+  },
+  "ch06_summary.json": {
+    "bytes": 26063,
+    "sha256": "9378e811261118d9f12b0810e453590f7b168dcff7b236cc07cd596a6c99d8a2"
+  },
+  "device_info.json": {
+    "bytes": 381,
+    "sha256": "9b9ce1ec9b3ca010acb531309d5365d1bff6e4bf40a566231ef8e88c1b42c00a"
+  },
+  "dumpsys_media_camera.txt": {
+    "bytes": 381378,
+    "sha256": "44c203e1bf03fd273fb3806fe0b2068603cb8d4e1c70fe5fb7f70cd97eccded2"
+  },
+  "status.json": {
+    "bytes": 137,
+    "sha256": "7a92241a2049ac757d4bcc327708af8e9fa254fa6c874b5228ef74346c496321"
+  }
+}

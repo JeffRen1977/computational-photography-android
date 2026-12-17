@@ -1,0 +1,17 @@
+{
+  "chapter": "Chapter 11 (Android 17 Phone Portraits, Optical DoF & Layered Bokeh)",
+  "device": "Android 17 phone (API 37, serial <DEVICE_SERIAL>, device identifiers masked)",
+  "drive_parent_folder_id": "1CbyfWABftmKnuwg_DgoEf7HD7EhR10Cx",
+  "drive_chapter_folder_id": "1Wrgoc89V_sH9aS1w6jiGMRSAHu7yX0q7",
+  "drive_chapter_folder_url": "https://drive.google.com/drive/folders/1Wrgoc89V_sH9aS1w6jiGMRSAHu7yX0q7",
+  "files": {
+    "ch11_a17_dataset.tar.gz": {
+      "id": "1YaC0GozKAVgGm-jMImssuopa-DSaGpng",
+      "url": "https://drive.google.com/file/d/1YaC0GozKAVgGm-jMImssuopa-DSaGpng/view",
+      "size": "50.0 MB",
+      "bytes": 52375681,
+      "sha256": "b5989b94a18c6a6486df85859415fe89464243583c39a41910b1ebf305ffa71b"
+    }
+  },
+  "local_cleanup": "Lightweight telemetry JSONs, CSV tables, compact NPZ bokeh layers, CH11_REPORT.md, manifest_sha256.json, and PNG figures retained locally; full focus-sweep archive stored on Google Drive."
+}

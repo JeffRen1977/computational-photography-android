@@ -1,0 +1,33 @@
+{
+  "chapter": "Chapter 06 (Android 17 Phone AWB & Color Science)",
+  "device": "Android 17 phone (API 37, serial <DEVICE_SERIAL>, device identifiers masked)",
+  "drive_parent_folder_id": "1CbyfWABftmKnuwg_DgoEf7HD7EhR10Cx",
+  "drive_chapter_folder_id": "14UHNsM5exOYDPMOva4LhSkoBzTs5jygh",
+  "drive_chapter_folder_url": "https://drive.google.com/drive/folders/14UHNsM5exOYDPMOva4LhSkoBzTs5jygh",
+  "files": {
+    "ch06_a17_dataset.tar.gz": {
+      "id": "1AlwlnOeR0bU8QKfZ3kFCQ9UTgRCgb7pT",
+      "url": "https://drive.google.com/file/d/1AlwlnOeR0bU8QKfZ3kFCQ9UTgRCgb7pT/view",
+      "size": "278.8 MB",
+      "bytes": 292338723,
+      "sha256": "03718b5e9b1fd528a281ecb966dd6aaa3a988fd50e7f4c70719d65e219d14b2c"
+    },
+    "CH06_REPORT.md": {
+      "id": "1csyY-Cq_zH90DDh4g6HAqng13bhcSLUT",
+      "url": "https://drive.google.com/file/d/1csyY-Cq_zH90DDh4g6HAqng13bhcSLUT/view"
+    },
+    "ch06_summary.json": {
+      "id": "1s6bpHwQRzU1UUz7tPdV26FUk5pK4oUsA",
+      "url": "https://drive.google.com/file/d/1s6bpHwQRzU1UUz7tPdV26FUk5pK4oUsA/view"
+    },
+    "ch06_awb_presets_manual_a17.png": {
+      "id": "1vaILWI8_xWEYmV1myHRCj1vtvxcVHTzG",
+      "url": "https://drive.google.com/file/d/1vaILWI8_xWEYmV1myHRCj1vtvxcVHTzG/view"
+    },
+    "ch06_awb_theory_and_real_a17.png": {
+      "id": "1bClo-VT4Zv8oxkJtGGCEUQexKd5gP20G",
+      "url": "https://drive.google.com/file/d/1bClo-VT4Zv8oxkJtGGCEUQexKd5gP20G/view"
+    }
+  },
+  "local_cleanup": "Lightweight telemetry JSONs, CSV tables, compact NPZ RAW thumb, CH06_REPORT.md, manifest_sha256.json, and PNG figures retained locally; full RAW/JPEG/DNG archive stored on Google Drive."
+}

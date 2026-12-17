@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+english/companion/common/build/
+english/companion/common/debug.keystore
+english/companion/common/**/*.apk
+english/data/captures/**/*.raw16
+english/data/captures/**/*.dng
+english/data/captures/**/*.yuv
+english/data/captures/*.tar.gz
