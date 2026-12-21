@@ -214,11 +214,60 @@ def run_lab(data_dir: Path) -> bool:
     return all_ok
 
 
+def run_demos() -> None:
+    """Print reproducible Worked Example demos (12-2..12-12) using `video.py` and `registration.remap`."""
+    print("\n=== Chapter 12 Worked Example Demos ===")
+
+    # Demo A: WE 12-2 & 12-9 — increment sign & wrong-direction inverse remapping
+    imp = np.zeros((16, 24, 3), dtype=float)
+    imp[8, 13, :] = 1.0  # bright point shifted +3 from col 10 -> 13
+    ok_img, ok_m = remap(imp, +3, 0)
+    bad_img, _ = remap(imp, -3, 0)
+    ok_x = int(np.argmax(ok_img[8, :, 0]))
+    bad_x = int(np.argmax(bad_img[8, :, 0]))
+    print(f"  Demo A (WE 12-2/12-9): input peak x=13 (shift +3) | inverse +3 -> x={ok_x} (valid={bool(ok_m[8, ok_x])}) | wrong -3 -> x={bad_x} (+6 drift)")
+
+    # Demo B: WE 12-4 — cumulative drift from a single misestimated increment
+    d_true = np.array([2, -1, 2])
+    d_est = np.array([2, 0, 2])
+    q_true = np.concatenate([[0], np.cumsum(d_true)])
+    q_est = np.concatenate([[0], np.cumsum(d_est)])
+    print(f"  Demo B (WE 12-4): true q={q_true.tolist()} vs est q={q_est.tolist()} (permanent {int(q_est[-1] - q_true[-1]):+d} px bias)")
+
+    # Demo C: WE 12-5, 12-6 & 12-7 — centered 3-pt vs causal a=0.5 smoothing & lookahead
+    q_toy = np.array([0.0, 3.0, 0.0, 3.0, 0.0])
+    s_cent = np.array([0.0, 1.0, 2.0, 1.0, 0.0])  # endpoint-retaining 3-pt window
+    s_caus = smooth_path(np.column_stack([q_toy, np.zeros_like(q_toy)]), k=0.5, lookahead=0)[:, 0]
+    print(f"  Demo C (WE 12-5/12-6/12-7): raw J={_J_1d(q_toy):.2f} | cent s={s_cent.tolist()}, c={(s_cent - q_toy).tolist()}, J={_J_1d(s_cent):.4f} (33.33 ms @ 30 fps)")
+    print(f"    causal a=0.5 s={np.round(s_caus, 4).tolist()}, c={np.round(s_caus - q_toy, 4).tolist()}, J={_J_1d(s_caus):.6f} (0 ms lookahead)")
+
+    # Demo D: WE 12-8 — false success of complete freezing on an ideal pan q_k = k
+    k_idx = np.arange(6, dtype=float)
+    s_freeze = np.zeros_like(k_idx)
+    print(f"  Demo D (WE 12-8): pan q_k=k J={_J_1d(k_idx):.1f} vs frozen s=0 J={_J_1d(s_freeze):.1f} (same score, final lag={float(s_freeze[-1] - k_idx[-1]):.1f} px)")
+
+    # Demo E: WE 12-10, 12-11 & 12-12 — common crop FoV on 640x480 & rolling-shutter row span
+    m_single = np.zeros((1, 480, 640), dtype=bool)
+    m_single[0, 8:, 12:] = True  # shift (+12, +8) uncovers left & top borders
+    x0, y0, x1, y1 = common_crop(m_single)
+    m_seq = np.zeros((2, 480, 640), dtype=bool)
+    m_seq[0, 8:, 12:] = True
+    m_seq[1, :472, :628] = True
+    ix0, iy0, ix1, iy1 = common_crop(m_seq)
+    rs_ms = 479 * 20e-3
+    print(f"  Demo E (WE 12-10/12-11/12-12): single (+12,+8) -> {x1-x0}x{y1-y0} ({(x1-x0)*(y1-y0)/(640*480):.6f}) | seq -> {ix1-ix0}x{iy1-iy0} ({(ix1-ix0)*(iy1-iy0)/(640*480):.6f})")
+    print(f"    480 rows @ 20 us/row -> 479 gaps = {rs_ms:.2f} ms ({rs_ms * 1e-3:.5f} rad @ 1 rad/s)")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run offline Lab L12 verification on the Android 17 phone dataset.")
     parser.add_argument("--data-dir", type=Path, default=Path("english/data/captures/ch12_a17"))
+    parser.add_argument("--demos", action="store_true", help="Print Worked Example 12-2..12-12 demos via video.py helpers.")
     args = parser.parse_args()
-    return 0 if run_lab(args.data_dir) else 1
+    ok = run_lab(args.data_dir)
+    if args.demos:
+        run_demos()
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

@@ -18,7 +18,9 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Every real-device lab can be verified offline without an Android phone using the committed compact arrays and metadata summaries (Chapters 2–17), and full RAW binaries can be downloaded from Google Drive for Chapter 1 (`ch01_a17_dataset.tar.gz`) or recaptured live on your own Android device via `adb`.
+Every real-device lab can be verified offline without an Android phone using the committed compact arrays and metadata summaries (Chapters 1–17), or launched directly in your browser via **Google Colab** (CPU-only, zero extra installs):
+
+- **All 17 Interactive Google Colab Notebooks (`L01`–`L17`):** see the one-click badge table in [`english/companion/README.md`](english/companion/README.md#interactive-google-colab-notebooks-labs-l01l17) (or open [Lab L01](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_01/lab_l01_colab.ipynb) right away).
 
 Run two flagship labs right away:
 

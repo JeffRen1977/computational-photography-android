@@ -1,4 +1,10 @@
-"""T06 delayed log-exposure controller; response is synthetic linear signal."""
+"""Delayed closed-loop feedback simulation (Chapter 04 optional extension -> Chapter 5 AE bridge).
+
+Simulates a log-exposure controller under a 2-frame pipeline delay to contrast:
+  - damped gain (k=0.35): converges smoothly to target 0.18 with zero limit clamping,
+  - aggressive gain (k=1.0): oscillates and hits limits under delay=2,
+  - infeasible illumination: clamps cleanly at the upper limit (8.0) without diverging.
+"""
 import argparse,json,math
 from pathlib import Path
 

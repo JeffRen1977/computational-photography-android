@@ -6,7 +6,7 @@ Uses 100% standard public Android Camera2 APIs via BookCamCapture:
   7B: Equal-brightness ISO sweep (ISO 200, 800, 1600, 3200 at t*ISO = const) on identical scene/geometry
       -> real linear RAW inputs for Chapter 07's 6-configuration (s, alpha) parameter sweep & 1-px shift check
   7C: Hardware ISP tuning comparison (NOISE_REDUCTION_MODE x EDGE_MODE: OFF/FAST/HIGH_QUALITY) at fixed ISO 1600
-      -> real paired Camera2 hardware ISP trade-off (Worked Example 7-13)
+      -> real paired Camera2 hardware ISP trade-off (Worked Example 7-12)
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ def build_ch07_spec(camera_id: str = "0") -> dict:
         {"label": "7B_iso800", "ae_mode": "OFF", "exposure_ns": 7_500_000, "iso": 800, "af_mode": "LOCK_BASELINE", "awb_mode": "LOCK_BASELINE", "nr_mode": 0, "edge_mode": 0, "count": 2},
         {"label": "7B_iso1600", "ae_mode": "OFF", "exposure_ns": 3_750_000, "iso": 1600, "af_mode": "LOCK_BASELINE", "awb_mode": "LOCK_BASELINE", "nr_mode": 0, "edge_mode": 0, "count": 2},
         {"label": "7B_iso3200", "ae_mode": "OFF", "exposure_ns": 1_875_000, "iso": 3200, "af_mode": "LOCK_BASELINE", "awb_mode": "LOCK_BASELINE", "nr_mode": 0, "edge_mode": 0, "count": 2},
-        # 7C: Hardware ISP NR x Edge comparison at fixed ISO 1600 / 3.75 ms (Worked Example 7-13)
+        # 7C: Hardware ISP NR x Edge comparison at fixed ISO 1600 / 3.75 ms (Worked Example 7-12)
         {"label": "7C_isp_off", "ae_mode": "OFF", "exposure_ns": 3_750_000, "iso": 1600, "af_mode": "LOCK_BASELINE", "awb_mode": "LOCK_BASELINE", "nr_mode": 0, "edge_mode": 0, "count": 1},
         {"label": "7C_isp_fast", "ae_mode": "OFF", "exposure_ns": 3_750_000, "iso": 1600, "af_mode": "LOCK_BASELINE", "awb_mode": "LOCK_BASELINE", "nr_mode": 1, "edge_mode": 1, "count": 1},
         {"label": "7C_isp_hq", "ae_mode": "OFF", "exposure_ns": 3_750_000, "iso": 1600, "af_mode": "LOCK_BASELINE", "awb_mode": "LOCK_BASELINE", "nr_mode": 2, "edge_mode": 2, "count": 1},

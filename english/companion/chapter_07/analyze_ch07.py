@@ -100,7 +100,7 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
             "overall_ssim": round(float(np.mean(smap)), 4),
         })
 
-    # 1-pixel and 3-pixel horizontal registration shift catastrophe (Worked Example 7-8)
+    # 1-pixel and 3-pixel horizontal registration shift catastrophe (Worked Example 7-7)
     # measured on the strongest real high-gradient edge ROI (y:[576, 704), x:[1020, 1148))
     ey0, ey1, ex0, ex1 = 576, 704, 1020, 1148
     edge_refs = [
@@ -154,7 +154,7 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
         obs_iso200=cv2.resize(iso200_m.astype(np.float32), (192, 128), interpolation=cv2.INTER_AREA),
     )
 
-    # 4. 7C Hardware ISP NR x Edge comparison at fixed ISO 1600 / 3.75 ms (Worked Example 7-13)
+    # 4. 7C Hardware ISP NR x Edge comparison at fixed ISO 1600 / 3.75 ms (Worked Example 7-12)
     isp_rows = []
     for fi, mname in [(18, "OFF (NR=0, Edge=0)"), (19, "FAST (NR=1, Edge=1)"), (20, "HIGH_QUALITY (NR=2, Edge=2)")]:
         fr = frames[fi]
@@ -428,9 +428,9 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
 
 ## Key Measured Results
 1. **Equal-Brightness ISO Sweep (`7B`, `E = 6000 ms·ISO`):** Overall linear RAW PSNR vs. 10-frame `ISO 50` reference drops monotonically from **`{iso_rows[0]['overall_psnr_db']} dB`** (`ISO 200`) → **`{iso_rows[1]['overall_psnr_db']} dB`** (`ISO 800`) → **`{iso_rows[2]['overall_psnr_db']} dB`** (`ISO 1600`) → **`{iso_rows[3]['overall_psnr_db']} dB`** (`ISO 3200`).
-2. **Registration Shift Trap (Worked Example 7-8):** On the real `ISO 200` high-gradient edge ROI (`y:[576, 704), x:[1020, 1148)`), aligned PSNR is **`{psnr_aligned:.2f} dB`**, dropping to **`{psnr_shift1:.2f} dB`** with a 1-pixel horizontal shift and **`{psnr_shift3:.2f} dB`** (`−{psnr_aligned - psnr_shift3:.2f} dB`) with a 3-pixel shift.
+2. **Registration Shift Trap (Worked Example 7-7):** On the real `ISO 200` high-gradient edge ROI (`y:[576, 704), x:[1020, 1148)`), aligned PSNR is **`{psnr_aligned:.2f} dB`**, dropping to **`{psnr_shift1:.2f} dB`** with a 1-pixel horizontal shift and **`{psnr_shift3:.2f} dB`** (`−{psnr_aligned - psnr_shift3:.2f} dB`) with a 3-pixel shift.
 3. **Six-Grid `(s, α)` Sweep on Real `ISO 3200` RAW:** `s1_a0.0` raises Dark-Desk PSNR from `{real_grid_rows[0]['dark_psnr_db']} dB` (`s0_a0.0`) to **`{real_grid_rows[3]['dark_psnr_db']} dB`**, while aggressive sharpening (`s0_a1.0`) degrades Dark-Desk PSNR to `{real_grid_rows[2]['dark_psnr_db']} dB`.
-4. **Hardware ISP `NR × Edge` (`7C`, Fixed `ISO 1600 / 3.75 ms`, Worked Example 7-13):** Switching `OFF → FAST → HIGH_QUALITY` reduces JPEG dark-ROI std (`0.02358 → 0.02030 → 0.01989`), cuts JPEG bitrate **`2.45×`** (`3.68 → 1.50 MB`), and drops Laplacian variance **`10.7×`** (`7.50×10⁻⁴ → 0.70×10⁻⁴`) — demonstrating that raw sensor noise inflates no-reference gradient proxies!
+4. **Hardware ISP `NR × Edge` (`7C`, Fixed `ISO 1600 / 3.75 ms`, Worked Example 7-12):** Switching `OFF → FAST → HIGH_QUALITY` reduces JPEG dark-ROI std (`0.02358 → 0.02030 → 0.01989`), cuts JPEG bitrate **`2.45×`** (`3.68 → 1.50 MB`), and drops Laplacian variance **`10.7×`** (`7.50×10⁻⁴ → 0.70×10⁻⁴`) — demonstrating that raw sensor noise inflates no-reference gradient proxies!
 5. **Lab L07 Frozen Selection & Paired Bootstrap:** Only `s1_a0.0` is feasible on `dev_a/dev_b` and fails independently on `val_a` (`texture_mse = 0.0147 > 0.009`) and `val_b` (`edge_excursion = 0.0641 > 0.06`). On 12 paired scenes (`evaluation.py`), `box3` lowers full-image MSE (`Δ > 0`) while hurting the edge ROI (`mean Δ = {t07_boot['edge']['mean_delta_a_minus_b']:.5f}`).
 """
     (data_dir / "CH07_REPORT.md").write_text(report)

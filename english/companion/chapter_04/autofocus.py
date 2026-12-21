@@ -158,6 +158,42 @@ def filter_settled_frames(records: list[dict], max_diopter_err: float = 0.35) ->
     return valid
 
 
+def focus_error_to_set(
+    candidate: float,
+    valid_set: tuple[float, float] | list[float],
+    state: str,
+) -> float | None:
+    """Equation (4-7): distance e(p, S) = min_{q in S} |p - q| to the valid target set S.
+
+    Per Section L04.3, return None (null) rather than 0.0 whenever the AF state
+    is not LOCKED (e.g., INSUFFICIENT_EVIDENCE on a weak-texture ROI or plateau).
+    `valid_set` may be either a closed interval tuple `(lo, hi)` or a discrete list.
+    """
+    if state != "LOCKED":
+        return None
+    p = float(candidate)
+    if isinstance(valid_set, tuple) and len(valid_set) == 2:
+        lo, hi = float(valid_set[0]), float(valid_set[1])
+        if lo > hi:
+            lo, hi = hi, lo
+        if lo <= p <= hi:
+            return 0.0
+        return float(min(abs(p - lo), abs(p - hi)))
+    if not valid_set:
+        raise ValueError("valid_set must be non-empty")
+    return float(min(abs(p - float(q)) for q in valid_set))
+
+
+def run_focus_score_unit_checks() -> None:
+    """Verify Equation (4-2) hand-worked unit checks from Lab L04.2 Step 2."""
+    # 1. Constant 3x3 patch -> 0.0
+    assert focus_score(np.ones((3, 3))) == 0.0
+    # 2. [0, 0, 1] tiled across 3 rows -> 12 total pairs (6 horiz + 6 vert), sum=3 -> 0.25
+    assert abs(focus_score(np.tile([0.0, 0.0, 1.0], (3, 1))) - 0.25) < 1e-12
+    # 3. [0, 0, 1] tiled across 2 rows -> 7 total pairs (4 horiz + 3 vert), sum=2 -> 2/7
+    assert abs(focus_score(np.tile([0.0, 0.0, 1.0], (2, 1))) - (2.0 / 7.0)) < 1e-12
+
+
 def experiment(output: Path, sweep_csv: Path | None = None):
     eng_dir = Path(__file__).resolve().parents[2]
     csv_path = sweep_csv or (eng_dir / "data/captures/ch04_a17/af-sweep.csv")
@@ -170,9 +206,7 @@ def experiment(output: Path, sweep_csv: Path | None = None):
             "full_scan": full_scan(pos, sc, sep_threshold=0.55),
             "coarse_to_fine": coarse_to_fine(pos, sc, sep_threshold=0.55),
         }
-    # Unit test Equation (4-2): constant 3x3 -> 0.0; [0,0,1]x3 -> 0.25
-    assert focus_score(np.ones((3, 3))) == 0.0
-    assert abs(focus_score(np.tile([0.0, 0.0, 1.0], (3, 1))) - 0.25) < 1e-12
+    run_focus_score_unit_checks()
     output.mkdir(parents=True, exist_ok=True)
     (output / "autofocus.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))

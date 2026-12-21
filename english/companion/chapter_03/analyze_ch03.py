@@ -333,4 +333,18 @@ def analyze(data_dir: Path, fig_out_dir: Path | None = None) -> dict:
 
 
 if __name__ == "__main__":
-    analyze(ENG_DIR / "data" / "captures" / "ch03_a17", ENG_DIR / "figures-en" / "ch03")
+    import argparse
+
+    default_dir = ENG_DIR / "data" / "captures" / "ch03_a17"
+    parser = argparse.ArgumentParser(description="Analyze a Chapter 3 capture folder (ISP stages, fault ablation, hardware NR/Edge).")
+    parser.add_argument("--data-dir", type=Path, default=default_dir, help="Capture folder (default: the archived ch03_a17)")
+    parser.add_argument(
+        "--fig-dir",
+        type=Path,
+        default=None,
+        help="Where to write the figures (default: english/figures-en/ch03 for ch03_a17, otherwise --data-dir)",
+    )
+    args = parser.parse_args()
+    data_dir = args.data_dir.resolve()
+    fig_dir = args.fig_dir or (ENG_DIR / "figures-en" / "ch03" if data_dir == default_dir.resolve() else data_dir)
+    analyze(data_dir, fig_dir)

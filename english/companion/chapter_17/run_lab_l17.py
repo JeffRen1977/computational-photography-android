@@ -88,11 +88,111 @@ def run_host_quant_check(out_dir: Path) -> dict:
     return res
 
 
+def run_worked_example_demos(summary: dict | None = None) -> dict:
+    """Reproduce core Chapter 17 Worked Examples (WE 17-2, 17-3, 17-5..17-7, 17-11, 17-12)."""
+    from decimal import Decimal, ROUND_HALF_UP
+
+    # Demo A — WE 17-2 & 17-3: Layout transpose & fidelity-vs-task separation
+    block = np.array([[0.1, 0.2], [0.3, 0.4]], dtype=float)
+    swapped = block.T
+    assert block.shape == swapped.shape and np.isclose(block.mean(), swapped.mean())
+    assert not np.array_equal(block, swapped)
+    demo_a = {
+        "we_17_2_mean_equal": True,
+        "we_17_2_max_abs_grid_diff": round(float(np.max(np.abs(block - swapped))), 4),
+        "we_17_3_model_diff": round(0.4 - 0.4, 4),
+        "we_17_3_task_error": round(0.4 - 0.7, 4),
+        "we_17_3_task_mse": round((0.4 - 0.7) ** 2, 4),
+    }
+
+    # Demo B — WE 17-5 & 17-6: Uniform uint8 quantization, tie-break & saturation
+    s, z = 0.02, 128
+    def q_deq(x: float) -> dict:
+        raw = int(np.rint(x / s)) + z
+        clipped = int(np.clip(raw, 0, 255))
+        x_hat = s * (clipped - z)
+        return {"x": x, "q_raw": raw, "q_clipped": clipped, "dequant": round(x_hat, 4), "abs_err": round(abs(x - x_hat), 4)}
+    ord_ex = q_deq(0.134)
+    sat_ex = q_deq(3.0)
+    tie_even = int(np.rint(0.13 / s))
+    tie_away = int((Decimal("0.13") / Decimal(str(s))).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+    assert ord_ex["q_clipped"] == 135 and ord_ex["abs_err"] <= s / 2 + 1e-12
+    assert sat_ex["q_raw"] == 278 and sat_ex["q_clipped"] == 255 and sat_ex["abs_err"] > s / 2
+    assert tie_even == 6 and tie_away == 7
+    demo_b = {
+        "we_17_5_ordinary": ord_ex,
+        "we_17_5_tie_halfway_x013": {"ties_to_even": tie_even, "away_from_zero": tie_away},
+        "we_17_6_saturation": sat_ex,
+    }
+
+    # Demo C — WE 17-7: Integer accumulation & int32 overflow bounds
+    qa, qw, sa, sw = 100, -10, 0.01, 0.002
+    int_prod = qa * qw
+    deq_prod = int_prod * sa * sw
+    bound_l1 = 9 * 255 * 127
+    bound_l2 = 16 * 127 * 127
+    assert int_prod == -1000 and np.isclose(deq_prod, -0.02)
+    assert bound_l1 == 291465 and bound_l2 == 258064
+    assert bound_l1 < 2**31 - 1 and bound_l2 < 2**31 - 1
+    demo_c = {
+        "int_product": int_prod,
+        "dequant_product": round(deq_prod, 4),
+        "first_dot_max_abs": bound_l1,
+        "head_dot_max_abs": bound_l2,
+        "fits_int32": True,
+    }
+
+    # Demo D — WE 17-11: P90 tail-quantile rule comparison (N = 100)
+    samples = np.arange(1.0, 101.0)
+    nr_idx = int(np.ceil(0.9 * len(samples))) - 1
+    demo_d = {
+        "n_samples": len(samples),
+        "nearest_rank_p90_index0": nr_idx,
+        "nearest_rank_p90_value": float(samples[nr_idx]),
+        "numpy_linear_p90_value": round(float(np.quantile(samples, 0.9)), 4),
+    }
+
+    # Demo E — WE 17-12 & Eq. (17-2): Serial Amdahl budget
+    fixed_teach = 20.0 + 10.0 + 30.0
+    total_teach = fixed_teach + 40.0
+    fast_teach = fixed_teach + 10.0
+    demo_e = {
+        "teaching_total_ms": total_teach,
+        "teaching_4x_infer_ms": fast_teach,
+        "teaching_speedup_4x_infer": round(total_teach / fast_teach, 4),
+        "teaching_amdahl_ceiling": round(total_teach / fixed_teach, 4),
+    }
+    if summary and "end_to_end_budget" in summary:
+        e2e = {r["route"]: r for r in summary["end_to_end_budget"]}
+        if "CPU 1-Thread FP32" in e2e and "QNN Adreno 622 GPU" in e2e and "Ideal 0 ms Inference (Amdahl Limit)" in e2e:
+            demo_e["snapdragon_qnn_gpu_e2e_ms"] = e2e["QNN Adreno 622 GPU"]["total_ms"]
+            demo_e["snapdragon_qnn_gpu_speedup"] = e2e["QNN Adreno 622 GPU"]["speedup_vs_cpu1t"]
+            demo_e["snapdragon_amdahl_ceiling"] = e2e["Ideal 0 ms Inference (Amdahl Limit)"]["speedup_vs_cpu1t"]
+
+    # Also spot-check deployment.quantize_model + infer_quantized on exact 1-patch round-trip
+    rng = np.random.default_rng(17)
+    tiny_model = {"W1": rng.normal(0.0, 0.2, (10, 16)), "W2": rng.normal(0.0, 0.1, (17, 4))}
+    cal = patches(degrade(scene(400)))
+    q = quantize_model(tiny_model, cal)
+    assert q["hidden_scale"] == 1 / 127
+    _, clips = infer_quantized(cal, q)
+    assert clips == 0
+
+    return {
+        "demo_a_we17_2_17_3": demo_a,
+        "demo_b_we17_5_17_6": demo_b,
+        "demo_c_we17_7": demo_c,
+        "demo_d_we17_11": demo_d,
+        "demo_e_we17_12_amdahl": demo_e,
+    }
+
+
 def main() -> int:
     """Execute T0 host quantization check and verify committed Snapdragon QNN summary."""
     p = argparse.ArgumentParser(description="Run Lab L17 host quantization checks and Snapdragon QNN verification.")
     p.add_argument("--data", type=Path, default=Path("english/data/captures/ch17_snapdragon"))
     p.add_argument("--output", type=Path, default=Path("/tmp/ch17-l17"))
+    p.add_argument("--demos", action="store_true", help="Print reproducible Worked Example demos (WE 17-2, 17-3, 17-5..17-7, 17-11, 17-12).")
     args = p.parse_args()
 
     # 1. T0 host integer-emulated quantization & dark-calibration saturation check
@@ -100,19 +200,33 @@ def main() -> int:
     print("T0 host quantization check:", json.dumps(t0))
 
     # 2. T1 Snapdragon phone QNN deployment verification against committed summary
+    summary = None
     summary_file = args.data / "ch17_summary.json"
     if summary_file.exists():
-        s = json.loads(summary_file.read_text())
+        summary = json.loads(summary_file.read_text())
         # 17C: Eliminating CPU fallback (quicksr_fallback -> quicksr_fp32) gives > 2.5x speedup (3.90x).
-        fb = s["fallback_surgery"]
+        fb = summary["fallback_surgery"]
         assert fb["speedup"] > 2.5, f"Expected >2.5x speedup from eliminating CPU fallback, got {fb['speedup']}"
         # 17E: 45s sustained QNN Adreno 622 GPU vs. CPU 4T throughput ratio > 2.0x (574/237 = 2.42x).
-        assert s["sustained_45s"]["sustained_throughput_ratio"] > 2.0
+        assert summary["sustained_45s"]["sustained_throughput_ratio"] > 2.0
         # 17A: Hexagon HTP V81 permission boundary (/dev/fastrpc-cdsp SELinux) explicitly recorded.
-        assert s["htp_access_boundary"]["actual_backend"] == "UNAVAILABLE_PERMISSION_BOUNDARY"
-        print("[PASS] Lab L17 host quantization + Snapdragon QNN verification PASSED.")
+        assert summary["htp_access_boundary"]["actual_backend"] == "UNAVAILABLE_PERMISSION_BOUNDARY"
+        # 17D: End-to-end Amdahl budget consistency check
+        if "end_to_end_budget" in summary:
+            e2e = {r["route"]: r for r in summary["end_to_end_budget"]}
+            assert e2e["Ideal 0 ms Inference (Amdahl Limit)"]["total_ms"] == 70.5
+            assert e2e["QNN Adreno 622 GPU"]["speedup_vs_cpu1t"] > 2.0
+        print(
+            "[PASS] Lab L17 host quantization + Snapdragon QNN verification PASSED "
+            f"(fallback={fb['speedup']}x, sustained={summary['sustained_45s']['sustained_throughput_ratio']}x, "
+            f"htp={summary['htp_access_boundary']['actual_backend']})."
+        )
     else:
         print(f"[WARN] {summary_file} not found; ran T0 host quantization only. Run run_qnn_snapdragon.py or download ch17_snapdragon from Google Drive.")
+
+    if args.demos:
+        demos = run_worked_example_demos(summary)
+        print("Worked Example demos:", json.dumps(demos, indent=2))
     return 0
 
 

@@ -14,7 +14,11 @@ import struct
 from collections import defaultdict
 from pathlib import Path
 import numpy as np
-from ..chapter_01.foundations import crop_phase
+
+
+def crop_phase(cfa, x, y):
+    """Four-letter CFA pattern seen at a crop origin offset by (x, y) from the CFA origin."""
+    return "".join(cfa[((row + y) % 2) * 2 + (col + x) % 2] for row in range(2) for col in range(2))
 
 
 def ifd(blob, offset, endian):

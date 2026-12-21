@@ -3,7 +3,8 @@
 
 Verifies all Chapter 13 contracts on the Android 17 phone (API 37) dataset
 (13A linear RAW + Wide/Tele optical pair, 13B handheld sub-pixel burst) without
-requiring the ~215 MB raw .raw16 / I420 .bin files (runs purely on lightweight
+requiring the raw .raw16 / I420 .bin files (129.2 MB .tar.gz archive on Drive,
+228.2 MB uncompressed; runs purely on lightweight
 CSVs, JSON summaries, and ch13_a17_compact.npz).
 
 Mapping to Chapter 13 sections, equations, and Lab L13 checks:
@@ -233,12 +234,52 @@ def run_lab(data_dir: Path) -> bool:
     return all_ok
 
 
+def run_demos() -> None:
+    """Print reproducible Worked Example demos (13-1..13-13) using `sr.py` and `keys_bicubic_2x`."""
+    print("\n=== Chapter 13 Worked Example Demos ===")
+
+    # Demo A: WE 13-1 & 13-2 — non-uniqueness & sampling phase
+    sigs = [[0.0, 1.0, 0.0, 1.0], [0.5, 0.5, 0.5, 0.5], [0.2, 0.8, 0.8, 0.2]]
+    avgs = [np.asarray(s).reshape(2, 2).mean(1).tolist() for s in sigs]
+    sig6 = np.array([0.0, 0.0, 1.0, 1.0, 0.0, 0.0])
+    print(f"  Demo A (WE 13-1/13-2): all 3 signals average to {avgs[0]} | phase0={sig6.reshape(3,2).mean(1).tolist()} vs phase1={sig6[1:5].reshape(2,2).mean(1).tolist()}")
+
+    # Demo B: WE 13-3 & 13-4 — constant-0.4 Keys bicubic check & smoothness prior selection
+    const_err = float(np.max(np.abs(keys_bicubic_2x(np.full((12, 12), 0.4)) - 0.4)))
+    print(f"  Demo B (WE 13-3/13-4): Keys bicubic const=0.4 max|err|={const_err:.1e} | (x1-x0)^2: [0.5,0.5]->0.0 vs [0,1]->1.0")
+
+    # Demo C: WE 13-5 & 13-6 — complementary vs. repeated point samples & coverage
+    hr4 = np.array([0.1, 0.4, 0.7, 0.2])
+    even, odd = hr4[0::2], hr4[1::2]
+    interleaved = np.empty_like(hr4)
+    interleaved[0::2], interleaved[1::2] = even, odd
+    print(f"  Demo C (WE 13-5/13-6): even={even.tolist()} + odd={odd.tolist()} -> {interleaved.tolist()} (exact); 3/4 supported = 75.0% even after fill")
+
+    # Demo D: WE 13-7 & 13-8 — row-major phase write-back & minimum-MSE conditional mean
+    block = assemble(np.array([[0.1, 0.2, 0.3, 0.4]]), (1, 1))
+    print(f"  Demo D (WE 13-7/13-8): assemble([[0.1,0.2,0.3,0.4]])={block.tolist()} | E[(p-Y)^2]: p=0.5 -> {0.5*0.5**2 + 0.5*0.5**2:.2f} vs p=0/1 -> 0.50")
+
+    # Demo E: WE 13-9..13-13 — lookahead, frozen cheat, local MSE regression, memory & MACs
+    lr_px = 1280 * 720
+    in_mib = lr_px * 3 * 4 / (1024 ** 2)
+    out_mib = (2560 * 1440) * 3 * 4 / (1024 ** 2)
+    mac_lin = lr_px * (9 * 4)
+    mac_mlp = lr_px * (9 * 16 + 16 * 4)
+    mac_4x = lr_px * (9 * 16)
+    print(f"  Demo E (WE 13-9..13-13): +-2f @ 30fps={2000/30:.2f} ms | freeze diff=0.0, err=0.2 | mean MSE 0.025->0.029")
+    print(f"    720p->1440p RGB f32: {in_mib:.6f}->{out_mib:.4f} MiB (4x) | MACs: lin40={mac_lin:,}, mlp228={mac_mlp:,} ({mac_mlp/mac_lin:.2f}x), 4x_lin={mac_4x:,}")
+
+
 def main() -> int:
     """CLI entry point accepting --data-dir and returning exit code 0 on all-pass."""
     parser = argparse.ArgumentParser(description="Run offline Lab L13 verification on the Android 17 phone dataset.")
     parser.add_argument("--data-dir", type=Path, default=Path("english/data/captures/ch13_a17"))
+    parser.add_argument("--demos", action="store_true", help="Print Worked Example 13-1..13-13 demos via sr.py helpers.")
     args = parser.parse_args()
-    return 0 if run_lab(args.data_dir) else 1
+    ok = run_lab(args.data_dir)
+    if args.demos:
+        run_demos()
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

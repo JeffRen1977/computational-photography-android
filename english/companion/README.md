@@ -5,7 +5,7 @@ This directory contains all companion source code for *Computational Photography
 Run any chapter module from the repository root:
 
 ```sh
-PYTHONPATH=english python3 -m companion.chapter_01.foundations --output /tmp/out
+PYTHONPATH=english python3 -m companion.chapter_02.raw_data --help
 ```
 
 Or run standalone chapter capture/lab scripts directly:
@@ -14,6 +14,30 @@ Or run standalone chapter capture/lab scripts directly:
 python3 english/companion/chapter_01/capture_ch01.py --serial <DEVICE_SERIAL>
 python3 english/companion/chapter_01/run_lab_l01.py --data-dir english/data/captures/ch01_a17
 ```
+
+## Interactive Google Colab Notebooks (Labs L01–L17)
+
+Every lab runs step by step in your browser on **CPU-only** (free Colab tier or Gemini AI Pro) with **zero extra installs** and **no large Drive downloads**—all metadata, CSVs, JSON summaries, and compact real-device `.npz` arrays are already in this repository:
+
+| Lab | Chapter Topic | One-Click Colab |
+|---|---|---|
+| **L01** | Introduction & Real RAW Comparison | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_01/lab_l01_colab.ipynb) |
+| **L02** | Optics, Sensors & Photon Transfer Curve | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_02/lab_l02_colab.ipynb) |
+| **L03** | Minimal ISP & Stage-by-Stage Diagnosis | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_03/lab_l03_colab.ipynb) |
+| **L04** | Autofocus (CDAF/PDAF) & VCM Timing | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_04/lab_l04_colab.ipynb) |
+| **L05** | Auto Exposure & Constrained Control | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_05/lab_l05_colab.ipynb) |
+| **L06** | White Balance & Color Science | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_06/lab_l06_colab.ipynb) |
+| **L07** | Image Quality Evaluation & Tuning | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_07/lab_l07_colab.ipynb) |
+| **L08** | HDR Imaging & Tone Mapping | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_08/lab_l08_colab.ipynb) |
+| **L09** | Low-Light & Multi-Frame Denoising | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_09/lab_l09_colab.ipynb) |
+| **L10** | Multi-Camera Calibration, Depth & Fusion | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_10/lab_l10_colab.ipynb) |
+| **L11** | Portraits, Depth of Field & Bokeh | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_11/lab_l11_colab.ipynb) |
+| **L12** | Video Stabilization & Temporal Consistency | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_12/lab_l12_colab.ipynb) |
+| **L13** | Image & Video Super-Resolution | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_13/lab_l13_colab.ipynb) |
+| **L14** | Learning-Based ISP & Neural Imaging | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_14/lab_l14_colab.ipynb) |
+| **L15** | Buffers & Discrete-Event Pipeline Replay *(offline sim)* | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_15/lab_l15_colab.ipynb) |
+| **L16** | Android Camera2 Telemetry & Bounded Replay | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_16/lab_l16_colab.ipynb) |
+| **L17** | Edge AI Quantization & QNN Profiling *(offline path)* | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JeffRen1977/computational-photography-android/blob/main/english/companion/chapter_17/lab_l17_colab.ipynb) |
 
 ## Directory Layout
 
@@ -25,7 +49,7 @@ python3 english/companion/chapter_01/run_lab_l01.py --data-dir english/data/capt
 
 | Chapter | Folder & Companion File(s) | Core Functions & Purpose |
 |---|---|---|
-| **Ch 01** — Introduction & Experimental Methods | `chapter_01/foundations.py`, `chapter_01/capture_ch01.py`, `chapter_01/analyze_ch01.py`, `chapter_01/run_lab_l01.py` | Linear operators (`convolve`, `forward`, `solve`, `reconstruct`, `dft`), contract validation, real Android 17 Camera2 capture & analysis, and Lab L01 real-RAW runner |
+| **Ch 01** — Introduction & Experimental Methods | `chapter_01/capture_ch01.py`, `chapter_01/analyze_ch01.py`, `chapter_01/run_lab_l01.py` | Real Android 17 Camera2 capture & analysis, and the Lab L01 runner (reads `.raw16` when extracted, otherwise the bundled real scanline `ch01_l01_scanline.npz`; prints Table 1-7 plus the Exp 1B/1C audits and plots A/B/C/X with Ω_f/Ω_e) |
 | **Ch 02** — Optics, Image Sensors, and RAW | `chapter_02/sensor.py`, `chapter_02/raw_data.py`, `chapter_02/capture_ch02.py`, `chapter_02/analyze_ch02.py`, `chapter_02/run_lab_l02.py` | RAW black/white normalization (`normalize`), nonnegative shot/read-noise fit (`fit_noise`), 16-bit CFA TIFF/DNG decoder, real Android 17 PTC/FPN capture & analysis, and Lab L02 runner |
 | **Ch 03** — From RAW to Image: An Interpretable ISP | `chapter_03/isp.py`, `chapter_03/capture_ch03.py`, `chapter_03/analyze_ch03.py`, `chapter_03/run_lab_l03.py` | Bilinear CFA demosaicing (`demosaic`), sRGB encoding (`encode_srgb`), stage-inspectable minimal ISP (`process`), real Android 17 multi-stream capture & hardware NR/Edge ablation, and Lab L03 runner |
 | **Ch 04** — Autofocus and Imaging Control | `chapter_04/autofocus.py`, `chapter_04/control.py`, `chapter_04/capture_ch04.py`, `chapter_04/analyze_ch04.py`, `chapter_04/run_lab_l04.py` | Gradient-energy CDAF metric (`focus_score`), full/coarse-to-fine search, parabolic vertex, `LENS_STATE` settling gate, real Android 17 focus-sweep & VCM step capture/analysis, and Lab L04 runner |

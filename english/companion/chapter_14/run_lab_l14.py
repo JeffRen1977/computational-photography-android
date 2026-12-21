@@ -2,9 +2,9 @@
 """Offline & real-device Lab L14 verification runner for Chapter 14.
 
 Verifies all Chapter 14 contracts on the Android 17 phone (API 37) paired
-12-bit GBRG RAW + Teacher JPEG dataset (14A_primary) without requiring the ~319 MB
-raw .raw16 / .jpg binaries (runs purely on lightweight CSVs, JSON summaries, and
-ch14_a17_compact.npz).
+12-bit GBRG RAW + Teacher JPEG dataset (14A_primary) without requiring the
+raw .raw16 / .jpg binaries (216.5 MB compressed archive on Drive; runs purely
+on lightweight CSVs, JSON summaries, and ch14_a17_compact.npz).
 
 Mapping to Chapter 14 sections, equations, and Lab L14 checks:
   - Check 1 (Sec. 14.1.1, 14.2.1, 14.3.1, 14.6.3 / Worked Ex. 14-1, 14-4, 14-6,
@@ -32,7 +32,7 @@ Mapping to Chapter 14 sections, equations, and Lab L14 checks:
 
 Usage:
   PYTHONPATH=english python3 -m companion.chapter_14.run_lab_l14 \
-      --data-dir english/data/captures/ch14_a17
+      --data-dir english/data/captures/ch14_a17 [--demos]
 """
 from __future__ import annotations
 
@@ -60,8 +60,10 @@ def run_lab(data_dir: Path) -> bool:
     # Precomputed JSON/CSV ledgers and 128x128 compact GBRG crops from analyze_ch14.py
     summary = json.loads((data_dir / "ch14_summary.json").read_text())
     compact = np.load(data_dir / "ch14_a17_compact.npz")
-    cmp_rows = list(csv.DictReader((data_dir / "ch14_model_comparison.csv").open()))
-    con_rows = list(csv.DictReader((data_dir / "ch14_contract_and_transfer.csv").open()))
+    with (data_dir / "ch14_model_comparison.csv").open() as f:
+        cmp_rows = list(csv.DictReader(f))
+    with (data_dir / "ch14_contract_and_transfer.csv").open() as f:
+        con_rows = list(csv.DictReader(f))
 
     checks: list[tuple[str, bool, str]] = []
 
@@ -71,6 +73,9 @@ def run_lab(data_dir: Path) -> bool:
     ex1_ok = bool(np.all(ex1_srgb > np.array([0.3, 0.45, 0.55])))
     # Ex. 14-4 / Eq. (14-1): Normalize by (white - black) span, not white alone
     u_ok = abs((544 - 64) / (1024 - 64) - 0.5) < 1e-12 and abs((544 - 64) / 1024 - 0.46875) < 1e-12
+    # Ex. 14-6: Residual addition in shared linear domain
+    base_rgb = np.array([0.2, 0.4, 0.6]); res_rgb = np.array([0.01, -0.02, 0.0])
+    ex6_ok = bool(np.allclose(base_rgb + res_rgb, np.array([0.21, 0.38, 0.6])))
     # Ex. 14-7: Exact hand MAE (1/15) and MSE (1/150) on 3-element vector
     tgt_p = np.array([0.2, 0.4, 0.6]); pr_p = np.array([0.3, 0.4, 0.5])
     ex7_ok = abs(float(np.mean(np.abs(pr_p - tgt_p))) - 1.0 / 15.0) < 1e-12 and abs(float(np.mean((pr_p - tgt_p) ** 2)) - 1.0 / 150.0) < 1e-12
@@ -85,8 +90,8 @@ def run_lab(data_dir: Path) -> bool:
     )
     checks.append((
         "1. Analytical contracts (Ex. 14-1/4/6/7/10/13)",
-        ex1_ok and u_ok and ex7_ok and ex10_13_ok,
-        f"u=0.500 vs 0.46875, MAE=1/15 MSE=1/150, weights=180 B vs 12.5MP 3ch={mb['output_3ch_f32_mb']} MB / 64ch={mb['conv64ch_f32_mb']} MB",
+        ex1_ok and u_ok and ex6_ok and ex7_ok and ex10_13_ok,
+        f"u=0.500 vs 0.46875, res=[0.21,0.38,0.6], MAE=1/15 MSE=1/150, weights=180 B vs 12.5MP 3ch={mb['output_3ch_f32_mb']} MB / 64ch={mb['conv64ch_f32_mb']} MB",
     ))
 
     # 2. Real Android 17 RAW contract & zero-saturation exposure linearity
@@ -252,12 +257,54 @@ def run_lab(data_dir: Path) -> bool:
     return all_ok
 
 
+def run_demos() -> None:
+    """Reproduce core Chapter 14 Worked Examples (14-1, 14-3, 14-4, 14-6, 14-7, 14-10, 14-12)."""
+    print("\n=== Chapter 14 Worked Example Demos ===")
+
+    # Demo A (WE 14-1): Linear vs. display-encoded sRGB on identical numbers [0.1, 0.2, 0.3]
+    lin = np.array([0.1, 0.2, 0.3])
+    srgb = encode_srgb(lin)
+    print(f"  Demo A (WE 14-1): linear {lin.tolist()} -> sRGB {[round(float(v), 4) for v in srgb]}")
+
+    # Demo B (WE 14-3): RGGB crop shifted +1 px right becomes GRBG
+    rggb = np.array([["R", "G", "R", "G"], ["G", "B", "G", "B"]])
+    shifted = rggb[:, 1:3]
+    print(f"  Demo B (WE 14-3): origin 0={rggb[:, :2].ravel().tolist()} -> +1px shift={shifted.ravel().tolist()}")
+
+    # Demo C (WE 14-4 & L14-RAW-V1): Illustration span 960 (w=1024) vs. RAW-v1 span 959 (w=1023)
+    p, b = 544, 64
+    print(
+        f"  Demo C (WE 14-4): p={p}, b={b} -> w=1024: {(p-b)/(1024-b):.6f}, "
+        f"wrong /1024: {(p-b)/1024:.5f}, RAW-v1 w=1023 (span 959): {(p-b)/(1023-b):.6f}"
+    )
+
+    # Demo D (WE 14-6 & 14-7): Linear residual addition and single-pixel MAE/MSE
+    tgt = np.array([0.2, 0.4, 0.6]); res = np.array([0.01, -0.02, 0.0]); pred = np.array([0.3, 0.4, 0.5])
+    print(
+        f"  Demo D (WE 14-6/7): B+r={(tgt+res).round(3).tolist()} | "
+        f"MAE={np.mean(np.abs(pred-tgt)):.6f} (1/15), MSE={np.mean((pred-tgt)**2):.6f} (1/150)"
+    )
+
+    # Demo E (WE 14-10 & 14-12): Parameter byte sizes & missing-illumination scale error
+    n_train, n_fixed = 15 * 3, 8 * 7
+    print(
+        f"  Demo E (WE 14-10): W={n_train} ({n_train*4} B), fixed={n_fixed}, "
+        f"total={n_train+n_fixed} ({(n_train+n_fixed)*4} B float32)"
+    )
+    raw_r, illum = 0.6, 2.0
+    print(f"  Demo F (WE 14-12): raw_r={raw_r}, illum={illum} -> corrected={raw_r/illum:.2f} (vs unscaled {raw_r:.2f})")
+
+
 def main() -> int:
-    """CLI entry point accepting --data-dir and returning exit code 0 on all-pass."""
+    """CLI entry point accepting --data-dir and optional --demos."""
     parser = argparse.ArgumentParser(description="Run offline Lab L14 verification on the Android 17 phone dataset.")
     parser.add_argument("--data-dir", type=Path, default=Path("english/data/captures/ch14_a17"))
+    parser.add_argument("--demos", action="store_true", help="Print reproducible Worked Example demos (WE 14-1..14-12).")
     args = parser.parse_args()
-    return 0 if run_lab(args.data_dir) else 1
+    ok = run_lab(args.data_dir)
+    if args.demos:
+        run_demos()
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

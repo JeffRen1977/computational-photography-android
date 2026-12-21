@@ -236,7 +236,7 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
     (data_dir / "ch09_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
     # -------------------------------------------------------------------------
-    # Figure 9-6: Real Android 17 Low-Light Burst Crops, 1/N vs Bias Floor, 4-Short vs 1-Long & Neg Clipping
+    # Figure 9-12: Real Android 17 Low-Light Burst Crops, 1/N vs Bias Floor, 4-Short vs 1-Long & Neg Clipping
     # -------------------------------------------------------------------------
     awb = frames_meta[6]["actual"].get("COLOR_CORRECTION_GAINS", [2.0, 1.0, 1.0, 1.5])
     wb = np.array([awb[0], 0.5 * (awb[1] + awb[2]), awb[3]], dtype=np.float64)
@@ -335,7 +335,7 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
     plt.close(fig)
 
     # -------------------------------------------------------------------------
-    # Figure 9-7: Motion Fallback Ablation, Effective Frame Count N_eff Map & Quality-Latency-Buffer Budget
+    # Figure 9-13: Motion Fallback Ablation, Effective Frame Count N_eff Map & Quality-Latency-Buffer Budget
     # -------------------------------------------------------------------------
     fig, axes = plt.subplots(1, 3, figsize=(13.8, 4.45))
 

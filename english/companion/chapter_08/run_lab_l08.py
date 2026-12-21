@@ -32,15 +32,83 @@ import sys
 import numpy as np
 
 from .analyze_ch08 import reinhard_luminance_preserving, reinhard_per_channel
-from .hdr import experiment as run_hdr_exp, fuse
+from .hdr import display as hdr_display, experiment as run_hdr_exp, fuse
 from .motion import experiment as run_motion_exp
-from .registration import experiment as run_reg_exp
+from .registration import experiment as run_reg_exp, remap
+
+
+def run_demos() -> None:
+    """Demonstrate core Chapter 8 Worked Examples (8-1..8-10) using chapter_08 primitives."""
+    print("\n=== Chapter 08 Worked Example Demos (--demos) ===")
+
+    # Demo A (WE 8-1, 8-2, 8-3): Coverage, linearity, and clipping collapse at 2/8 ms
+    print("\n[Demo A] Coverage & Clipping at 2/8 ms (WE 8-1..8-3, L08 range 0.02-0.99)")
+    times = np.array([2.0, 8.0])
+    for label, sig in [
+        ("Midtone (0.05/ms)", 0.05),
+        ("Highlight (0.2/ms)", 0.2),
+        ("Shadow (0.001/ms)", 0.001),
+        ("Extreme (0.8/ms)", 0.8),
+    ]:
+        raw = np.clip(sig * times, 0.0, 1.0)
+        valid = (raw > 0.02) & (raw < 0.99)
+        print(f"  {label:20s}: raw={raw.tolist()} valid={valid.tolist()}")
+    px_b = np.array([[[[0.4, 0.4, 0.4]]], [[[1.0, 1.0, 1.0]]]])
+    out_b, vb, sb = fuse(px_b, times, align=False, reject=False)
+    naive_b = 0.5 * (0.4 / 2.0 + 1.0 / 8.0)
+    bias_pct = (naive_b - 0.2) / 0.2 * 100.0
+    assert vb[0, 0] and sb["counts"][0, 0] == 1 and np.isclose(out_b[0, 0, 0], 0.2)
+    assert np.isclose(naive_b, 0.1625) and np.isclose(bias_pct, -18.75)
+    print(f"  WE 8-3 masked fuse()={out_b[0,0,0]:.4f} /ms (count={sb['counts'][0,0]}) vs. naive={naive_b:.4f} /ms ({bias_pct:+.2f}%)")
+
+    # Demo B (WE 8-4): Inverse-variance precision weights
+    est = np.array([0.04, 0.06])
+    var = np.array([0.0004, 0.0001])
+    inv_v = 1.0 / var
+    w = inv_v / inv_v.sum()
+    fused_p = float(np.dot(w, est))
+    var_p = float(1.0 / inv_v.sum())
+    assert np.allclose(w, [0.2, 0.8]) and np.isclose(fused_p, 0.056) and np.isclose(var_p, 0.00008)
+    print(f"\n[Demo B] Precision Weights (WE 8-4): ratio=1:4, w={w.tolist()}, weighted={fused_p:.3f}, equal={est.mean():.3f}, var_fused={var_p:.5f}")
+
+    # Demo C (WE 8-5, 8-6): Alignment sign and 1D coverage mask
+    ref = np.zeros((1, 20))
+    ref[0, 10] = 1.0
+    src = np.zeros((1, 20))
+    src[0, 12] = 1.0
+    al_ok, _ = remap(src, 2, 0)
+    al_bad, _ = remap(src, -2, 0)
+    _, cov_10 = remap(np.ones((1, 10)), 2, 0)
+    assert int(np.argmax(al_ok[0])) == 10 and int(np.argmax(al_bad[0])) == 14
+    assert int(cov_10[0].sum()) == 8 and not cov_10[0, 8] and not cov_10[0, 9]
+    print(f"\n[Demo C] Alignment Sign & Coverage (WE 8-5, 8-6): read(+2)->x={int(np.argmax(al_ok[0]))}, wrong(-2)->x={int(np.argmax(al_bad[0]))}, width-10 valid x=0..7 ({int(cov_10[0].sum())}/10)")
+
+    # Demo D (WE 8-7): Outputs in linear vs. raw vs. display domains
+    lin_a = 0.05
+    raw_avg = float(0.5 * (0.1 + 0.4))
+    pow_avg = float(0.5 * (0.1 ** (1.0 / 2.2) + 0.4 ** (1.0 / 2.2)))
+    disp_val = float(hdr_display(np.array([lin_a]))[0])
+    assert np.isclose(raw_avg, 0.25) and abs(pow_avg - 0.505) < 0.002
+    print(f"\n[Demo D] Two Domains (WE 8-7): linear={lin_a:.3f} /ms, raw_avg={raw_avg:.3f} (unitless), gamma(1/2.2)_avg={pow_avg:.3f}, hdr.display={disp_val:.3f}")
+
+    # Demo E (WE 8-8, 8-9, 8-10): Motion fallback cost & tone-map chromaticity drift
+    # Use valid samples inside (0.005, 0.99): 0.05*2=0.10, 0.20*4=0.80 at [2, 4] ms
+    px_m = np.array([[[[0.10, 0.10, 0.10]]], [[[0.80, 0.80, 0.80]]]])
+    out_m, vm, sm = fuse(px_m, [2.0, 4.0], align=False, reject=True, tau=0.025)
+    assert vm[0, 0] and sm["counts"][0, 0] == 1 and sm["inconsistent"].sum() == 1 and np.isclose(out_m[0, 0, 0], 0.05)
+    t_pc = reinhard_per_channel(np.array([[[4.0, 2.0, 1.0]]]), l0=1.0)[0, 0]
+    t_lm = reinhard_luminance_preserving(np.array([[[4.0, 2.0, 1.0]]]), l0=1.0, clip=False)[0, 0]
+    print(
+        f"\n[Demo E] Fallback & Tone Mapping (WE 8-8..8-10): fallback={out_m[0,0,0]:.3f} /ms (count={sm['counts'][0,0]}, rejected={int(sm['inconsistent'].sum())}); "
+        f"per-ch ratio={t_pc[0]/t_pc[2]:.3f}:{t_pc[1]/t_pc[2]:.3f}:1 vs. lum-scaled={t_lm[0]/t_lm[2]:.3f}:{t_lm[1]/t_lm[2]:.3f}:1 (R={t_lm[0]:.3f})"
+    )
 
 
 def main() -> int:
     p = argparse.ArgumentParser(description="Verify Lab L08 HDR fusion, motion fallback & real Android 17 bracket offline.")
     p.add_argument("--data", type=Path, default=Path("english/data/captures/ch08_a17"), help="Directory containing ch08_a17_hdr_bracket.npz")
     p.add_argument("--output", type=Path, default=Path("/tmp/ch08-l08"), help="Output directory for hdr/registration/motion JSON and NPZ artifacts")
+    p.add_argument("--demos", action="store_true", help="Run Worked Example 8-1..8-10 demos using chapter_08 primitives")
     args = p.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
 
@@ -96,6 +164,8 @@ def main() -> int:
         assert hdr_cov > 90.0 and hdr_cov > ae_cov + 40.0
         print(f"\n[PASS] Real Android 17 6-exp HDR coverage ({hdr_cov:.2f}%) >> single-frame Auto-AE ({ae_cov:.2f}%).")
 
+    if args.demos:
+        run_demos()
     print("[PASS] Lab L08 hand-checked examples, motion fallback & real-device HDR verification PASSED.")
     return 0
 

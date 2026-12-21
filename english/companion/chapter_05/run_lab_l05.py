@@ -15,10 +15,10 @@ Maps directly to Textbook Section 5.8 (Lab L05):
     in normalized linear units per ms at ISO 100) from the clean 40 ms ISO 100 capture and drives
     `simulate_ae_loop` under `delay = 2` frames (with initial product `init_product = 3200.0`,
     whereas `ae_control.py` `experiment()` uses `4000.0`) comparing `beta = 0.5` (actual base),
-    `beta = 1.0` (actual base), and `beta = 0.5` with `request_base_bug = True` (Worked Ex. 5-10).
+    `beta = 1.0` (actual base), and `beta = 0.5` with `request_base_bug = True` (Worked Ex. 5-9).
   - L05.2 Step 4 & L05.3 (Backlight Constraint Failure): Evaluates backlit dark-subject control
     (target = 0.30, measured `white/dark` ratio ~5.07x) unconstrained vs. `highlight_cap = True`
-    (Worked Ex. 5-7), reporting Table 5-3 metrics (`first_entry_frame`, `confirm_frame`,
+    (Worked Ex. 5-7), reporting Table 5-2 metrics (`first_entry_frame`, `confirm_frame`,
     `tail5_mean_abs_rel_err`, `max_pos_rel_overshoot`, `highlight_clip_fraction`).
 
 Works with either:
@@ -28,7 +28,10 @@ Works with either:
 
 Usage:
     python3 english/companion/chapter_05/run_lab_l05.py --data-dir english/data/captures/ch05_a17
+    python3 english/companion/chapter_05/run_lab_l05.py --data-dir english/data/captures/ch05_a17 --demos
 """
+from __future__ import annotations
+
 import argparse
 import csv
 from pathlib import Path
@@ -37,7 +40,68 @@ import sys
 SCRIPT_DIR = Path(__file__).resolve().parent
 ENG_DIR = SCRIPT_DIR.parents[1]
 sys.path.insert(0, str(ENG_DIR))
-from companion.chapter_05.ae_control import allocate_time_priority, simulate_ae_loop
+from companion.chapter_03.isp import encode_srgb
+from companion.chapter_05.ae_control import allocate_time_priority, propose_exposure, simulate_ae_loop
+
+
+def run_demos() -> None:
+    """Reproduce core Chapter 5 Worked Examples (WE 5-1, 5-3, 5-6, 5-8, 5-10)."""
+    import numpy as np
+
+    print("\n=== Chapter 05 Worked Example Demos (--demos) ===")
+
+    # Demo A — WE 5-1: Linear doubling vs. sRGB display encoding
+    y_lin = np.array([0.10, 0.20], dtype=np.float64)
+    y_srgb = encode_srgb(y_lin)
+    enc_ratio = float(y_srgb[1] / y_srgb[0])
+    assert abs(y_srgb[0] - 0.34919) < 1e-4 and abs(y_srgb[1] - 0.48453) < 1e-4
+    print(f"  [WE 5-1] Linear 0.10->0.20 (2.000x) | sRGB {y_srgb[0]:.4f}->{y_srgb[1]:.4f} (ratio {enc_ratio:.3f}x != 2.000x)")
+
+    # Demo B — WE 5-3: Highlight clipping distorts exposure ratio
+    s0 = np.array([0.2, 0.8])
+    s1_clipped = np.minimum(1.0, 2.0 * s0)
+    clip_ratio = float(s1_clipped.mean() / s0.mean())
+    assert abs(s0.mean() - 0.5) < 1e-12 and abs(s1_clipped.mean() - 0.7) < 1e-12
+    assert abs(clip_ratio - 1.4) < 1e-12
+    print(f"  [WE 5-3] [0.2, 0.8] mean={s0.mean():.1f} -> x2 clipped [0.4, 1.0] mean={s1_clipped.mean():.1f} (ratio {clip_ratio:.1f}x < 2.0x)")
+
+    # Demo C — WE 5-6: Time-priority feasible vs. infeasible gain cap
+    t1, g1, f1 = allocate_time_priority(8.0, t_bounds=(1.0, 6.0), g_bounds=(1.0, 4.0))
+    t2, g2, f2 = allocate_time_priority(8.0, t_bounds=(1.0, 6.0), g_bounds=(1.0, 1.2))
+    err_pct = (t2 * g2 - 8.0) / 8.0 * 100.0
+    assert abs(t1 - 6.0) < 1e-9 and abs(g1 - 4.0 / 3.0) < 1e-9 and f1 == "ok"
+    assert abs(t2 - 6.0) < 1e-9 and abs(g2 - 1.2) < 1e-9 and f2 == "infeasible_hi"
+    assert abs(err_pct + 10.0) < 1e-9
+    print(f"  [WE 5-6] E=8, t<=6: g<=4 -> ({t1:.1f} ms, g={g1:.3f}, {f1}) | g<=1.2 -> ({t2:.1f} ms, g={g2:.1f}, {f2}, err={err_pct:.1f}%)")
+
+    # Demo D — WE 5-8: Log-domain geometric midpoint (beta=0.5)
+    e_next, st = propose_exposure(4.0, measured=0.25, target=1.0, beta=0.5, e_bounds=(1.0, 100.0))
+    assert abs(e_next - 8.0) < 1e-9 and st == "update"
+    print(f"  [WE 5-8] 4 ms -> target 16 ms, beta=0.5 log step = {e_next:.1f} ms (linear mean would be 10.0 ms)")
+
+    # Demo E — WE 5-10: First entry vs. sustained confirmation (k=3, tol=+/-5%)
+    seq = [0.20, 0.32, 0.42, 0.39, 0.41, 0.40, 0.40]
+    target, tol, k = 0.40, 0.05, 3
+    first_entry = None
+    confirm_frame = None
+    streak = 0
+    for idx, val in enumerate(seq, start=1):
+        rel = (val - target) / target
+        if abs(rel) <= tol + 1e-12:
+            if first_entry is None:
+                first_entry = idx
+            streak += 1
+            if streak >= k and confirm_frame is None:
+                confirm_frame = idx
+        else:
+            streak = 0
+    overshoot_pct = max(0.0, max((v - target) / target for v in seq)) * 100.0
+    tail3_mean = float(np.mean(seq[-3:]))
+    tail3_err_pct = (tail3_mean - target) / target * 100.0
+    assert first_entry == 3 and confirm_frame == 5
+    assert abs(overshoot_pct - 5.0) < 1e-9 and abs(tail3_mean - 0.4033333333) < 1e-6
+    print(f"  [WE 5-10] first=F{first_entry}, confirm=F{confirm_frame}, max +overshoot={overshoot_pct:.1f}%, tail-3 mean={tail3_mean:.6f} ({tail3_err_pct:+.2f}%)")
+    print("  [PASS] All Chapter 05 Worked Example demos verified.")
 
 
 def main():
@@ -47,6 +111,11 @@ def main():
         type=Path,
         default=ENG_DIR / "data" / "captures" / "ch05_a17",
         help="Directory containing ae-sweep.csv",
+    )
+    parser.add_argument(
+        "--demos",
+        action="store_true",
+        help="Run reproducible Chapter 5 Worked Example demos (WE 5-1, 5-3, 5-6, 5-8, 5-10)",
     )
     args = parser.parse_args()
     data_dir = args.data_dir.resolve()
@@ -97,7 +166,7 @@ def main():
     # 4. Closed-loop AE simulations driven by the measured ISO-100 radiances (signal / ms).
     #    `seq_dark` applies a 4x scene darkening step at frame 8 (0..7 bright -> 8..39 4x darker)
     #    starting from init_product=3200.0 ms*ISO.
-    #    Printed Table 5-3 columns (evaluated from step frame 8 onward):
+    #    Printed Table 5-2 columns (evaluated from step frame 8 onward):
     #      first     = first frame entering +/-5% of target
     #      confirm   = first frame completing 3 consecutive frames within +/-5%
     #      tail_err  = mean |rel_error| over final 5 frames (%)
@@ -107,7 +176,7 @@ def main():
     rad_d = float(r40["dark_raw"]) / 40.0
     ratio = rad_w / rad_d
     seq_dark = [rad_w] * 8 + [rad_w / 4.0] * 32
-    print("\n[4. Delayed Closed-Loop AE Dynamics (real measured radiance, delay=2, Table 5-3)]")
+    print("\n[4. Delayed Closed-Loop AE Dynamics (real measured radiance, delay=2, Table 5-2)]")
     for label, res in [
         ("Smoothed beta=0.5 (actual base) ", simulate_ae_loop(seq_dark, target=0.18, beta=0.5, delay=2, highlight_ratio=1.0, init_product=3200.0)),
         ("Direct   beta=1.0 (actual base) ", simulate_ae_loop(seq_dark, target=0.18, beta=1.0, delay=2, highlight_ratio=1.0, init_product=3200.0)),
@@ -122,6 +191,9 @@ def main():
     t_a, g_a, fl = allocate_time_priority(4000.0, t_bounds=(0.034, 10.0), g_bounds=(50.0, 1600.0))
     assert abs(t_a - 10.0) < 1e-9 and abs(g_a - 400.0) < 1e-9 and fl == "ok"
     print("\n[Allocation Check] Time-priority E=4000 under t_max=10 ms -> t=10.0 ms, ISO=400.0: PASSED")
+
+    if args.demos:
+        run_demos()
 
 
 if __name__ == "__main__":

@@ -1,9 +1,16 @@
 """Convert the validated quantized graph to a native C++ CPU executable."""
-import argparse,hashlib,json,platform,shutil,subprocess
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import platform
+import shutil
+import subprocess
 from pathlib import Path
 import numpy as np
-from .deployment import infer_quantized
-from ..chapter_13.sr import patches,degrade,scene
+from .deployment import infer_quantized, experiment as deployment_experiment
+from ..chapter_13.sr import patches, degrade, scene
 
 def header(q):
  if q.get('schema')!='book-tanh-sr-quant-v1':raise ValueError('conversion schema')
@@ -21,7 +28,17 @@ def header(q):
 def run(output, model_path=None):
  if not shutil.which('g++'):raise RuntimeError('g++ unavailable')
  comp_dir=Path(__file__).resolve().parent;eng_dir=comp_dir.parents[1]
- output.mkdir(parents=True,exist_ok=True);model_path=Path(model_path) if model_path else (eng_dir/'models/t17/quantized-model.json');q=json.loads(model_path.read_text());(output/'model.h').write_text(header(q));source=(comp_dir/'native_backend.cpp').resolve();exe=(output/'native-sr').resolve()
+ output.mkdir(parents=True,exist_ok=True)
+ default_q=eng_dir/'models/t17/quantized-model.json'
+ if model_path is not None:
+  model_path=Path(model_path)
+ elif default_q.exists():
+  model_path=default_q
+ else:
+  prep_dir=output/'_t17_prep'
+  deployment_experiment(prep_dir)
+  model_path=prep_dir/'quantized-model.json'
+ q=json.loads(model_path.read_text());(output/'model.h').write_text(header(q));source=(comp_dir/'native_backend.cpp').resolve();exe=(output/'native-sr').resolve()
  command=['g++','-std=c++17','-O2','-I',str(output.resolve()),str(source),'-o',str(exe)];r=subprocess.run(command,capture_output=True,text=True);assert r.returncode==0,r.stderr
  rows=[]
  for seed in range(300,305):
@@ -33,4 +50,8 @@ def run(output, model_path=None):
  report={'backend':'native C++17 CPU, no external accelerator runtime','compiler':subprocess.check_output(['g++','--version'],text=True).splitlines()[0],'platform':platform.platform(),'compile_command':command,'model_sha256':hashlib.sha256(model_path.read_bytes()).hexdigest(),'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'header_sha256':hashlib.sha256((output/'model.h').read_bytes()).hexdigest(),'executable_sha256':hashlib.sha256(exe.read_bytes()).hexdigest(),'rows':rows,'timing_boundary':'native infer only; input/model loading, process startup and file writing excluded; 1000 sustained calls after10 warmups','binary_contract':'local little-endian float64 patch rows with10 inputs and4 output phases'}
  (output/'native-validation.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);run(p.parse_args().output)
+ p=argparse.ArgumentParser()
+ p.add_argument('--output',type=Path,required=True)
+ p.add_argument('--model',type=Path,default=None,help='Optional path to a book-tanh-sr-quant-v1 JSON (runs deployment.experiment into <output>/_t17_prep if absent).')
+ args=p.parse_args()
+ run(args.output,model_path=args.model)

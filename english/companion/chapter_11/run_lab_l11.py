@@ -35,10 +35,60 @@ from .portrait import (
 )
 
 
+def run_demos() -> None:
+    """Print reproducible Worked Example demos (11-2..11-12) using `portrait.py` helpers."""
+    print("\n=== Chapter 11 Worked Example Demos ===")
+
+    # Demo A: WE 11-2 & 11-3 — linear RGB compositing & class-mask vs. alpha leakage
+    F = np.array([0.8, 0.2, 0.1])
+    B = np.array([0.1, 0.3, 0.9])
+    I_mix = 0.25 * F + 0.75 * B
+    I_hair = 0.3 * F + 0.7 * B
+    leak_on_cloth = np.abs((0.3 * F + 0.7 * B) - F).mean()
+    print(f"  Demo A (WE 11-2/11-3): F={F.tolist()}, B={B.tolist()}, a=0.25 -> I={np.round(I_mix, 3).tolist()} | a=0->B, a=1->F")
+    print(f"    Wrong alpha on cloth (0.3 vs 1.0) shifts color by MAE={leak_on_cloth:.3f}; forcing hair (a=0.3->1.0) keeps {np.round(I_hair, 3).tolist()}")
+
+    # Demo B: WE 11-4, 11-5 & 11-6 — inverse-depth radius rule, capping & resolution scaling
+    depths = np.array([1.0, 2.0, 4.0, 0.5, 0.0])
+    r_f2, v_f2 = radius_from_depth(depths, np.ones(5, bool), focus_m=2.0, scale_px_m=12.0, maximum_px=8.0)
+    r_f4, _ = radius_from_depth(np.array([1.0, 2.0, 4.0]), np.ones(3, bool), focus_m=4.0, scale_px_m=12.0, maximum_px=8.0)
+    print(f"  Demo B (WE 11-4/11-5/11-6): z_f=2m, kappa=12, cap=8 -> z={depths.tolist()} gives r={[None if np.isnan(x) else round(float(x), 2) for x in r_f2]}, valid={v_f2.tolist()}")
+    print(f"    Uncapped z=0.5m is {12.0 * abs(1/0.5 - 1/2.0):.1f} px (clamped to 8.0); z_f=4m swaps focus -> [1,2,4]m give {np.round(r_f4, 2).tolist()} px | half-scale r=3 -> {3.0 * 0.5:.1f} px")
+
+    # Demo C: WE 11-7 & 11-8 — naive purple color leak vs. Eq. (11-3) layered blur & empty support
+    img_1d = np.zeros((3, 5, 3))
+    img_1d[:, :2] = [1.0, 0.0, 0.0]
+    img_1d[:, 2:] = [0.0, 0.0, 1.0]
+    alp_1d = np.zeros((3, 5))
+    alp_1d[:, :2] = 1.0
+    bg_naive, _ = masked_blur(img_1d, np.ones_like(alp_1d), radius=1)
+    bg_layer, sup_layer = masked_blur(img_1d, 1.0 - alp_1d, radius=1)
+    print(f"  Demo C (WE 11-7/11-8): col=2 bg pixel -> naive={np.round(bg_naive[1, 2], 4).tolist()} (red leak!), layered={np.round(bg_layer[1, 2], 4).tolist()} (pure blue)")
+    print(f"    col=0 all-fg window -> empty background support={not sup_layer[1, 0]} (fallback to observed {img_1d[1, 0].tolist()})")
+
+    # Demo D: WE 11-10 & 11-11 — causal alpha smoothing step response & moving-centroid lag
+    st = 0.0
+    step = []
+    for _ in range(3):
+        st = float(smooth_alpha(st, 1.0, k=0.5))
+        step.append(round(st, 4))
+    err = 0.0
+    lag = [err]
+    for _ in range(3):
+        err = float(smooth_alpha(err - 1.0, 0.0, k=0.5))
+        lag.append(round(err, 4))
+    print(f"  Demo D (WE 11-10/11-11): beta=0.5 step 0->1: {step} | moving-centroid lag (1 px/fr): {lag} -> -1.0 px")
+
+    # Demo E: WE 11-12 — global average masking a visible boundary error
+    band_frac, band_mae, limit = 0.05, 0.10, 0.02
+    print(f"  Demo E (WE 11-12): 5% band @ MAE {band_mae:.2f} -> global MAE={band_frac * band_mae:.3f} vs. band limit {limit:.2f} ({band_mae / limit:.1f}x over limit)")
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description="Verify Lab L11 layered bokeh, radius rule & real Android 17 layers offline.")
     p.add_argument("--data", type=Path, default=Path("english/data/captures/ch11_a17"))
     p.add_argument("--output", type=Path, default=Path("/tmp/ch11-l11"))
+    p.add_argument("--demos", action="store_true", help="Print Worked Example 11-2..11-12 demos via portrait.py helpers.")
     args = p.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
 
@@ -99,6 +149,8 @@ def main() -> int:
         assert mae_l < mae_n, f"Expected layered MAE {mae_l} < naive {mae_n}"
         print(f"\n[PASS] Real Android 17 white-chart boundary MAE vs f/1.68 optical ref: layered ({mae_l:.4f}) < naive ({mae_n:.4f}).")
 
+    if args.demos:
+        run_demos()
     print("[PASS] Lab L11 hand-checked examples, T12 layered bokeh & real-device verification PASSED.")
     return 0
 

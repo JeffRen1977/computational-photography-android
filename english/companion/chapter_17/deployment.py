@@ -1,9 +1,13 @@
 """T17 actual CPU quantized matrix execution with float nonlinear/bias boundaries."""
-import argparse,json,time
+from __future__ import annotations
+
+import argparse
+import json
+import time
 from pathlib import Path
 import numpy as np
-from ..chapter_14.learning import forward
-from ..chapter_13.sr import scene,degrade,patches,assemble
+from ..chapter_14.learning import forward, train
+from ..chapter_13.sr import dataset, scene, degrade, patches, assemble
 
 def load(path):
     record=json.loads(Path(path).read_text())
@@ -52,9 +56,20 @@ def timing(fn,warmup=10,repeats=100):
         start=time.perf_counter_ns();fn();values.append((time.perf_counter_ns()-start)/1e6)
     return {'warmup':warmup,'repeats':repeats,'median_ms':float(np.median(values)),'p90_ms':float(np.quantile(values,.9)),'max_ms':float(max(values))}
 
+def _load_or_train(model_path: Path | None, eng_dir: Path) -> tuple[dict, str]:
+    default_ckpt = eng_dir / "models/t15/checkpoint.json"
+    if model_path is not None:
+        return load(model_path), str(model_path)
+    if default_ckpt.exists():
+        return load(default_ckpt), str(default_ckpt)
+    x_tr, y_tr = dataset(range(100, 120))
+    x_va, y_va = dataset(range(200, 205))
+    model, _, info = train(x_tr, y_tr, x_va, y_va)
+    return model, f"trained_in_memory:chapter_14.learning.train(seed=1505,selected_epoch={info['selected_epoch']})"
+
 def experiment(output, model_path=None):
     eng_dir=Path(__file__).resolve().parents[2]
-    model=load(model_path or (eng_dir/'models/t15/checkpoint.json'));cal=np.concatenate([patches(degrade(scene(s))) for s in range(400,405)])
+    model,model_source=_load_or_train(Path(model_path) if model_path is not None else None,eng_dir);cal=np.concatenate([patches(degrade(scene(s))) for s in range(400,405)])
     normal=quantize_model(model,cal);dark=quantize_model(model,cal*.3);rows=[]
     for seed in range(300,305):
         high=scene(seed);low=degrade(high);x=patches(low);ref=forward(x,model)[0]
@@ -64,7 +79,11 @@ def experiment(output, model_path=None):
     first=patches(degrade(scene(300)));timings={'float_numpy':timing(lambda:forward(first,model)),'quantized_numpy':timing(lambda:infer_quantized(first,normal))}
     assert sum(r['clipped_patch_samples'] for r in rows if r['method']=='dark_calibration')>0
     output.mkdir(parents=True,exist_ok=True);(output/'quantized-model.json').write_text(json.dumps(normal,indent=2)+'\n')
-    report={'actual_backend':'NumPy CPU uint8/int8 matrix products with int32 accumulation; float tanh/bias/residual/dequantization','rounding':'nearest ties-to-even, saturation at quantized bounds','calibration_scene_seeds':list(range(400,405)),'evaluation_scene_seeds':list(range(300,305)),'rows':rows,'timing':timings,'timing_boundary':'warm process-only function calls; no model loading, acquisition or backend conversion','integer_bounds':{'first_dot':9*255*127,'head_dot':16*127*127}}
+    report={'actual_backend':'NumPy CPU uint8/int8 matrix products with int32 accumulation; float tanh/bias/residual/dequantization','model_source':model_source,'rounding':'nearest ties-to-even, saturation at quantized bounds','calibration_scene_seeds':list(range(400,405)),'evaluation_scene_seeds':list(range(300,305)),'rows':rows,'timing':timings,'timing_boundary':'warm process-only function calls; no model loading, acquisition or backend conversion','integer_bounds':{'first_dot':9*255*127,'head_dot':16*127*127}}
     (output/'deployment.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);experiment(p.parse_args().output)
+    p=argparse.ArgumentParser()
+    p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--model',type=Path,default=None,help='Optional path to a book-tanh-sr-v1 checkpoint JSON (trains deterministically via chapter_14.learning if absent).')
+    args=p.parse_args()
+    experiment(args.output,model_path=args.model)

@@ -230,7 +230,7 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
     (data_dir / "ch10_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
     # -------------------------------------------------------------------------
-    # Figure 10-7: Real Android 17 Dual-Physical Stereo Rectification, 3-Layer Parallax & Metric Depth
+    # Figure 10-10: Real Android 17 Dual-Physical Stereo Rectification, 3-Layer Parallax & Metric Depth
     # -------------------------------------------------------------------------
     plt.rcParams.update({"font.size": 8.6, "axes.titlesize": 9.4, "axes.labelsize": 8.5})
     fig, axes = plt.subplots(2, 2, figsize=(13.6, 8.2))
@@ -307,7 +307,7 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
     plt.close(fig)
 
     # -------------------------------------------------------------------------
-    # Figure 10-8: 10B Wide+Tele FoV/Color Seam, APPROXIMATE Sync Skew & Calibration Perturbation
+    # Figure 10-11: 10B Wide+Tele FoV/Color Seam, APPROXIMATE Sync Skew & Calibration Perturbation
     # -------------------------------------------------------------------------
     fig, axes = plt.subplots(1, 3, figsize=(13.8, 4.5))
 

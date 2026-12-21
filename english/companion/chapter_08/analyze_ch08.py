@@ -366,7 +366,7 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
     (data_dir / "ch08_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
     # -------------------------------------------------------------------------
-    # Figure 8-4: Real Android 17 9-Stop HDR Bracket, Coverage Map, Linearity & Shadow Noise
+    # Figure 8-9: Real Android 17 9-Stop HDR Bracket, Coverage Map, Linearity & Shadow Noise
     # -------------------------------------------------------------------------
     plt.rcParams.update({"font.size": 8.8, "axes.titlesize": 9.6, "axes.labelsize": 8.6})
     fig = plt.figure(figsize=(14.0, 7.6))
@@ -438,7 +438,7 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
     plt.close(fig)
 
     # -------------------------------------------------------------------------
-    # Figure 8-5: Fusion Ablation (Ghosting Fallback), Precision Weights & Tone-Map Color Ratios
+    # Figure 8-10: Fusion Ablation (Ghosting Fallback), Precision Weights & Tone-Map Color Ratios
     # -------------------------------------------------------------------------
     fig, axes = plt.subplots(1, 3, figsize=(13.6, 4.4))
 

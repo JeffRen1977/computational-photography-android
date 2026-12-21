@@ -244,7 +244,7 @@ def analyze(data_dir: Path, fig_out_dir: Path | None = None) -> dict:
     cj_fs = search_results["crosshair_jpeg"]["full_scan"]
 
     report_lines = [
-        "# Chapter 04 Real-Device Autofocus & VCM Control Report (`ch04_a17`)",
+        f"# Chapter 04 Real-Device Autofocus & VCM Control Report (`{data_dir.name}`)",
         "",
         f"- **Device:** `{summary['device']}` (`4080×3064` 12-bit `GBRG` `RAW_SENSOR` + `4080×3064` `JPEG`, manual `LENS_FOCUS_DISTANCE` `0.0–9.52 D`)",
         f"- **Hardware Auto-AF Converged Position:** `{auto_af_d:.2f} D` (locked onto farther printed chart plane, vertex `{cr_fs['parabolic_vertex']:.2f} D`)",
@@ -285,4 +285,18 @@ def analyze(data_dir: Path, fig_out_dir: Path | None = None) -> dict:
 
 
 if __name__ == "__main__":
-    analyze(ENG_DIR / "data" / "captures" / "ch04_a17", ENG_DIR / "figures-en" / "ch04")
+    import argparse
+
+    default_dir = ENG_DIR / "data" / "captures" / "ch04_a17"
+    parser = argparse.ArgumentParser(description="Analyze a Chapter 4 capture folder (AF sweep, dual-depth ROIs, VCM step response).")
+    parser.add_argument("--data-dir", type=Path, default=default_dir, help="Capture folder (default: the archived ch04_a17)")
+    parser.add_argument(
+        "--fig-dir",
+        type=Path,
+        default=None,
+        help="Where to write the figures (default: english/figures-en/ch04 for ch04_a17, otherwise --data-dir)",
+    )
+    args = parser.parse_args()
+    data_dir = args.data_dir.resolve()
+    fig_dir = args.fig_dir or (ENG_DIR / "figures-en" / "ch04" if data_dir == default_dir.resolve() else data_dir)
+    analyze(data_dir, fig_dir)

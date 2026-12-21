@@ -30,16 +30,73 @@ Outputs written under `--output`:
 
 Usage:
   PYTHONPATH=english python3 -m companion.chapter_16.run_lab_l16 \\
-      --data english/data/captures/ch16_a17 --output /tmp/ch16-l16
+      --data english/data/captures/ch16_a17 --output /tmp/ch16-l16 [--demos]
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from pathlib import Path
 
-from ..chapter_15.replay import experiment as run_replay
+from ..chapter_15.replay import Buffer, Ledger, experiment as run_replay
 from .analyze_ch16 import analyze
+
+
+def run_demos(data_dir: Path) -> None:
+    """Demonstrate core Chapter 16 Worked Examples (16-2/7, 16-8, 16-9, 16-10, 16-13)."""
+    print("\n=== Chapter 16 Worked Example Demos ===")
+
+    # Demo A (WE 16-2 & 16-7): Unordered timestamp pairing & sensor frame interval
+    paired: list[tuple[int, int]] = []
+    led = Ledger(capacity=2, ttl=5, processor=lambda frame, payload: paired.append((frame, len(payload))))
+    led.result(101, 1_000_000_000, now=1)
+    led.result(102, 1_033_333_333, now=1)
+    b102 = Buffer(1_033_333_333, bytes(4), 2, 2, 2, 1)
+    b101 = Buffer(1_000_000_000, bytes(4), 2, 2, 2, 1)
+    led.image(b102, now=2)
+    led.image(b101, now=3)
+    dt_ns = 1_033_333_333 - 1_000_000_000
+    assert [f for f, _ in paired] == [102, 101] and b101.close_count == 1 and b102.close_count == 1
+    print(f"  [PASS] Demo A (WE 16-2/7): pair order={[f for f, _ in paired]}, dt={dt_ns:,} ns ({1e9/dt_ns:.2f} fps)")
+
+    # Demo B (WE 16-8): Strided 2x2 plane addressing + origin=1, limit=7 rejection
+    raw_plane = bytes([32, 0, 64, 0, 96, 0, 128, 0])
+    b_plane = Buffer(1, raw_plane, width=2, height=2, row_stride=4, pixel_stride=2)
+    samples = list(b_plane.copy_plane())
+    b_plane.close()
+    assert samples == [32, 64, 96, 128]
+    origin, limit = 1, 7
+    last_offset = origin + 1 * 4 + 1 * 2  # (y=1, x=1) -> 7
+    assert last_offset >= limit, "origin=1, offset 7 must fail limit=7"
+    print(f"  [PASS] Demo B (WE 16-8): samples={samples}, origin=1 last_offset={last_offset} rejected for limit={limit}")
+
+    # Demo C (WE 16-9 & 16-10): maxImages spare slots & 30 fps vs 45 ms backlog
+    max_images, held = 3, 2
+    can_discard = (max_images - held) >= 2
+    cap_fps = 1000.0 / 45.0
+    deficit_fps = 30.0 - cap_fps
+    backlog_3s = deficit_fps * 3.0
+    assert not can_discard and abs(backlog_3s - 23.3333333) < 1e-4
+    print(
+        f"  [PASS] Demo C (WE 16-9/10): maxImages-held={max_images-held} (latest safe={can_discard}), "
+        f"cap={cap_fps:.3f} fps, deficit={deficit_fps:.3f} fps, 3s backlog={backlog_3s:.3f} frames"
+    )
+
+    # Demo D (WE 16-13): Check HDR 3-frame burst table in burst-bench.csv
+    burst_csv = data_dir / "burst-bench.csv"
+    if burst_csv.exists():
+        with burst_csv.open() as f:
+            hdr = [r for r in csv.DictReader(f) if r["burst_type"] == "HDR_3frame_YUV"]
+        actual = [float(r["actual_exp_ms"]) for r in hdr]
+        span = sum(float(r["delta_soe_ms"]) for r in hdr[1:])
+        motion = span + actual[-1]
+        lats = [float(r["soe_to_img_ms"]) for r in hdr]
+        assert actual == [2.494, 9.998, 39.992] and abs(span - 69.501) < 0.01
+        print(
+            f"  [PASS] Demo D (WE 16-13): HDR actual={actual} ms, "
+            f"span={span:.2f} ms, motion={motion:.2f} ms, soe_to_yuv={lats} ms"
+        )
 
 
 def main() -> int:
@@ -47,6 +104,7 @@ def main() -> int:
     p = argparse.ArgumentParser(description="Run Lab L16 offline frame-contract replay and Android 17 telemetry checks.")
     p.add_argument("--data", type=Path, default=Path("english/data/captures/ch16_a17"))
     p.add_argument("--output", type=Path, default=Path("/tmp/ch16-l16"))
+    p.add_argument("--demos", action="store_true", help="Print reproducible Worked Example demos (WE 16-2/7/8/9/10/13).")
     args = p.parse_args()
 
     args.output.mkdir(parents=True, exist_ok=True)
@@ -109,6 +167,8 @@ def main() -> int:
         print("\n[PASS] Lab L16 offline replay + real Android 17 Camera2 verification PASSED.")
     else:
         print(f"\n[WARN] {bench_file} not found; ran T0 replay only. Capture via capture_ch16.py or download ch16_a17 from Google Drive.")
+    if args.demos:
+        run_demos(args.data)
     return 0
 
 

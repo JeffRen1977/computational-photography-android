@@ -111,7 +111,7 @@ def analyze(data_dir: Path, fig_out_dir: Path | None = None) -> dict:
     sim_backlit_018 = simulate_ae_loop([rad_dark] * 40, target=0.18, beta=0.5, delay=2, highlight_ratio=wl_ratio, init_product=4000.0)
     sim_backlit_030 = simulate_ae_loop([rad_dark] * 40, target=0.30, beta=0.5, delay=2, highlight_ratio=wl_ratio, init_product=4000.0)
 
-    # Figure 5-2: Real Linear RAW vs. JPEG Metering & Frame Duration / Allocation
+    # Figure 5-9: Real Linear RAW vs. JPEG Metering & Frame Duration / Allocation
     plt.rcParams.update({"font.size": 9.1, "axes.edgecolor": "#334E68", "axes.linewidth": 0.9})
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.4), dpi=200)
 
@@ -160,7 +160,7 @@ def analyze(data_dir: Path, fig_out_dir: Path | None = None) -> dict:
     fig.savefig(f54_path, dpi=200, facecolor="white")
     plt.close(fig)
 
-    # Figure 5-3: Closed-Loop Delayed AE Dynamics + Real Exposure Strip
+    # Figure 5-10: Closed-Loop Delayed AE Dynamics + Real Exposure Strip
     fig2 = plt.figure(figsize=(11.4, 5.4), dpi=200)
     gs = fig2.add_gridspec(2, 4, height_ratios=[1.15, 1.0], hspace=0.40, wspace=0.14)
 
@@ -177,7 +177,7 @@ def analyze(data_dir: Path, fig_out_dir: Path | None = None) -> dict:
     ax_loop.text(8.3, 0.44, "4× scene darkening\n(frame 8)", fontsize=7.6, color="#334E68")
     ax_loop.set_xlabel("Streaming frame index (delay = 2 frames, real measured scene radiance)")
     ax_loop.set_ylabel("Linear metered brightness")
-    ax_loop.set_title("A. Delayed Closed-Loop AE Dynamics Driven by Measured Scene Radiance (Table 5-3)")
+    ax_loop.set_title("A. Delayed Closed-Loop AE Dynamics Driven by Measured Scene Radiance (Table 5-2)")
     ax_loop.set_xlim(0, 39)
     ax_loop.set_ylim(0.02, 0.56)
     ax_loop.grid(True, ls=":", alpha=0.5)
@@ -293,7 +293,7 @@ def analyze(data_dir: Path, fig_out_dir: Path | None = None) -> dict:
         )
     report_lines += [
         "",
-        "## 2. Closed-Loop Delayed AE Controller on Real Measured Radiances (`delay = 2`, Table 5-3)",
+        "## 2. Closed-Loop Delayed AE Controller on Real Measured Radiances (`delay = 2`, Table 5-2)",
         "",
         "| Controller Configuration | First Entry | Confirm Frame | Tail-5 Mean |Err| | Max +Overshoot | Highlight Clip (%) |",
         "|---|---:|---:|---:|---:|---:|",
@@ -310,4 +310,18 @@ def analyze(data_dir: Path, fig_out_dir: Path | None = None) -> dict:
 
 
 if __name__ == "__main__":
-    analyze(ENG_DIR / "data" / "captures" / "ch05_a17", ENG_DIR / "figures-en" / "ch05")
+    import argparse
+
+    default_dir = ENG_DIR / "data" / "captures" / "ch05_a17"
+    parser = argparse.ArgumentParser(description="Analyze a Chapter 5 capture folder (AE lock, metering sweep, allocation, flicker, closed loop).")
+    parser.add_argument("--data-dir", type=Path, default=default_dir, help="Capture folder (default: the archived ch05_a17)")
+    parser.add_argument(
+        "--fig-dir",
+        type=Path,
+        default=None,
+        help="Where to write the figures (default: english/figures-en/ch05 for ch05_a17, otherwise --data-dir)",
+    )
+    args = parser.parse_args()
+    data_dir = args.data_dir.resolve()
+    fig_dir = args.fig_dir or (ENG_DIR / "figures-en" / "ch05" if data_dir == default_dir.resolve() else data_dir)
+    analyze(data_dir, fig_dir)

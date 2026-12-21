@@ -450,6 +450,18 @@ def analyze(data_dir: Path, fig_out_dir: Path | None = None) -> dict:
 
 
 if __name__ == "__main__":
+    import argparse
+
     default_dir = ENG_DIR / "data" / "captures" / "ch02_a17"
-    default_fig = ENG_DIR / "figures-en" / "ch02"
-    analyze(default_dir, default_fig)
+    parser = argparse.ArgumentParser(description="Analyze a Chapter 2 capture folder (PTC, same-brightness triad, FPN).")
+    parser.add_argument("--data-dir", type=Path, default=default_dir, help="Capture folder (default: the archived ch02_a17)")
+    parser.add_argument(
+        "--fig-dir",
+        type=Path,
+        default=None,
+        help="Where to write the figures (default: english/figures-en/ch02 for ch02_a17, otherwise --data-dir)",
+    )
+    args = parser.parse_args()
+    data_dir = args.data_dir.resolve()
+    fig_dir = args.fig_dir or (ENG_DIR / "figures-en" / "ch02" if data_dir == default_dir.resolve() else data_dir)
+    analyze(data_dir, fig_dir)

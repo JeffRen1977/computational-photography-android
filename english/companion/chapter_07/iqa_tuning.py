@@ -7,7 +7,7 @@ Implements the exact frozen contracts of Chapter 07:
   - Unclipped linear MSE / PSNR (MAX=1, Eq. 7-1 & 7-2) & 11x11 Gaussian sigma=1.5 SSIM (Eq. 7-3)
   - Theoretical read count R = H*W*3*9*(s + 1_{alpha!=0}) (Eq. 7-6) & Pareto nondominated set
   - Frozen development-only constraint selection + independent validation failure retention
-  - Exact 1-pixel registration misalignment check (Worked Example 7-8)
+  - Exact 1-pixel registration misalignment check (Worked Example 7-7)
 """
 from __future__ import annotations
 
