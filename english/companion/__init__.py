@@ -1,4 +1,4 @@
-"""Companion code package for Mobile Computational Photography (English Edition).
+"""Companion code package for Computational Photography on Android Systems (English Edition).
 
 All textbook companion modules, real-device Android Camera2 capture scripts,
 lab runners, and integrated project runners live under `english/companion/`,

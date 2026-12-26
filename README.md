@@ -1,8 +1,8 @@
-# *Mobile Computational Photography* — Companion Code & Datasets
+# *Computational Photography on Android Systems* — Companion Code & Datasets
 
 Official companion code and real-device datasets for:
 
-> **Mobile Computational Photography: From Sensors to On-Device AI**  
+> **Computational Photography on Android Systems: Principles, Algorithms, and Mobile Imaging Practice**  
 > By Jianfeng Ren
 
 This repository contains the **MIT-licensed Python/Android companion code** (`english/companion/`) and the **CC BY 4.0 real-device metadata, compact arrays, and analysis summaries** (`english/data/`). Full RAW/DNG/JPEG/video archives for every chapter are hosted on Google Drive.
@@ -72,7 +72,7 @@ University faculty considering course adoption can request a complimentary desk 
 
 - **Source Code:** MIT License ([`LICENSE`](LICENSE)).
 - **Captured Datasets:** Creative Commons Attribution 4.0 International ([`english/data/LICENSE`](english/data/LICENSE)). Please cite as:  
-  > Jianfeng Ren, *Mobile Computational Photography* companion datasets, 2026, licensed under CC BY 4.0.
+  > Jianfeng Ren, *Computational Photography on Android Systems* companion datasets, 2026, licensed under CC BY 4.0.
 - **Book Text & Figures:** Copyright © 2026 Jianfeng Ren. All rights reserved. Not licensed for redistribution.
 
 See [`LICENSING.md`](LICENSING.md) for full details. Android is a trademark of Google LLC. Qualcomm, Snapdragon, Hexagon, and Adreno are trademarks of Qualcomm Incorporated. This project is independent and is not affiliated with, sponsored by, or endorsed by Google LLC or Qualcomm Incorporated.

@@ -1,6 +1,6 @@
 # Companion Code Package (`english/companion/`)
 
-This directory contains all companion source code for *Mobile Computational Photography: From Sensors to On-Device AI* — theory/algorithm modules, real-device Android Camera2 capture & analysis scripts, lab harnesses, and integrated project runners — organized into per-chapter folders.
+This directory contains all companion source code for *Computational Photography on Android Systems: Principles, Algorithms, and Mobile Imaging Practice* — theory/algorithm modules, real-device Android Camera2 capture & analysis scripts, lab harnesses, and integrated project runners — organized into per-chapter folders.
 
 Run any chapter module from the repository root:
 
