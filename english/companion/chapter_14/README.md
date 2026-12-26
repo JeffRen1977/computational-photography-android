@@ -12,17 +12,17 @@ It verifies four core Chapter 14 concepts (Sections 14.1–14.6):
 
 1. **RAW Data Contracts & Supervision Target Domain (Sections 14.1.1 & 14.2.1–14.2.2, Worked Examples 14-1, 14-3, 14-4):** Confirm `4080×3064` 12-bit `GBRG` layout (`bl = 255.816`, `wl = 4095`, `span = 3839.184`, `0.0%` saturation on the clean reference, max EV linearity error `2.11%`), enforce normalization by `(white − black)` rather than `white` alone, and audit how Phone Teacher JPEG applies lens-shading correction and S-curve tone mapping relative to linear RAW (`middle` gray: `linear = 0.344`, standard sRGB `= 0.621`, Teacher JPEG `= 0.269`).
 2. **Traditional vs. Hybrid-45 vs. Packed-RAW MLP-1188 (Sections 14.3 & 14.5.1, Eqs. 14-2 & 14-3):** Compare bilinear baseline `B(u)`, `Hybrid-45` (`180 B` trainable / `404 B` total float32), `Packed Lin-37`, and two-layer `Packed MLP-1188` (`4,752 B` float32) on disjoint test ROIs in **unclipped linear RGB**, with analytical backpropagation verified by centered finite differences (`max |grad_analytic − grad_fd| = 2.73e-10`).
-3. **Single-Factor Ablations & Feature Learning (Section 14.5.2, Worked Example 14-11):** Separate `Frozen-W1` (`||ΔW1|| = 0.0`, val MSE `0.000917` vs. full epoch-58 `0.000185`, `||ΔW1|| = 3.4713`) and two independent `Hybrid-45` ablations on `ISO 3200` (`No-Exp-Aug` loses `1.28–2.05 dB`; `No-Edge-Loss η = 0` stays within `0.04 dB`, kept honestly).
-4. **Contract Violations, Cross-Illumination & Full-Resolution Memory (Sections 14.2.1, 14.5.4 & 14.6.3, Worked Examples 14-3, 14-4, 14-10, 14-12, 14-13):** Show that breaking the RAW contract (`b = 0` → `7.52 dB`, `+1 px` phase shift → `15.19 dB`, missing `[1.6, 0.8, 0.6]` light metadata → `16.80 dB`) dwarfs model-architecture differences, and that `12.50 MP` activation memory (`150.01 MB` 3-ch, `3,200.29 MB` 64-ch) dominates parameter storage (`180 B` / `4,752 B`).
+3. **Single-Factor Ablations & Feature Learning (Section 14.5.2, Worked Example 14-10):** Separate `Frozen-W1` (`||ΔW1|| = 0.0`, val MSE `0.000917` vs. full epoch-58 `0.000185`, `||ΔW1|| = 3.4713`) and two independent `Hybrid-45` ablations on `ISO 3200` (`No-Exp-Aug` loses `1.28–2.05 dB`; `No-Edge-Loss η = 0` stays within `0.04 dB`, kept honestly).
+4. **Contract Violations, Cross-Illumination & Full-Resolution Memory (Sections 14.2.1, 14.5.4 & 14.6.3, Worked Examples 14-3, 14-4, 14-9, 14-11, 14-12):** Show that breaking the RAW contract (`b = 0` → `7.52 dB`, `+1 px` phase shift → `15.19 dB`, missing `[1.6, 0.8, 0.6]` light metadata → `16.80 dB`) dwarfs model-architecture differences, and that `12.50 MP` activation memory (`150.01 MB` 3-ch, `3,200.29 MB` 64-ch) dominates parameter storage (`180 B` / `4,752 B`).
 
 ## 2. File Map
 
 | Path | Role |
 | --- | --- |
 | [`learning.py`](learning.py) | Deterministic T15 explicit NumPy backpropagation and Adam baseline (`tanh` hidden layer `16`, `lr = 0.003`, `batch = 288`, `max_epochs = 180`, `patience = 30`) with `frozen_features` and `paired_flip` ablations (imports `companion.chapter_03` / `chapter_13`). |
-| [`run_lab_l14.py`](run_lab_l14.py) | Main 8-check Lab L14 verification runner on lightweight CSVs, JSON summaries, and `ch14_a17_compact.npz` (no `.raw16`/`.jpg` binaries required), plus `--demos` for Worked Examples 14-1, 14-3, 14-4, 14-6, 14-7, 14-10, and 14-12. |
+| [`run_lab_l14.py`](run_lab_l14.py) | Main 8-check Lab L14 verification runner on lightweight CSVs, JSON summaries, and `ch14_a17_compact.npz` (no `.raw16`/`.jpg` binaries required), plus `--demos` for Worked Examples 14-1, 14-3, 14-4, 14-6, 14-9, and 14-11. |
 | [`lab_l14_colab.ipynb`](lab_l14_colab.ipynb) | Step-by-step interactive Google Colab / Jupyter notebook walking through `GBRG` EV linearity, Teacher JPEG target audit, live `ISO 3200` `Hybrid-45` vs. `Packed MLP-1188` reconstruction, learning curves, ablations, contract failures, memory budgets, `8/8` checks, and Guiding Questions (`Q1`–`Q4`). |
-| [`analyze_ch14.py`](analyze_ch14.py) | Full `12`-frame `4080×3064` analyzer training `Hybrid-45`, `Packed Lin-37`, and `Packed MLP-1188` plus ablations, contract/illuminant audits, Teacher JPEG comparison, CSVs/NPZ/report, and Figures 14-6 & 14-7. |
+| [`analyze_ch14.py`](analyze_ch14.py) | Full `12`-frame `4080×3064` analyzer training `Hybrid-45`, `Packed Lin-37`, and `Packed MLP-1188` plus ablations, contract/illuminant audits, Teacher JPEG comparison, CSVs/NPZ/report, and Figures 14-8 & 14-9. |
 | [`capture_ch14.py`](capture_ch14.py) | Route A live Android Camera2 paired `RAW_SENSOR` + JPEG exposure-ladder capture script (`--take 14A` or `14B`, requires the shared `BookCamCapture` APK). |
 | [`../../data/captures/ch14_a17/`](../../data/captures/ch14_a17/) | Real-device dataset (`ch14_summary.json`, `ch14_model_comparison.csv`, `ch14_contract_and_transfer.csv`, `ch14_learning_curve.csv`, `ch14_a17_compact.npz`, `CH14_REPORT.md`, `DRIVE_BACKUP.json`, and `14A_primary/` frames). |
 
@@ -44,7 +44,7 @@ Click **Runtime → Run all** to execute Steps 0–6 on the committed `ch14_a17`
 # 1. Run the 8-check Lab L14 verification harness
 PYTHONPATH=english python3 -m companion.chapter_14.run_lab_l14 --data-dir english/data/captures/ch14_a17
 
-# 2. Include reproducible Worked Example demos (WE 14-1, 14-3, 14-4, 14-6, 14-7, 14-10, 14-12)
+# 2. Include reproducible Worked Example demos (WE 14-1, 14-3, 14-4, 14-6, 14-9, 14-11)
 PYTHONPATH=english python3 -m companion.chapter_14.run_lab_l14 --data-dir english/data/captures/ch14_a17 --demos
 
 # 3. Run the deterministic T15 NumPy backpropagation baseline

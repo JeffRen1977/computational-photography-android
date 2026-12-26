@@ -8,7 +8,7 @@ on lightweight CSVs, JSON summaries, and ch14_a17_compact.npz).
 
 Mapping to Chapter 14 sections, equations, and Lab L14 checks:
   - Check 1 (Sec. 14.1.1, 14.2.1, 14.3.1, 14.6.3 / Worked Ex. 14-1, 14-4, 14-6,
-    14-7, 14-10, 14-13, Eq. (14-1)): sRGB transfer nonlinearity, black/white-level
+    14-9, 14-12, Eq. (14-1)): sRGB transfer nonlinearity, black/white-level
     normalization (544-64)/(1024-64), MAE/MSE hand check, and 12.50 MP full-res
     memory payload (150.01 MB 3-ch vs. 3,200.29 MB 64-ch) vs. weight sizes.
   - Check 2 (Sec. 14.2.1–14.2.2): 4080x3064 12-bit GBRG RAW contract (bl=255.82,
@@ -19,9 +19,9 @@ Mapping to Chapter 14 sections, equations, and Lab L14 checks:
     Hybrid-45, Packed Lin-37, Packed MLP-1188, and Frozen-W1.
   - Check 4 (Sec. 14.5.2): L14-RAW validation-only early stopping (epoch 58)
     and Frozen-W1 ablation proving W1 feature adaptation (||dW1|| > 1.0).
-  - Check 5 (Sec. 14.5.2 / Worked Ex. 14-11): Two independent Hybrid-45
+  - Check 5 (Sec. 14.5.2 / Worked Ex. 14-10): Two independent Hybrid-45
     ablations on ISO 3200 (No-Exp-Aug vs. No-Edge-Loss eta=0).
-  - Check 6 (Sec. 14.2.1, 14.5.4 / Worked Ex. 14-3, 14-4, 14-12): Live +1 px
+  - Check 6 (Sec. 14.2.1, 14.5.4 / Worked Ex. 14-3, 14-4, 14-11): Live +1 px
     Bayer phase violation (GBRG -> BGGR), wrong black level (b=0), and
     [1.6, 0.8, 0.6] cross-illumination transfer with vs. without WB metadata.
   - Check 7 (Sec. 14.1.1, 14.1.3 / Worked Ex. 14-1): Supervision target audit
@@ -67,19 +67,19 @@ def run_lab(data_dir: Path) -> bool:
 
     checks: list[tuple[str, bool, str]] = []
 
-    # 1. Analytical Worked Examples (14-1, 14-3, 14-4, 14-6, 14-7, 14-10, 14-13)
+    # 1. Analytical Worked Examples (14-1, 14-3, 14-4, 14-6, 14-9, 14-12)
     # Ex. 14-1: Standard sRGB opto-electronic transfer boosts shadows ([0.1,0.2,0.3] -> >[0.3,0.45,0.55])
     ex1_srgb = encode_srgb(np.array([0.1, 0.2, 0.3]))
     ex1_ok = bool(np.all(ex1_srgb > np.array([0.3, 0.45, 0.55])))
     # Ex. 14-4 / Eq. (14-1): Normalize by (white - black) span, not white alone
     u_ok = abs((544 - 64) / (1024 - 64) - 0.5) < 1e-12 and abs((544 - 64) / 1024 - 0.46875) < 1e-12
-    # Ex. 14-6: Residual addition in shared linear domain
+    # Linear-domain residual addition check (Sec. 14.3.1, Eq. 14-2)
     base_rgb = np.array([0.2, 0.4, 0.6]); res_rgb = np.array([0.01, -0.02, 0.0])
     ex6_ok = bool(np.allclose(base_rgb + res_rgb, np.array([0.21, 0.38, 0.6])))
-    # Ex. 14-7: Exact hand MAE (1/15) and MSE (1/150) on 3-element vector
+    # Ex. 14-6: Exact hand MAE (1/15) and MSE (1/150) on 3-element vector
     tgt_p = np.array([0.2, 0.4, 0.6]); pr_p = np.array([0.3, 0.4, 0.5])
     ex7_ok = abs(float(np.mean(np.abs(pr_p - tgt_p))) - 1.0 / 15.0) < 1e-12 and abs(float(np.mean((pr_p - tgt_p) ** 2)) - 1.0 / 150.0) < 1e-12
-    # Ex. 14-10 & 14-13: Float32 parameter bytes vs. 12.50 MP (4080x3064) activation tensors (decimal MB)
+    # Ex. 14-9 & 14-12: Float32 parameter bytes vs. 12.50 MP (4080x3064) activation tensors (decimal MB)
     mb = summary["memory_budget"]
     ex10_13_ok = (
         mb["hybrid45_weights_bytes"] == 180
@@ -89,7 +89,7 @@ def run_lab(data_dir: Path) -> bool:
         and abs(mb["conv64ch_f32_mb"] - 3200.29) < 0.5
     )
     checks.append((
-        "1. Analytical contracts (Ex. 14-1/4/6/7/10/13)",
+        "1. Analytical contracts (Ex. 14-1/4/6/9/12)",
         ex1_ok and u_ok and ex6_ok and ex7_ok and ex10_13_ok,
         f"u=0.500 vs 0.46875, res=[0.21,0.38,0.6], MAE=1/15 MSE=1/150, weights=180 B vs 12.5MP 3ch={mb['output_3ch_f32_mb']} MB / 64ch={mb['conv64ch_f32_mb']} MB",
     ))
@@ -164,7 +164,7 @@ def run_lab(data_dir: Path) -> bool:
         f"Full ep={tr_full['selected_epoch']} val_mse={tr_full['val_mse']:.6f} ||dW1||={tr_full['feature_weight_change_l2']:.3f} vs Frozen val_mse={tr_frz['val_mse']:.6f}",
     ))
 
-    # 5. Two independent Hybrid-45 ablations (Sec. 14.5.2 & Ex. 14-11)
+    # 5. Two independent Hybrid-45 ablations (Sec. 14.5.2 & Ex. 14-10)
     # Read 256x256 CSV metrics: No-Exp-Aug (1.0x-only) drops 1.28..2.05 dB at ISO 3200, while eta=0 is neutral
     def g_cmp(shot: str, roi: str, meth: str) -> float:
         for r in cmp_rows:
@@ -177,7 +177,7 @@ def run_lab(data_dir: Path) -> bool:
     noedge_diffs = [abs(g_cmp("14A_noisy_iso3200", r, "hybrid_base") - g_cmp("14A_noisy_iso3200", r, "hybrid_no_edge")) for r in rois]
     ab_ok = min(noaug_drops) > 1.0 and max(noedge_diffs) < 0.3
     checks.append((
-        "5. Two independent Hybrid-45 ablations on ISO 3200 (Ex. 14-11)",
+        "5. Two independent Hybrid-45 ablations on ISO 3200 (Ex. 14-10)",
         ab_ok,
         f"No-Exp-Aug drop range: {min(noaug_drops):.2f}..{max(noaug_drops):.2f} dB | No-Edge-Loss max |delta|={max(noedge_diffs):.2f} dB",
     ))
@@ -198,7 +198,7 @@ def run_lab(data_dir: Path) -> bool:
         and float(c_by["new_illum_with_meta"]["psnr_db"]) > 32.0
     )
     checks.append((
-        "6. RAW contract violations (+1px phase, b=0) & cross-illumination (Ex. 14-3/4/12)",
+        "6. RAW contract violations (+1px phase, b=0) & cross-illumination (Ex. 14-3/4/11)",
         con_ok,
         f"live match={p_match_live:.1f} vs +1px={p_phase_live:.1f} dB | b=0={c_by['wrong_black_level']['psnr_db']} dB | new_light meta={c_by['new_illum_with_meta']['psnr_db']} vs no_meta={c_by['new_illum_no_meta']['psnr_db']} dB",
     ))
@@ -258,7 +258,7 @@ def run_lab(data_dir: Path) -> bool:
 
 
 def run_demos() -> None:
-    """Reproduce core Chapter 14 Worked Examples (14-1, 14-3, 14-4, 14-6, 14-7, 14-10, 14-12)."""
+    """Reproduce core Chapter 14 Worked Examples (14-1, 14-3, 14-4, 14-6, 14-9, 14-11)."""
     print("\n=== Chapter 14 Worked Example Demos ===")
 
     # Demo A (WE 14-1): Linear vs. display-encoded sRGB on identical numbers [0.1, 0.2, 0.3]
@@ -278,28 +278,28 @@ def run_demos() -> None:
         f"wrong /1024: {(p-b)/1024:.5f}, RAW-v1 w=1023 (span 959): {(p-b)/(1023-b):.6f}"
     )
 
-    # Demo D (WE 14-6 & 14-7): Linear residual addition and single-pixel MAE/MSE
+    # Demo D (Eq. 14-2 & WE 14-6): Linear residual addition and single-pixel MAE/MSE
     tgt = np.array([0.2, 0.4, 0.6]); res = np.array([0.01, -0.02, 0.0]); pred = np.array([0.3, 0.4, 0.5])
     print(
-        f"  Demo D (WE 14-6/7): B+r={(tgt+res).round(3).tolist()} | "
+        f"  Demo D (Eq. 14-2 / WE 14-6): B+r={(tgt+res).round(3).tolist()} | "
         f"MAE={np.mean(np.abs(pred-tgt)):.6f} (1/15), MSE={np.mean((pred-tgt)**2):.6f} (1/150)"
     )
 
-    # Demo E (WE 14-10 & 14-12): Parameter byte sizes & missing-illumination scale error
+    # Demo E (WE 14-9 & 14-11): Parameter byte sizes & missing-illumination scale error
     n_train, n_fixed = 15 * 3, 8 * 7
     print(
-        f"  Demo E (WE 14-10): W={n_train} ({n_train*4} B), fixed={n_fixed}, "
+        f"  Demo E (WE 14-9): W={n_train} ({n_train*4} B), fixed={n_fixed}, "
         f"total={n_train+n_fixed} ({(n_train+n_fixed)*4} B float32)"
     )
     raw_r, illum = 0.6, 2.0
-    print(f"  Demo F (WE 14-12): raw_r={raw_r}, illum={illum} -> corrected={raw_r/illum:.2f} (vs unscaled {raw_r:.2f})")
+    print(f"  Demo F (WE 14-11): raw_r={raw_r}, illum={illum} -> corrected={raw_r/illum:.2f} (vs unscaled {raw_r:.2f})")
 
 
 def main() -> int:
     """CLI entry point accepting --data-dir and optional --demos."""
     parser = argparse.ArgumentParser(description="Run offline Lab L14 verification on the Android 17 phone dataset.")
     parser.add_argument("--data-dir", type=Path, default=Path("english/data/captures/ch14_a17"))
-    parser.add_argument("--demos", action="store_true", help="Print reproducible Worked Example demos (WE 14-1..14-12).")
+    parser.add_argument("--demos", action="store_true", help="Print reproducible Worked Example demos (WE 14-1..14-11).")
     args = parser.parse_args()
     ok = run_lab(args.data_dir)
     if args.demos:

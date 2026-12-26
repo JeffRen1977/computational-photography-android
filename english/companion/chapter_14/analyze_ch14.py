@@ -399,7 +399,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
     contract_cases = [
         ("matched_contract", "Matched GBRG Contract", pack_gbrg(raw_c, ev_eval, wb_rgb, scale_lin)),
         ("new_illum_with_meta", "New Light [1.6,0.8,0.6] + Meta", p4_illum_meta),
-        ("new_illum_no_meta", "New Light [1.6,0.8,0.6] No Meta (Ex. 14-12)", p4_illum_nometa),
+        ("new_illum_no_meta", "New Light [1.6,0.8,0.6] No Meta (Ex. 14-11)", p4_illum_nometa),
         ("wrong_bayer_phase", "Wrong Bayer Phase (+1px BGGR, Ex. 14-3)", p4_wrong_phase),
         ("wrong_black_level", "Wrong Black Level (b=0 vs 256, Ex. 14-4)", p4_wrong_bl),
     ]
@@ -439,7 +439,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
             "phone_teacher_jpeg_mean": round(jpg_y, 4),
         })
 
-    # 7. On-device 12.5 MP full-resolution memory budget (Worked Ex. 14-13)
+    # 7. On-device 12.5 MP full-resolution memory budget (Worked Ex. 14-12)
     mp_12p5 = W * H  # 4080 * 3064 = 12,501,120 px
     mem_budget = {
         "pixel_count": mp_12p5,
@@ -539,7 +539,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
     (data_dir / "ch14_summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
     # =========================================================================
-    # FIGURE 14-6: Real Android 17 ISO 3200 ISP Models, Learning Curves, Ablations & Visual Crops
+    # FIGURE 14-8: Real Android 17 ISO 3200 ISP Models, Learning Curves, Ablations & Visual Crops
     # =========================================================================
     plt.rcParams.update({"font.size": 9.2, "axes.titlesize": 10.2, "axes.labelsize": 9.2})
     fig, axes = plt.subplots(2, 2, figsize=(13.4, 8.9), dpi=170)
@@ -598,7 +598,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
         bbox=dict(boxstyle="round,pad=0.3", fc="#ecfdf5", ec="#059669", alpha=0.92),
     )
 
-    # Panel (c): Two Independent Hybrid-45 Ablations (Sec. 14.5.2 & Worked Ex. 14-11)
+    # Panel (c): Two Independent Hybrid-45 Ablations (Sec. 14.5.2 & Worked Ex. 14-10)
     ax = axes[1, 0]
     ab_methods = [
         ("hybrid_base", "Base (1.0/0.4/3200, η=0.2)", "#2563eb"),
@@ -615,7 +615,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
     ax.set_xticklabels(roi_lbls, fontsize=8.3)
     ax.set_ylabel("ISO 3200 Linear-RGB PSNR (dB)")
     ax.set_ylim(26.5, 37.8)
-    ax.set_title("(c) Two Independent Hybrid-45 Ablations on ISO 3200 (Ex. 14-11)", fontweight="bold")
+    ax.set_title("(c) Two Independent Hybrid-45 Ablations on ISO 3200 (Ex. 14-10)", fontweight="bold")
     ax.grid(True, axis="y", alpha=0.28)
     ax.legend(loc="upper left", fontsize=7.6, framealpha=0.94)
     ax.text(
@@ -653,7 +653,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
     plt.close(fig)
 
     # =========================================================================
-    # FIGURE 14-7: Contract Failures, Illuminant Transfer, Teacher ISP Tone & 12.5 MP Memory
+    # FIGURE 14-9: Contract Failures, Illuminant Transfer, Teacher ISP Tone & 12.5 MP Memory
     # =========================================================================
     fig, axes = plt.subplots(2, 2, figsize=(13.4, 8.9), dpi=170)
 
@@ -662,7 +662,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
     c_lbls = [
         "Matched\nGBRG",
         "New Light\n+ Metadata",
-        "New Light\nNo Meta (14-12)",
+        "New Light\nNo Meta (14-11)",
         "Wrong Phase\n+1px (14-3)",
         "Wrong Black\nb=0 (14-4)",
     ]
@@ -717,7 +717,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
         bbox=dict(boxstyle="round,pad=0.28", fc="#fffbeb", ec="#d97706", alpha=0.92),
     )
 
-    # Panel (d): 12.5 MP Full-Resolution Tensor Memory vs Model Weight Size (Ex. 14-13)
+    # Panel (d): 12.5 MP Full-Resolution Tensor Memory vs Model Weight Size (Ex. 14-12)
     ax = axes[1, 1]
     m_lbls = [
         "Hybrid-45\nWeights\n(180 B)",
@@ -744,7 +744,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
     ax.set_xticks(xm)
     ax.set_xticklabels(m_lbls, fontsize=7.9)
     ax.set_ylabel("Memory Payload (MB, log scale)")
-    ax.set_title("(d) 12.5 MP Full-Res Memory vs. Weight Size (Ex. 14-13)", fontweight="bold")
+    ax.set_title("(d) 12.5 MP Full-Res Memory vs. Weight Size (Ex. 14-12)", fontweight="bold")
     ax.grid(True, axis="y", which="both", alpha=0.25)
 
     fig.suptitle(
@@ -783,7 +783,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
         lines.append(f"| {r['label']} | `{r['mse']:.6f}` | **{r['psnr_db']:.2f}** | `({r['bias_r']:+.4f}, {r['bias_g']:+.4f}, {r['bias_b']:+.4f})` |")
     lines.extend([
         "",
-        "## 3. Full-Resolution 12.5 MP Memory Budget (Worked Ex. 14-13)",
+        "## 3. Full-Resolution 12.5 MP Memory Budget (Worked Ex. 14-12)",
         f"- Hybrid-45 weights: **`180 B`** (`101` total fixed+trainable = `404 B`); Packed MLP-1188 weights: **`4,752 B`** (`4.75 KB`).",
         f"- Full-resolution `4080×3064` (`12.50 MP`) 3-channel float32 output tensor: **`{mem_budget['output_3ch_f32_mb']:.1f} MB`** (`833,000×` larger than Hybrid-45 weights!); `64`-channel `3×3` conv tensor: **`{mem_budget['conv64ch_f32_mb']:,.1f} MB`** (`3.20 GB`).",
     ])
