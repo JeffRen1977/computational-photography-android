@@ -164,7 +164,7 @@ def build(paper: str):
     ax.add_patch(Rectangle((wx, base), right - wx, lower_h, facecolor="white", edgecolor=INK, linewidth=0.6))
     ax.text((wx + right) / 2, base - 0.10, "plain white", ha="center", va="top", fontsize=7, color=INK)
 
-    ax.text(page_w / 2, margin + 0.02, "Test chart for Computational Photography on Android Systems · print at 100% scale on matte paper",
+    ax.text(page_w / 2, margin + 0.02, "Test chart for Mobile Computational Photography · print at 100% scale on matte paper",
             ha="center", va="bottom", fontsize=6.5, color="#555555")
     return fig
 
