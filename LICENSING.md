@@ -1,6 +1,6 @@
 # Licensing
 
-This repository is the companion to the book *Computational Photography on Android Systems: Principles, Algorithms, and Mobile Imaging Practice* by Jianfeng Ren. Different parts are licensed differently.
+This repository is the companion to the book *Mobile Computational Photography: From Sensors to On-Device AI* by Jianfeng Ren. Different parts are licensed differently.
 
 | Part | Where | License |
 |---|---|---|
@@ -12,7 +12,7 @@ This repository is the companion to the book *Computational Photography on Andro
 
 When you use the datasets, please credit them as:
 
-> Jianfeng Ren, *Computational Photography on Android Systems* companion datasets, 2026, licensed under CC BY 4.0.
+> Jianfeng Ren, *Mobile Computational Photography* companion datasets, 2026, licensed under CC BY 4.0.
 
 ## Trademarks
 
