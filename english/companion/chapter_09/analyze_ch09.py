@@ -15,8 +15,14 @@ import json
 from pathlib import Path
 
 import cv2
+import sys
 import matplotlib
-matplotlib.use("Agg")
+if (
+    "ipykernel" not in sys.modules
+    and "google.colab" not in sys.modules
+    and "inline" not in matplotlib.get_backend().lower()
+):
+    matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 

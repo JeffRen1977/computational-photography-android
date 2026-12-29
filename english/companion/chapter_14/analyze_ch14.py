@@ -31,7 +31,12 @@ import numpy as np
 from PIL import Image
 
 import matplotlib
-matplotlib.use("Agg")
+if (
+    "ipykernel" not in sys.modules
+    and "google.colab" not in sys.modules
+    and "inline" not in matplotlib.get_backend().lower()
+):
+    matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from companion.chapter_03.isp import encode_srgb

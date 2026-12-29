@@ -28,7 +28,12 @@ import numpy as np
 from PIL import Image
 
 import matplotlib
-matplotlib.use("Agg")
+if (
+    "ipykernel" not in sys.modules
+    and "google.colab" not in sys.modules
+    and "inline" not in matplotlib.get_backend().lower()
+):
+    matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from companion.chapter_13.sr import degrade, patches, targets, assemble, fit_linear, bilinear
@@ -163,7 +168,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
     jpg_full = np.asarray(Image.open(raw_dir / f0["files"]["jpeg"]).convert("L"), dtype=np.float64) / 255.0
     jpg_half = 0.25 * (jpg_full[0::2, 0::2] + jpg_full[0::2, 1::2] + jpg_full[1::2, 0::2] + jpg_full[1::2, 1::2])
 
-    # Constant-signal reproduction check (Worked Ex. 13-3)
+    # Constant-signal reproduction check (Sec. 13.2.2)
     const_err = float(np.max(np.abs(keys_bicubic_2x(np.full((12, 12), 0.4)) - 0.4)))
 
     # Strict scene-disjoint train / val / test ROIs on 1532 x 2040
@@ -351,7 +356,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
 
     # 4. Video Temporal Consistency across 8 target frames (k = 4..11 of seg_hr, point-sampled)
     # Compare: Single-frame Bilinear (0 ms), Causal 4-frame [k-3..k] (0 ms),
-    # Centered 5-frame [k-2..k+2] (2 future frames = 66.66 ms, Ex. 13-9), Frozen Frame 0 Cheat (Ex. 13-10)
+    # Centered 5-frame [k-2..k+2] (2 future frames = 66.66 ms, Ex. 13-8), Frozen Frame 0 Cheat (Sec. 13.5.2)
     lrs_vid = [degrade(f, phase=(0, 0), blur=False) for f in seg_hr]
     target_indices = list(range(4, 12))
     vid_methods = {"single_bilinear": [], "causal_4f_0ms": [], "centered_5f_67ms": [], "frozen_cheat": []}
@@ -372,7 +377,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
         rel_w = [(float(sh_vid_lr[j, 0] - sh_vid_lr[k, 0]), float(sh_vid_lr[j, 1] - sh_vid_lr[k, 1])) for j in idxs_w]
         out_w, _ = mf_splat_2x([lrs_vid[j] for j in idxs_w], rel_w, sigma=0.48)
         vid_methods["centered_5f_67ms"].append(out_w)
-        # Frozen cheat: outputs identical Frame 4 regardless of target time k (Worked Ex. 13-10)
+        # Frozen cheat: outputs identical Frame 4 regardless of target time k (Sec. 13.5.2)
         vid_methods["frozen_cheat"].append(frozen_img)
 
     temporal_summary = []
@@ -400,7 +405,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
             "raw_frame_diff_rmse": round(float(np.mean(raw_diffs)), 5),
         })
 
-    # 5. Compute & memory budget on 1280x720 -> 2560x1440 (Worked Ex. 13-12 & 13-13)
+    # 5. Compute & memory budget on 1280x720 -> 2560x1440 (Worked Ex. 13-10 & 13-11)
     lr_720 = np.random.default_rng(13).random((720, 1280))
     _ = assemble(patches(lr_720) @ W_lin, lr_720.shape)
     t_lin_runs = []
@@ -663,7 +668,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
     p_pt_o_peak = max(r["oracle_psnr_db"] for r in pt_rows)
     ax.plot(ns, [r["oracle_psnr_db"] for r in pt_rows], "o--", color="#059669", lw=1.9, ms=6, label=f"Point-sampled: Oracle align (+{p_pt_o_peak - p_bilin_pt:.2f} dB peak)")
     ax.plot(ns, [r["blind_psnr_db"] for r in pt_rows], "o-", color="#2563eb", lw=2.2, ms=6.5, label=f"Point-sampled: Blind LR align (+{p_pt_b_peak - p_bilin_pt:.2f} dB peak)")
-    ax.plot(ns, [r["blind_psnr_db"] for r in bl_rows], "s-", color="#d97706", lw=2.0, ms=6, label=f"Pre-blurred (3×3): Blind LR (+{p_bl_peak - p_bilin_bl:.2f} dB, Ex. 13-5)")
+    ax.plot(ns, [r["blind_psnr_db"] for r in bl_rows], "s-", color="#d97706", lw=2.0, ms=6, label=f"Pre-blurred (3×3): Blind LR (+{p_bl_peak - p_bilin_bl:.2f} dB, Ex. 13-4)")
     ax.axhline(p_bilin_pt, color="#dc2626", lw=1.4, ls=":", label=f"Single-frame Bilinear ({p_bilin_pt:.2f} dB)")
     ax.set_xticks(ns)
     ax.set_xlabel("Number of Aligned Handheld Burst Frames $N$")
@@ -705,8 +710,8 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
     t_lbls = {
         "single_bilinear": "Single-Frame\nBilinear (0 ms)",
         "causal_4f_0ms": "Causal 4f MF-SR\n(0 ms lookahead)",
-        "centered_5f_67ms": "Centered 5f MF-SR\n(66.7 ms, Ex. 13-9)",
-        "frozen_cheat": "Frozen Frame 0\nCheat (Ex. 13-10)",
+        "centered_5f_67ms": "Centered 5f MF-SR\n(66.7 ms, Ex. 13-8)",
+        "frozen_cheat": "Frozen Frame 0\nCheat (Sec. 13.5.2)",
     }
     colors_t = ["#60a5fa", "#2563eb", "#059669", "#dc2626"]
     xt = np.arange(len(temporal_summary))
@@ -728,7 +733,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
     ax2.set_ylabel("Motion-Compensated Flicker RMSE (×10⁻³)", color="#92400e")
     ax2.tick_params(axis="y", labelcolor="#92400e")
     ax2.set_ylim(0, max(flick_t) * 1.48)
-    ax.set_title("(d) Video SR Quality vs. Flicker & Lookahead (Ex. 13-9/10)", fontweight="bold")
+    ax.set_title("(d) Video SR Quality vs. Flicker & Lookahead (Ex. 13-8/10)", fontweight="bold")
 
     h1, l1 = ax.get_legend_handles_labels()
     h2, l2 = ax2.get_legend_handles_labels()
@@ -768,10 +773,10 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
         "",
         "## 2. Multi-Frame Sub-Pixel SR (`13B_handheld_burst`, Printed Text ROI)",
         f"- Real handheld sub-pixel phases populate **4/4 quadrants** (`align_rmse = 0.304 lr-px` point-sampled / `0.165 lr-px` blurred).",
-        f"- **Point-sampled (Worked Ex. 13-5):** Single-frame Bilinear `{p_bilin_pt:.2f} dB` → 4-frame Blind MF-SR **`{mf4_b_p:.2f} dB`** (`+{mf4_b_p - p_bilin_pt:.2f} dB`) / Oracle **`{mf4_o_p:.2f} dB`** (`+{mf4_o_p - p_bilin_pt:.2f} dB`).",
-        f"- **Pre-blurred 3×3 (Worked Ex. 13-5 Transfer):** Gain shrinks to **`+{p_bl_peak - p_bilin_bl:.2f} dB`** (`{p_bilin_bl:.2f} → {p_bl_peak:.2f} dB`) because direct sub-pixel interleaving cannot invert pre-sampling blur.",
+        f"- **Point-sampled (Worked Ex. 13-4):** Single-frame Bilinear `{p_bilin_pt:.2f} dB` → 4-frame Blind MF-SR **`{mf4_b_p:.2f} dB`** (`+{mf4_b_p - p_bilin_pt:.2f} dB`) / Oracle **`{mf4_o_p:.2f} dB`** (`+{mf4_o_p - p_bilin_pt:.2f} dB`).",
+        f"- **Pre-blurred 3×3 (Worked Ex. 13-4 Transfer):** Gain shrinks to **`+{p_bl_peak - p_bilin_bl:.2f} dB`** (`{p_bilin_bl:.2f} → {p_bl_peak:.2f} dB`) because direct sub-pixel interleaving cannot invert pre-sampling blur.",
         "",
-        "## 3. Video Temporal Consistency & Compute Budget (Worked Ex. 13-9, 13-10, 13-12, 13-13)",
+        "## 3. Video Temporal Consistency & Compute Budget (Worked Ex. 13-8, 13-10 and 13-11)",
         f"- Centered 5-frame (`66.66 ms` lookahead): highest target PSNR (`{temporal_summary[2]['mean_psnr_db']:.2f} dB`) and lowest motion-compensated flicker (`{temporal_summary[2]['mc_flicker_rmse']:.4f}`); Frozen Frame 0 cheat has low raw diff (`0.000`) but collapses in target PSNR (`{temporal_summary[3]['mean_psnr_db']:.2f} dB`) and exhibits high MC flicker against true motion (`{temporal_summary[3]['mc_flicker_rmse']:.4f}`).",
         f"- `1280×720 → 2560×1440` RGB float32 payload: **`{compute_budget['input_rgb_f32_mib']:.2f} → {compute_budget['output_rgb_f32_mib']:.2f} MiB`** (`4×`); Linear-40 (`33.18M` MACs): **`{compute_budget['linear40_cpu_ms']:.1f} ms`** CPU; T15 MLP-228 (`{compute_budget['mlp_t15_total_macs']/1e6:.2f}M` MACs): **`{compute_budget['mlp_t15_cpu_ms']:.1f} ms`** CPU.",
     ])

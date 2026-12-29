@@ -11,7 +11,12 @@ from PIL import Image
 
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib-cache")
 import matplotlib
-matplotlib.use("Agg")
+if (
+    "ipykernel" not in sys.modules
+    and "google.colab" not in sys.modules
+    and "inline" not in matplotlib.get_backend().lower()
+):
+    matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 SCRIPT_DIR = Path(__file__).resolve().parent

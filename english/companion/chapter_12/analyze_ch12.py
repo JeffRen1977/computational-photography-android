@@ -28,7 +28,12 @@ import sys
 import numpy as np
 
 import matplotlib
-matplotlib.use("Agg")
+if (
+    "ipykernel" not in sys.modules
+    and "google.colab" not in sys.modules
+    and "inline" not in matplotlib.get_backend().lower()
+):
+    matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle
 
@@ -113,7 +118,7 @@ def integrate_gyro(gyro: np.ndarray, t_edges_s: np.ndarray, offset_s: float = 0.
         t1 = t_edges_s[i + 1] + offset_s
         m = (gt >= t0) & (gt <= t1)
         if m.sum() >= 2:
-            out[i] = np.trapz(gyro[m, 2:5], gt[m], axis=0)
+            out[i] = (getattr(np, "trapezoid", None) or np.trapz)(gyro[m, 2:5], gt[m], axis=0)
     return out
 
 
@@ -686,7 +691,7 @@ def analyze_all(data_dir: Path, fig_dir: Path) -> dict:
     ax.plot(t_d, q12d_gyro[:, 1], color="#059669", lw=2.2, label=f"396 Hz Gyro True Camera (range ±12 px, J={fg_mismatch['gyro_true_J_2d']:.2f})")
     ax.plot(t_d, q12d_full[:, 1], color="#dc2626", lw=1.8, label=f"Full-frame L1 Optical (end {fg_mismatch['full_l1_end_y_px']:+.0f} px, r={fg_mismatch['full_l1_corr_y']:+.2f})")
     ax.plot(t_d, q12d_trim70[:, 1], color="#d97706", lw=1.7, ls="--", label=f"70%-Trimmed L1 Optical (end {fg_mismatch['trim70_l1_end_y_px']:+.0f} px, r={fg_mismatch['trim70_l1_corr_y']:+.2f})")
-    ax.set_title("(c) 12D Foreground Pull & Robust Breakdown (Worked Ex. 12-3)", fontweight="bold")
+    ax.set_title("(c) 12D Foreground Pull & Robust Breakdown (Sec. 12.2.3)", fontweight="bold")
     ax.set_xlabel("Time (s)")
     ax.set_ylabel("Cumulative Estimated $q_y$ (px)")
     ax.set_ylim(-615, 290)

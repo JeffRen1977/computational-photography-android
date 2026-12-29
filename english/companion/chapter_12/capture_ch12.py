@@ -120,7 +120,12 @@ def summarize_take(take_dir: Path) -> dict:
     yuv_path = take_dir / rep["yuv_file"]
     if yuv_path.exists() and len(frames) >= 3:
         import matplotlib
-        matplotlib.use("Agg")
+        if (
+            "ipykernel" not in sys.modules
+            and "google.colab" not in sys.modules
+            and "inline" not in matplotlib.get_backend().lower()
+        ):
+            matplotlib.use("Agg")
         import matplotlib.pyplot as plt
 
         frame_bytes = w * h * 3 // 2

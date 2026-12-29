@@ -276,9 +276,16 @@ def audit_exp_1c(summary: dict) -> list[str]:
 def plot_scanline(path: Path, A, B, C, X, omega_f, omega_e, title: str, t_in_ms: float, t_ref_ms: float) -> bool:
     """A/B/C/X overlay with Omega_f and Omega_e shaded; returns False if matplotlib is missing."""
     try:
+        import sys
+
         import matplotlib
 
-        matplotlib.use("Agg")
+        if (
+            "ipykernel" not in sys.modules
+            and "google.colab" not in sys.modules
+            and "inline" not in matplotlib.get_backend().lower()
+        ):
+            matplotlib.use("Agg")
         import matplotlib.pyplot as plt
     except ImportError:
         return False

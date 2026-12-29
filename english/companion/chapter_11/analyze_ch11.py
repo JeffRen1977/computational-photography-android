@@ -2,13 +2,13 @@
 """Analyze Chapter 11 real-device optical DoF focus sweep, layered bokeh & temporal alpha smoothing
 (Android 17 phone, f/1.68, 6.90 mm):
   - 11A: 8-position manual LENS_FOCUS_DISTANCE sweep (0.256 D -> 5.486 D) quantifying real 3-layer
-         optical DoF role-swap (Near Bat 4.52 D, Mid Chart 3.00 D, Far Office 0.26 D — Worked Ex 11-13)
-  - Real-photo Naive Whole-Image Blur + Mask (dark brown halo bleed into white chart, Ex 11-7) vs.
+         optical DoF role-swap (Near Bat 4.52 D, Mid Chart 3.00 D, Far Office 0.26 D — Worked Ex 11-11)
+  - Real-photo Naive Whole-Image Blur + Mask (dark brown halo bleed into white chart, Ex 11-5) vs.
     portrait.py Normalized Layered Blur (Eq. 11-3) vs. Real f/1.68 Optical Bokeh Reference
-  - Empty background support tracking inside hard foreground interior (Worked Ex 11-8)
+  - Empty background support tracking inside hard foreground interior (Worked Ex 11-6)
   - 11B: Real Wide+UW dual-physical stereo depth piped into portrait.py radius_from_depth / render_depth
   - 11C: 7-frame stationary sequence causal temporal alpha smoothing (Eq. 11-4): static jitter vs.
-         moving-contour centroid lag (Worked Examples 11-10 & 11-11)
+         moving-contour centroid lag (Worked Examples 11-8 & 11-9)
 """
 from __future__ import annotations
 
@@ -18,8 +18,14 @@ import json
 from pathlib import Path
 
 import cv2
+import sys
 import matplotlib
-matplotlib.use("Agg")
+if (
+    "ipykernel" not in sys.modules
+    and "google.colab" not in sys.modules
+    and "inline" not in matplotlib.get_backend().lower()
+):
+    matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -118,7 +124,7 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
     mae_layered_vs_opt_wb = float(np.mean(np.abs(out_layered[white_band] - lin_bat[white_band])))
     halo_mae_diff_wb = float(np.mean(np.abs(out_naive[white_band] - out_layered[white_band])))
 
-    # 3. 7-Frame Sequence Causal Temporal Alpha Smoothing (Sec. 11.5, Worked Examples 11-10 & 11-11)
+    # 3. 7-Frame Sequence Causal Temporal Alpha Smoothing (Sec. 11.5, Worked Examples 11-8 & 11-9)
     # Measure BOTH static boundary alpha jitter (on 11C real 7-frame sequence with +-0.18 soft-edge jitter)
     # AND exact 1-px/frame moving-contour centroid lag for beta = 0.5 and beta = 0.25!
     # Also check real 11C frame-to-frame photometric stability
@@ -144,7 +150,7 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
     jitter_b05 = float(np.mean(np.abs(np.diff(np.stack(static_b05, axis=0)[:, edge_band_s], axis=0))))
     jitter_b025 = float(np.mean(np.abs(np.diff(np.stack(static_b025, axis=0)[:, edge_band_s], axis=0))))
 
-    # Moving 7-frame 1-px/frame rightward shift -> exact centroid lag (Worked Example 11-11!)
+    # Moving 7-frame 1-px/frame rightward shift -> exact centroid lag (Worked Example 11-9!)
     xx_grid = np.arange(256, dtype=np.float64)[None, :]
     def centroid_x(a):
         return float((a * xx_grid).sum() / max(a.sum(), 1e-9))
@@ -238,7 +244,7 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
         ax.set_title(ttl, fontsize=8.5)
         ax.set_xticks([]); ax.set_yticks([])
 
-    # Bottom-left (cols 0-1): 3-Layer Optical Focus Curves across 0.256 D -> 5.486 D (Worked Ex 11-13)
+    # Bottom-left (cols 0-1): 3-Layer Optical Focus Curves across 0.256 D -> 5.486 D (Worked Ex 11-11)
     ax_f = fig.add_subplot(gs[1, 0:2])
     ds = [r["focus_diopters"] for r in focus_rows]
     # Normalize each plane to 100% of its own peak so all 3 optical planes share one clean curve!
@@ -251,7 +257,7 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
     ax_f.set_xlabel("Camera2 LENS_FOCUS_DISTANCE (Diopters = 1/z_f, f/1.68)")
     ax_f.set_ylabel("Normalized Optical Sharpness (% of Plane Peak)")
     ax_f.set_ylim(-5, 136)
-    ax_f.set_title("(b) Real f/1.68 Optical DoF Role-Swap Across 3 Planes (Ex. 11-13)")
+    ax_f.set_title("(b) Real f/1.68 Optical DoF Role-Swap Across 3 Planes (Ex. 11-11)")
     ax_f.grid(True, alpha=0.25)
     ax_f.legend(loc="upper center", fontsize=7.1, framealpha=0.95)
 
@@ -287,7 +293,7 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
     ax_p.set_xlabel("Column x (px @ 512×384)")
     ax_p.set_ylabel("Linear Green Intensity")
     ax_p.set_ylim(0.0, 0.68)
-    ax_p.set_title("(d) Edge Profile (Worked Ex. 11-7)")
+    ax_p.set_title("(d) Edge Profile (Worked Ex. 11-5)")
     ax_p.grid(True, alpha=0.25)
     ax_p.legend(loc="lower left", fontsize=6.5, framealpha=0.95)
 
@@ -316,7 +322,7 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
     ax.text(1 + bw / 2, lv[1] + 0.008, f"{lv[1]:.3f}", ha="center", fontsize=7.2, color="#1b6e1b", fontweight="bold")
     ax.text(2 - bw / 2, nv[2] + 0.008, f"{abs(lum_drop_naive_pct):.1f}%", ha="center", fontsize=7.2, color="#9e1b1b")
     ax.text(2 + bw / 2, lv[2] + 0.008, f"{abs(lum_drop_layered_pct):.1f}%", ha="center", fontsize=7.2, color="#1b6e1b", fontweight="bold")
-    ax.annotate(f"Fg empty-bg support:\n{empty_support_pct_of_fg:.1f}% of bat (Ex. 11-8)",
+    ax.annotate(f"Fg empty-bg support:\n{empty_support_pct_of_fg:.1f}% of bat (Ex. 11-6)",
                 xy=(1.5, 0.255), ha="center", fontsize=7.2, color="#5b2c6f", fontweight="bold",
                 bbox=dict(boxstyle="round,pad=0.28", fc="#f5eef8", ec="#5b2c6f", lw=0.9))
     ax.set_xticks(xc)
@@ -327,14 +333,14 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
     ax.grid(True, axis="y", alpha=0.25)
     ax.legend(loc="upper right", fontsize=7.0, framealpha=0.95)
 
-    # (b) Inverse-Depth Radius Rule Eq. (11-2) with Role Swap & Cap (Worked Ex 11-4, 11-5, 11-13)
+    # (b) Inverse-Depth Radius Rule Eq. (11-2) with Role Swap & Cap (Worked Ex 11-4 and 11-11)
     ax = axes[1]
     z_grid = np.linspace(0.15, 4.5, 300)
     r_bat_f, _ = radius_from_depth(z_grid, np.ones_like(z_grid, bool), focus_m=0.22, scale_px_m=2.0, maximum_px=8.0)
     r_far_f, _ = radius_from_depth(z_grid, np.ones_like(z_grid, bool), focus_m=3.0, scale_px_m=2.0, maximum_px=8.0)
     ax.plot(z_grid, r_bat_f, "-", color="#d62728", lw=2.0, label="Focus on Bat (z_f = 0.22 m)")
     ax.plot(z_grid, r_far_f, "--", color="#1f77b4", lw=2.0, label="Focus on Office (z_f = 3.0 m)")
-    ax.axhline(8.0, color="#7f7f7f", ls=":", lw=1.2, label="Cap r_max = 8 px (Ex. 11-5)")
+    ax.axhline(8.0, color="#7f7f7f", ls=":", lw=1.2, label="Cap r_max = 8 px (Sec. 11.3.2)")
     for zp, lbl_z, col_z in [(0.22, "Bat\n0.22m", "#d62728"), (0.33, "Chart\n0.33m", "#2ca02c"), (3.0, "Office\n3.0m", "#1f77b4")]:
         ax.axvline(zp, color=col_z, ls="-.", lw=0.9, alpha=0.5)
     ax.text(0.55, 1.3, "Invalid depth z≤0:\nsharp fallback (r=NaN)", fontsize=7.2, color="#5b2c6f", fontweight="bold",
@@ -347,7 +353,7 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
     ax.grid(True, alpha=0.25)
     ax.legend(loc="center right", fontsize=6.9, framealpha=0.95)
 
-    # (c) Causal Temporal Alpha Smoothing: Static Jitter Reduction vs. Moving-Contour Lag (Ex 11-10, 11-11)
+    # (c) Causal Temporal Alpha Smoothing: Static Jitter Reduction vs. Moving-Contour Lag (Ex 11-8, 11-9)
     ax = axes[2]
     kf = np.arange(7)
     ax.plot(kf, [0.0] * 7, ":", color="#333333", lw=1.3, label=f"Unfiltered (jitter {jitter_raw:.2f}, lag 0)")
@@ -375,12 +381,12 @@ def analyze(data_dir: Path, fig_dir: Path) -> dict:
 - **Captures:** `11A` 8-diopter manual optical focus sweep (`0.256 D → 5.486 D`), `11B` simultaneous Wide+Ultrawide dual-physical pairs (`skew = {st_skew_ms} ms`), and `11C` 7-frame stationary sequence.
 
 ## Key Measured Results
-1. **Real `f/1.68` Optical DoF Role-Swap (`Worked Ex. 11-13`):** Sweeping `LENS_FOCUS_DISTANCE` cleanly separates all three depth layers:
+1. **Real `f/1.68` Optical DoF Role-Swap (`Worked Ex. 11-11`):** Sweeping `LENS_FOCUS_DISTANCE` cleanly separates all three depth layers:
    - **Far Office Whiteboard (`z ≈ 3.9 m`):** peaks at **`0.256 D`** (`LapVar = {focus_rows[0]['office_far_lap_1e4']}`) vs. `{focus_rows[6]['office_far_lap_1e4']}` at `4.52 D` (**`{summary['optical_role_swap_ratios']['office_0p26D_vs_4p52D']}×`** swap).
    - **Mid Focus Chart (`z ≈ 0.33 m`):** peaks at **`3.002 D`** (`LapVar = {focus_rows[4]['chart_mid_lap_1e4']}`) vs. `{focus_rows[0]['chart_mid_lap_1e4']}` at `0.26 D` (**`{summary['optical_role_swap_ratios']['chart_3p00D_vs_0p26D']}×`** swap).
    - **Near Plush Bat (`z ≈ 0.22 m`):** peaks at **`4.519 D`** (`LapVar = {focus_rows[6]['bat_near_lap_1e4']}`) vs. `{focus_rows[0]['bat_near_lap_1e4']}` at `0.26 D` (**`{summary['optical_role_swap_ratios']['bat_4p52D_vs_0p26D']}×`** swap).
-2. **Real Foreground Color-Bleed Halo (`Sec. 11.4`, `Worked Ex. 11-7`):** On the bright white focus chart immediately adjacent to the dark-brown bat (`6 px` boundary band, `r = 7 px` linear blur), **Naive Whole-Image Blur + Mask** drags chart luminance down by **`{lum_drop_naive_pct:.1f}%`** (`MAE vs. optical f/1.68 = {mae_naive_vs_opt_wb:.4f}`), whereas **`portrait.py` Normalized Layered Blur (`Eq. 11-3`)** reduces the luminance drop **`{abs(lum_drop_naive_pct)/max(abs(lum_drop_layered_pct),0.1):.1f}×`** to **`{lum_drop_layered_pct:.1f}%`** (`MAE = {mae_layered_vs_opt_wb:.4f}`). Inside the hard bat interior, **`{empty_support_pct_of_fg:.1f}%`** of foreground pixels (`{empty_support_px}` px) have zero background support (`den == 0`, `Worked Ex. 11-8`).
-3. **Causal Temporal Alpha Smoothing (`Sec. 11.5`, `Worked Ex. 11-10 & 11-11`):** On the 7-frame real-bat boundary sequence, causal smoothing cuts static soft-edge jitter from **`{jitter_raw:.3f}` → `{jitter_b05:.3f}` (`β = 0.5`) → `{jitter_b025:.3f}` (`β = 0.25`)**, while introducing exact moving-centroid lag of **`{lag_b05[-1]:.3f} px`** (`β = 0.5`, matching `0, −0.5, −0.75, −0.875, ...`) and **`{lag_b025[-1]:.3f} px`** (`β = 0.25`).
+2. **Real Foreground Color-Bleed Halo (`Sec. 11.4`, `Worked Ex. 11-5`):** On the bright white focus chart immediately adjacent to the dark-brown bat (`6 px` boundary band, `r = 7 px` linear blur), **Naive Whole-Image Blur + Mask** drags chart luminance down by **`{lum_drop_naive_pct:.1f}%`** (`MAE vs. optical f/1.68 = {mae_naive_vs_opt_wb:.4f}`), whereas **`portrait.py` Normalized Layered Blur (`Eq. 11-3`)** reduces the luminance drop **`{abs(lum_drop_naive_pct)/max(abs(lum_drop_layered_pct),0.1):.1f}×`** to **`{lum_drop_layered_pct:.1f}%`** (`MAE = {mae_layered_vs_opt_wb:.4f}`). Inside the hard bat interior, **`{empty_support_pct_of_fg:.1f}%`** of foreground pixels (`{empty_support_px}` px) have zero background support (`den == 0`, `Worked Ex. 11-6`).
+3. **Causal Temporal Alpha Smoothing (`Sec. 11.5`, `Worked Ex. 11-8 & 11-9`):** On the 7-frame real-bat boundary sequence, causal smoothing cuts static soft-edge jitter from **`{jitter_raw:.3f}` → `{jitter_b05:.3f}` (`β = 0.5`) → `{jitter_b025:.3f}` (`β = 0.25`)**, while introducing exact moving-centroid lag of **`{lag_b05[-1]:.3f} px`** (`β = 0.5`, matching `0, −0.5, −0.75, −0.875, ...`) and **`{lag_b025[-1]:.3f} px`** (`β = 0.25`).
 """
     (data_dir / "CH11_REPORT.md").write_text(report)
     print(json.dumps(summary, indent=2))

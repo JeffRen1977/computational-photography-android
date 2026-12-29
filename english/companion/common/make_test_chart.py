@@ -20,9 +20,15 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
+import sys
 import matplotlib
 
-matplotlib.use("Agg")
+if (
+    "ipykernel" not in sys.modules
+    and "google.colab" not in sys.modules
+    and "inline" not in matplotlib.get_backend().lower()
+):
+    matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon, Rectangle, Wedge
 from matplotlib.transforms import Affine2D
